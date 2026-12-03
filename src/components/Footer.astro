@@ -1,0 +1,38 @@
+---
+import { href } from '../i18n/routes';
+import { PLAY_URL, REDDIT_URL, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="/game/brand/logo-small.webp" alt="Flagrum" width="600" height="441" loading="lazy" />
+        <p>{d.footer.tagline}</p>
+      </div>
+      <nav aria-label={d.footer.explore}>
+        <h3>{d.footer.explore}</h3>
+        <ul>
+          <li><a href={href(lang, 'home')}>{d.nav.home}</a></li>
+          <li><a href={href(lang, 'classes')}>{d.nav.classes}</a></li>
+          <li><a href={href(lang, 'spells')}>{d.nav.spells}</a></li>
+          <li><a href={href(lang, 'community')}>{d.nav.community}</a></li>
+          <li><a href={PLAY_URL} rel="noopener">{d.nav.play}</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>{d.footer.follow}</h3>
+        <ul>
+          <li><a href={REDDIT_URL} target="_blank" rel="noopener">Reddit · r/Flagrum_RPG</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">© {new Date().getFullYear()} Flagrum. {d.footer.legal}</p>
+  </div>
+</footer>

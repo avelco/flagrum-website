@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import RankSelector from '../components/RankSelector.svelte';
+import SpellIcon from '../components/SpellIcon.svelte';
+import { href } from '../i18n/routes';
+import { t, type Lang } from '../i18n/ui';
+import { allSpells, getSpell } from '../lib/game';
+import { CRIT_BASE_PCT } from '../lib/spellText';
+import { rankViews } from '../lib/spellView';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const d = t(lang);
+const spell = getSpell(id)!;
+const ranks = rankViews(spell, lang);
+// Spells are not tied to a class: suggest others of the same type, closest in level first.
+const related = allSpells()
+  .filter((s) => s.id !== id && s.frame === spell.frame)
+  .sort((a, b) => Math.abs(a.level - spell.level) - Math.abs(b.level - spell.level) || a.level - b.level)
+  .slice(0, 12)
+  .sort((a, b) => a.level - b.level);
+const name = spell.name[lang];
+---
+
+<Base lang={lang} page="spell" id={id} title={`${name} – Flagrum`} description={spell.description[lang]}>
+  <section class="page-hero" style="--hero-img:url(/game/world/island.webp)">
+    <div class="wrap">
+      <div class="spell-hero">
+        <SpellIcon id={spell.id} frame={spell.frame} size={150} />
+        <div>
+          <p class="spell-hero__back"><a href={href(lang, 'spells')}>‹ {d.spells.back}</a></p>
+          <h1>{name}</h1>
+          <p>{spell.description[lang]}</p>
+          <dl class="spell-stats">
+            <div class="spell-stat"><dt>{d.spells.element}</dt><dd>{d.spells.frames[spell.frame]}</dd></div>
+            <div class="spell-stat"><dt>{d.classes.level}</dt><dd>{spell.level}</dd></div>
+          </dl>
+          <p class="spell-hero__hint">{d.spells.levelHint(spell.level)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap spell-cols">
+      <div class="panel panel--pad">
+        <RankSelector
+          client:load
+          ranks={ranks}
+          labels={{
+            rank: d.spells.rank,
+            legend: d.spells.rankLegend,
+            damage: d.spells.damage,
+            critical: d.spells.critical,
+            otherEffects: d.spells.otherEffects,
+            critBase: d.spells.critBase(CRIT_BASE_PCT),
+            rangeDiagram: d.spells.rangeDiagram,
+            areaDiagram: d.spells.areaDiagram,
+            self: d.spells.self,
+          }}
+        />
+      </div>
+      <aside class="panel">
+        <h2 class="panel__title">{d.spells.sameType}</h2>
+        <ul class="effects-list">
+          {related.map((s) => (
+            <li><a href={href(lang, 'spell', s.id)}>{s.name[lang]}</a> · {d.classes.level} {s.level}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

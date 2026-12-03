@@ -1,0 +1,39 @@
+---
+import MobileNav from './MobileNav.svelte';
+import { alternates, href, type Page } from '../i18n/routes';
+import { LANGS, PLAY_URL, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  id?: string;
+}
+const { lang, page, id } = Astro.props;
+const d = t(lang);
+const alts = alternates(page, id);
+const section = page === 'class' ? 'classes' : page === 'spell' ? 'spells' : page;
+const links = [
+  { key: 'home', label: d.nav.home },
+  { key: 'classes', label: d.nav.classes },
+  { key: 'spells', label: d.nav.spells },
+  { key: 'community', label: d.nav.community },
+].map((l) => ({ ...l, href: href(lang, l.key as Page), current: l.key === section }));
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={href(lang, 'home')} aria-label="Flagrum">
+      <img src="/game/brand/logo-small.webp" alt="Flagrum" width="600" height="441" />
+    </a>
+    <nav class="nav" aria-label={d.nav.menu}>
+      {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label={d.nav.language}>
+        {LANGS.map((l) => <a href={alts[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l}</a>)}
+      </div>
+      <a class="btn" href={PLAY_URL} rel="noopener">{d.nav.play}</a>
+      <MobileNav client:load links={links} playHref={PLAY_URL} playLabel={d.nav.play} label={d.nav.menu} />
+    </div>
+  </div>
+</header>

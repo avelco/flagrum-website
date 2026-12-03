@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCard from '../components/ClassCard.astro';
+import { t, type Lang } from '../i18n/ui';
+import { classes } from '../lib/game';
+import { getStats } from '../lib/stats';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const stats = await getStats();
+---
+
+<Base lang={lang} page="classes" title={d.meta.classes} description={d.meta.classesDesc} image="/game/world/continent.webp">
+  <section class="page-hero" style="--hero-img:url(/game/world/continent.webp)">
+    <div class="wrap">
+      <h1>{d.classes.title}</h1>
+      <p>{d.classes.lead}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap class-grid">
+      {classes.map((c) => <ClassCard lang={lang} id={c.id} pct={stats ? (stats.byClass[c.id] ?? 0) : undefined} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { REDDIT_URL, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<Base lang={lang} page="community" title={d.meta.community} description={d.meta.communityDesc} image="/game/world/continent.webp">
+  <section class="page-hero" style="--hero-img:url(/game/world/continent.webp)">
+    <div class="wrap">
+      <h1>{d.community.title}</h1>
+      <p>{d.community.lead}</p>
+      <p style="margin-top:24px">
+        <a class="btn btn--lg" href={REDDIT_URL} target="_blank" rel="noopener">{d.community.cta}</a>
+      </p>
+      <p class="note">{d.community.note}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="three">
+        {d.community.blocks.map((b) => (
+          <article class="panel panel--pad">
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="panel panel--pad">
+        <h2>{d.community.rulesTitle}</h2>
+        <ul class="rules">{d.community.rules.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band panel" style="--img:url(/game/world/island.webp)">
+        <h2>r/Flagrum_RPG</h2>
+        <p>{d.community.lead}</p>
+        <a class="btn btn--lg" href={REDDIT_URL} target="_blank" rel="noopener">{d.community.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

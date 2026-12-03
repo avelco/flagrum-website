@@ -1,0 +1,9 @@
+---
+import Class from '../../../views/Class.astro';
+import { classes } from '../../../lib/game';
+export const prerender = true;
+export const getStaticPaths = () => classes.map((c) => ({ params: { id: c.id } }));
+const { id } = Astro.params;
+---
+
+<Class lang="en" id={id!} />

@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { alternates, type Page } from '../i18n/routes';
+import { DEFAULT_LANG, LANGS, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  page: Page;
+  id?: string;
+  image?: string;
+}
+const { lang, title, description, page, id, image = '/game/world/island.webp' } = Astro.props;
+const alts = alternates(page, id);
+const canonical = new URL(alts[lang], Astro.site);
+const og = new URL(image, Astro.site);
+const d = t(lang);
+---
+
+<!doctype html>
+<html lang={d.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11131a" />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(alts[l], Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alts[DEFAULT_LANG], Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flagrum" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : lang === 'en' ? 'en_US' : 'es_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : lang === 'pt' ? 'Ir para o conteúdo' : 'Skip to content'}</a>
+    <Header lang={lang} page={page} id={id} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      // Light parallax for the hero background.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              document.documentElement.style.setProperty('--scroll', String(Math.min(scrollY, 900)));
+              ticking = false;
+            });
+          },
+          { passive: true },
+        );
+      }
+    </script>
+  </body>
+</html>

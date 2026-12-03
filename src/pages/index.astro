@@ -1,0 +1,10 @@
+---
+import { href, pickLang } from '../i18n/routes';
+
+export const prerender = false;
+
+// `/` → the visitor's language (Accept-Language), Spanish by default.
+const lang = pickLang(Astro.request.headers.get('accept-language'));
+Astro.response.headers.set('Vary', 'Accept-Language');
+return Astro.redirect(href(lang, 'home'), 302);
+---

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { ACCENT, TRAITS } from '../data/classMeta';
+import { href } from '../i18n/routes';
+import { t, type Lang } from '../i18n/ui';
+import { classes, getClass } from '../lib/game';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const d = t(lang);
+const cls = getClass(id)!;
+const [c1, c2] = ACCENT[id]!;
+const trait = TRAITS[cls.trait]?.[lang];
+const i = classes.findIndex((c) => c.id === id);
+const prev = classes[(i + classes.length - 1) % classes.length]!;
+const next = classes[(i + 1) % classes.length]!;
+const name = cls.name[lang];
+---
+
+<Base
+  lang={lang}
+  page="class"
+  id={id}
+  title={`${name} – Flagrum`}
+  description={`${name}: ${cls.description[lang]}`}
+  image={`/game/classes/${id}.webp`}
+>
+  <section class="class-hero" style={`--c1:${c1};--c2:${c2}`}>
+    <div class="wrap class-hero__grid">
+      <div class="class-hero__art">
+        <img src={`/game/classes/${id}.webp`} alt={name} width="652" height="768" fetchpriority="high" />
+      </div>
+      <div>
+        <h1>{name}</h1>
+        <p class="class-hero__desc">{cls.description[lang]}</p>
+        {trait && (
+          <div class="passive">
+            <h3>{d.classes.passive}: {trait.name}</h3>
+            <p>{trait.description}</p>
+          </div>
+        )}
+        <p class="class-note">{d.classes.pickNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band panel" style="--img:url(/game/shop/leyenda.webp)">
+        <h2>{d.classes.spellsTitle}</h2>
+        <p>{d.classes.spellsText}</p>
+        <a class="btn btn--lg" href={href(lang, 'spells')}>{d.classes.spellsCta}</a>
+      </div>
+      <nav class="class-nav" aria-label={d.classes.all}>
+        <a class="btn btn--ghost" href={href(lang, 'class', prev.id)}>‹ {prev.name[lang]}</a>
+        <a class="btn btn--ghost" href={href(lang, 'classes')}>{d.classes.all}</a>
+        <a class="btn btn--ghost" href={href(lang, 'class', next.id)}>{next.name[lang]} ›</a>
+      </nav>
+    </div>
+  </section>
+</Base>

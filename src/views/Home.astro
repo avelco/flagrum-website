@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import ClassCarousel from '../components/ClassCarousel.svelte';
+import { ACCENT, TRAITS } from '../data/classMeta';
+import { href } from '../i18n/routes';
+import { PLAY_URL, t, type Lang } from '../i18n/ui';
+import { allSpells, classes } from '../lib/game';
+import { getStats } from '../lib/stats';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const stats = await getStats();
+const nf = new Intl.NumberFormat(lang);
+const strip = [
+  ...(stats
+    ? [
+        { n: nf.format(stats.characters), l: d.home.stats.characters },
+      ]
+    : []),
+  { n: String(classes.length), l: d.home.stats.classes },
+  { n: String(allSpells().length), l: d.home.stats.spells },
+];
+const items = classes.map((c) => {
+  const trait = TRAITS[c.trait]?.[lang];
+  return {
+    id: c.id,
+    href: href(lang, 'class', c.id),
+    name: c.name[lang],
+    description: c.description[lang],
+    passive: trait ? `${d.classes.passive}: ${trait.name}` : '',
+    c1: ACCENT[c.id]![0],
+    c2: ACCENT[c.id]![1],
+  };
+});
+---
+
+<Base lang={lang} page="home" title={d.meta.home} description={d.meta.homeDesc}>
+  <section class="hero" style="--hero-img:url(/game/world/island.webp)">
+    <div class="hero__bg"></div>
+    <div class="wrap">
+      <img class="hero__logo" src="/game/brand/logo.webp" alt="Flagrum" width="720" height="529" fetchpriority="high" />
+      <span class="hero__kicker">{d.home.kicker}</span>
+      <h1>{d.home.heroTitle}</h1>
+      <p class="hero__lead">{d.home.heroLead}</p>
+      <div class="hero__cta">
+        <a class="btn btn--lg" href={PLAY_URL} rel="noopener">{d.home.cta}</a>
+        <a class="btn btn--lg btn--ghost" href="#clases">{d.home.ctaSecondary}</a>
+      </div>
+      <p class="hero__quote">“{d.home.quote}”</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stats__panel">
+        {strip.map((s) => (
+          <div class="stat"><span class="stat__n">{s.n}</span><span class="stat__l">{s.l}</span></div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="clases">
+    <div class="wrap">
+      <div class="title">
+        <img src="/game/ui/title-flourish-left.webp" alt="" width="192" height="80" loading="lazy" />
+        <h2>{d.home.chooseTitle}</h2>
+        <img src="/game/ui/title-flourish-right.webp" alt="" width="192" height="80" loading="lazy" />
+      </div>
+      <p class="lead">{d.home.chooseLead}</p>
+      <ClassCarousel client:visible items={items} labels={{ view: d.classes.viewClass, prev: d.classes.prev, next: d.classes.next }} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap features">
+      {d.home.features.map((f) => (
+        <article class="feature panel">
+          <div class="feature__img" style={`--img:url(${f.img})`} role="img" aria-label={f.title}></div>
+          <div class="feature__body">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band panel" style="--img:url(/game/world/continent.webp)">
+        <h2>{d.home.communityTitle}</h2>
+        <p>{d.home.communityText}</p>
+        <a class="btn btn--lg" href={href(lang, 'community')}>{d.home.communityCta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+---
+import Spell from '../../../views/Spell.astro';
+import { allSpells } from '../../../lib/game';
+export const prerender = true;
+export const getStaticPaths = () => allSpells().map((s) => ({ params: { id: s.id } }));
+const { id } = Astro.params;
+---
+
+<Spell lang="pt" id={id!} />

@@ -1,0 +1,63 @@
+# ============================================================
+# Flagrum Website - Docker Compose (Development)
+# ============================================================
+# Usage:
+#   docker compose up -d
+#   docker compose logs -f site
+#   docker compose down
+#
+# Service:
+#   site -> https://website.flagrum.surfingbird.space
+#           Astro (SSR) + Svelte dev server with hot reload
+#
+# Prerequisites:
+#   - Traefik (traefik-dev01) running with external `service_network` network
+#   - Postgres container (`postgres`) reachable on `service_network`
+#   - .env created from .env.example (DATABASE_URL)
+# ============================================================
+
+services:
+  site:
+    image: node:22-alpine
+    container_name: flagrum-website-dev
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /app
+    env_file: .env
+    volumes:
+      - .:/app
+    command: >
+      sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 4321"
+    environment:
+      HOME: /tmp
+      CI: "true"
+      TRAEFIK_DEV: "1"
+      ASTRO_TELEMETRY_DISABLED: "1"
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+    # traefik-dev01 only reads containers labeled dev01.ingress; the edge terminates TLS.
+    labels:
+      - "traefik.enable=true"
+      - "dev01.ingress=true"
+      - "traefik.docker.network=service_network"
+      - "traefik.http.routers.flagrum-website.rule=Host(`website.flagrum.surfingbird.space`)"
+      - "traefik.http.routers.flagrum-website.entrypoints=web"
+      - "traefik.http.routers.flagrum-website.middlewares=edge-only@file"
+      - "traefik.http.routers.flagrum-website.priority=100"
+      - "traefik.http.routers.flagrum-website.service=flagrum-website"
+      - "traefik.http.routers.flagrum-website-diagnostic.rule=Host(`website.flagrum.surfingbird.space`)"
+      - "traefik.http.routers.flagrum-website-diagnostic.entrypoints=diagnostic"
+      - "traefik.http.routers.flagrum-website-diagnostic.priority=100"
+      - "traefik.http.routers.flagrum-website-diagnostic.service=flagrum-website"
+      - "traefik.http.services.flagrum-website.loadbalancer.server.port=4321"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:4321/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    networks:
+      - service_network
+
+networks:
+  service_network:
+    external: true

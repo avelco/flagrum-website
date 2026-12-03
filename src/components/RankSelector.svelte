@@ -1,0 +1,241 @@
+<script lang="ts">
+  import type { RankView } from '../lib/spellView';
+
+  interface Labels {
+    rank: string;
+    legend: string;
+    damage: string;
+    critical: string;
+    otherEffects: string;
+    critBase: string;
+    rangeDiagram: string;
+    areaDiagram: string;
+    self: string;
+  }
+  let { ranks, labels }: { ranks: RankView[]; labels: Labels } = $props();
+
+  let current = $state(1);
+  const view = $derived(ranks[current - 1] ?? ranks[0]!);
+</script>
+
+{#snippet diagram(d: RankView['rangeDiagram'], title: string)}
+  <figure class="diagram">
+    <div
+      class="diagram__grid"
+      style="grid-template-columns: repeat({d.radius * 2 + 1}, 1fr); --side: {d.radius * 2 + 1}"
+      aria-hidden="true"
+    >
+      {#each d.cells as cell}
+        <span class="diagram__cell diagram__cell--{cell}"></span>
+      {/each}
+    </div>
+    <figcaption>{title}</figcaption>
+  </figure>
+{/snippet}
+
+<div class="ranks">
+  {#if ranks.length > 1}
+    <div class="ranks__tabs" role="group" aria-label={labels.rank}>
+      {#each ranks as r}
+        <button type="button" aria-pressed={current === r.rank} onclick={() => (current = r.rank)}>
+          {r.rank}
+        </button>
+      {/each}
+    </div>
+  {/if}
+
+  <div aria-live="polite">
+    <dl class="ranks__stats">
+      {#each view.stats as s}
+        <div class:changed={s.changed}>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      {/each}
+    </dl>
+
+    {#if view.crit}
+      <p class="ranks__crit">{labels.critBase}</p>
+    {/if}
+
+    {#if view.damage.normal.length}
+      <h3>{labels.damage}</h3>
+      <ul class="effects-list">
+        {#each view.damage.normal as e}
+          <li class:changed={e.changed}>{e.text}</li>
+        {/each}
+      </ul>
+      <h3>{labels.critical}</h3>
+      <ul class="effects-list">
+        {#each view.damage.critical as e}
+          <li class:changed={e.changed}>{e.text}</li>
+        {/each}
+      </ul>
+    {/if}
+    {#if view.others.length}
+      <h3>{labels.otherEffects}</h3>
+      <ul class="effects-list">
+        {#each view.others as e}
+          <li class:changed={e.changed}>{e.text}</li>
+        {/each}
+      </ul>
+    {/if}
+
+    <div class="diagrams">
+      {@render diagram(view.rangeDiagram, view.self ? labels.self : labels.rangeDiagram)}
+      {#if view.areaDiagram}
+        {@render diagram(view.areaDiagram, labels.areaDiagram)}
+      {/if}
+    </div>
+    {#if view.notes.length}
+      <p class="ranks__notes">{view.notes.join(' · ')}</p>
+    {/if}
+    {#if current > 1}
+      <p class="ranks__legend"><span class="dot"></span> {labels.legend}</p>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .ranks__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .ranks__tabs button {
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--row-edge);
+    border-radius: 50%;
+    background: var(--row);
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ranks__tabs button:hover {
+    background: var(--row-hover);
+  }
+  .ranks__tabs button[aria-pressed='true'] {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+    color: #2a1d02;
+  }
+  .ranks__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-m);
+    background: rgb(0 0 0 / 35%);
+  }
+  .ranks__stats div {
+    display: flex;
+    flex-direction: column;
+  }
+  dt {
+    color: var(--ink-faint);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+  h3 {
+    margin: 0 0 4px;
+    color: var(--gold-hi);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .changed dd,
+  .effects-list li.changed {
+    color: var(--accent-hi);
+  }
+  .effects-list li.changed::before {
+    background: var(--accent-hi);
+  }
+  .ranks__crit {
+    margin: 0 0 8px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  /* Range / area diagrams, drawn as in the game (theme.css .fr-diagram*): a rotated grid. */
+  .diagrams {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .diagram {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .diagram__grid {
+    --cell: clamp(10px, calc(160px / var(--side)), 20px);
+    display: grid;
+    gap: 2px;
+    width: calc(var(--side) * (var(--cell) + 2px));
+    margin: calc(var(--side) * (var(--cell) + 2px) * 0.13);
+    transform: rotate(45deg) scale(0.86);
+  }
+  .diagram__cell {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 7%);
+  }
+  .diagram__cell--reach {
+    background: #5a8fd0;
+    box-shadow: inset 0 0 0 1px #2f5b92;
+  }
+  .diagram__cell--area {
+    background: #d6f24a;
+    box-shadow: inset 0 0 0 1px #6e9a15;
+  }
+  .diagram__cell--caster {
+    background: #5daa45;
+    box-shadow: inset 0 0 0 1px #357a22;
+  }
+  .diagram__cell--center {
+    background: #9fcc2a;
+    box-shadow: inset 0 0 0 1px #6e9a15;
+  }
+  .diagram figcaption {
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ranks__notes {
+    margin: 12px 0 0;
+    color: var(--ink-soft);
+  }
+  .ranks__legend {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0 0;
+    color: var(--ink-faint);
+    font-size: 0.95rem;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    background: var(--accent-hi);
+    transform: rotate(45deg);
+  }
+</style>

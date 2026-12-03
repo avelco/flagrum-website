@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import SpellExplorer from '../components/SpellExplorer.svelte';
+import { t, type Lang } from '../i18n/ui';
+import { allSpells } from '../lib/game';
+import { spellCard } from '../lib/spellView';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const spells = allSpells().map((s) => spellCard(s, lang));
+---
+
+<Base lang={lang} page="spells" title={d.meta.spells} description={d.meta.spellsDesc} image="/game/shop/leyenda.webp">
+  <section class="page-hero" style="--hero-img:url(/game/world/island.webp)">
+    <div class="wrap">
+      <h1>{d.spells.title}</h1>
+      <p>{d.spells.lead}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <h2 class="how__title">{d.spells.how.title}</h2>
+      <div class="three how">
+        {d.spells.how.steps.map((step, i) => (
+          <article class="panel panel--pad">
+            <span class="how__n">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <SpellExplorer
+        client:load
+        spells={spells}
+        labels={{
+          search: d.spells.search,
+          type: d.spells.element,
+          all: d.spells.all,
+          ap: d.spells.ap,
+          sort: d.spells.sort,
+          sortOptions: d.spells.sortOptions,
+          results: d.spells.results,
+          none: d.spells.none,
+          cols: d.spells.cols,
+          frames: d.spells.frames,
+        }}
+      />
+    </div>
+  </section>
+</Base>

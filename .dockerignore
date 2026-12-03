@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+.vscode
+.idea
+*.md
+docker-compose.yml
+docker-compose.prod.yml
+.env
+.env.*
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,86 @@
+// Plain, serialisable spell data for the Svelte islands (all text already in the page language).
+import { href } from '../i18n/routes';
+import { t, type Frame, type Lang } from '../i18n/ui';
+import { maxRank, spellAtRank, type Spell } from './game';
+import { areaDiagram, rangeDiagram, type Diagram } from './diagram';
+import { affectsText, areaLabel, canCrit, damageLines, effectLines, otherLines, rangeText } from './spellText';
+
+export interface SpellCardData {
+  id: string;
+  name: string;
+  description: string;
+  level: number;
+  frame: Frame;
+  ap: number;
+  range: string;
+  cooldown: number;
+  effects: string[];
+  href: string;
+}
+
+export function spellCard(s: Spell, lang: Lang): SpellCardData {
+  return {
+    id: s.id,
+    name: s.name[lang],
+    description: s.description[lang],
+    level: s.level,
+    frame: s.frame,
+    ap: s.apCost,
+    range: rangeText(s, lang),
+    cooldown: s.cooldown,
+    effects: effectLines(s, lang),
+    href: href(lang, 'spell', s.id),
+  };
+}
+
+export interface RankView {
+  rank: number;
+  stats: { label: string; value: string; changed: boolean }[];
+  damage: { normal: { text: string; changed: boolean }[]; critical: { text: string; changed: boolean }[] };
+  others: { text: string; changed: boolean }[];
+  crit: boolean;
+  rangeDiagram: Diagram;
+  /** null when the spell hits a single cell. */
+  areaDiagram: Diagram | null;
+  self: boolean;
+  notes: string[];
+}
+
+/** One view per rank, flagging what each rank changes against the previous one. */
+export function rankViews(base: Spell, lang: Lang): RankView[] {
+  const d = t(lang);
+  const views: RankView[] = [];
+  let prev: { stats: string[]; effects: Set<string>; crit: Set<string> } | undefined;
+  for (let rank = 1; rank <= maxRank(base); rank++) {
+    const s = spellAtRank(base, rank);
+    const stats = [
+      { label: d.spells.ap, value: String(s.apCost) },
+      { label: d.spells.range, value: rangeText(s, lang) },
+      { label: d.spells.cooldown, value: s.cooldown > 0 ? d.turns(s.cooldown) : d.spells.noCooldown },
+    ];
+    const dmg = damageLines(s, lang);
+    const others = otherLines(s, lang);
+    const notes = [
+      s.perTurn ? d.spells.perTurn(s.perTurn) : '',
+      areaLabel(s.area, lang),
+      affectsText(s, lang),
+      s.target !== 'self' && !s.lineOfSight ? d.spell.noLineOfSight : '',
+    ].filter(Boolean);
+    views.push({
+      rank,
+      stats: stats.map((x, i) => ({ ...x, changed: !!prev && prev.stats[i] !== x.value })),
+      damage: {
+        normal: dmg.normal.map((text) => ({ text, changed: !!prev && !prev.effects.has(text) })),
+        critical: dmg.critical.map((text) => ({ text, changed: !!prev && !prev.crit.has(text) })),
+      },
+      others: others.map((text) => ({ text, changed: !!prev && !prev.effects.has(text) })),
+      crit: canCrit(s),
+      rangeDiagram: rangeDiagram(s),
+      areaDiagram: s.area.shape === 'point' ? null : areaDiagram(s.area),
+      self: s.target === 'self',
+      notes,
+    });
+    prev = { stats: stats.map((x) => x.value), effects: new Set([...dmg.normal, ...others]), crit: new Set(dmg.critical) };
+  }
+  return views;
+}

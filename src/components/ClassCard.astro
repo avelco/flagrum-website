@@ -1,0 +1,27 @@
+---
+import { href } from '../i18n/routes';
+import { ACCENT, TRAITS } from '../data/classMeta';
+import { t, type Lang } from '../i18n/ui';
+import { getClass } from '../lib/game';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  pct?: number | undefined;
+}
+const { lang, id, pct } = Astro.props;
+const d = t(lang);
+const cls = getClass(id)!;
+const [c1, c2] = ACCENT[id]!;
+const trait = TRAITS[cls.trait]?.[lang];
+---
+
+<a class="class-card panel" href={href(lang, 'class', id)} style={`--c1:${c1};--c2:${c2}`}>
+  <img src={`/game/classes/${id}.webp`} alt="" width="326" height="384" loading="lazy" />
+  <div>
+    <h3>{cls.name[lang]}</h3>
+    {trait && <div class="chips"><span class="chip">{d.classes.passive}: {trait.name}</span></div>}
+    <p>{cls.description[lang]}</p>
+    <div class="class-card__pct">{pct === undefined ? '' : `${pct}% ${d.classes.players}`}</div>
+  </div>
+</a>
