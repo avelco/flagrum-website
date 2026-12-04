@@ -19,8 +19,8 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 interface Dict {
   htmlLang: string;
   siteName: string;
-  nav: { home: string; classes: string; spells: string; community: string; play: string; menu: string; language: string };
-  meta: { home: string; homeDesc: string; classes: string; classesDesc: string; spells: string; spellsDesc: string; community: string; communityDesc: string };
+  nav: { home: string; classes: string; spells: string; gear: string; community: string; play: string; menu: string; language: string };
+  meta: { home: string; homeDesc: string; classes: string; classesDesc: string; spells: string; spellsDesc: string; gear: string; gearDesc: string; community: string; communityDesc: string };
   home: {
     kicker: string;
     heroTitle: string;
@@ -135,7 +135,7 @@ interface Dict {
 const es: Dict = {
   htmlLang: 'es',
   siteName: 'Flagrum',
-  nav: { home: 'Inicio', classes: 'Clases', spells: 'Hechizos', community: 'Comunidad', play: 'Jugar gratis', menu: 'Menú', language: 'Idioma' },
+  nav: { home: 'Inicio', classes: 'Clases', spells: 'Hechizos', gear: 'Panoplias', community: 'Comunidad', play: 'Jugar gratis', menu: 'Menú', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG táctico por turnos en tu navegador',
     homeDesc: 'Flagrum es un RPG isométrico 2D por turnos para navegador. Elige entre 6 clases, domina 120 hechizos y explora un mundo por descubrir.',
@@ -143,6 +143,8 @@ const es: Dict = {
     classesDesc: 'Las 6 clases de Flagrum: su aspecto y la pasiva única que las distingue en combate.',
     spells: 'Hechizos – Flagrum',
     spellsDesc: 'Enciclopedia de los 120 hechizos de Flagrum: costes, alcance, efectos y rangos.',
+    gear: 'Panoplias – Flagrum',
+    gearDesc: 'Todas las panoplias y objetos de Flagrum: características, niveles y bonus de cada set.',
     community: 'Comunidad – Flagrum',
     communityDesc: 'Únete a la comunidad de Flagrum en Reddit: r/Flagrum_RPG.',
   },
@@ -290,7 +292,7 @@ const es: Dict = {
 const en: Dict = {
   htmlLang: 'en',
   siteName: 'Flagrum',
-  nav: { home: 'Home', classes: 'Classes', spells: 'Spells', community: 'Community', play: 'Play for free', menu: 'Menu', language: 'Language' },
+  nav: { home: 'Home', classes: 'Classes', spells: 'Spells', gear: 'Sets', community: 'Community', play: 'Play for free', menu: 'Menu', language: 'Language' },
   meta: {
     home: 'Flagrum – Turn-based tactical RPG in your browser',
     homeDesc: 'Flagrum is a 2D isometric turn-based browser RPG. Pick one of 6 classes, master 120 spells and explore a world to discover.',
@@ -298,6 +300,8 @@ const en: Dict = {
     classesDesc: 'The 6 classes of Flagrum: their look and the unique passive that sets them apart in combat.',
     spells: 'Spells – Flagrum',
     spellsDesc: 'Encyclopedia of the 120 spells of Flagrum: costs, range, effects and ranks.',
+    gear: 'Sets – Flagrum',
+    gearDesc: 'Every set and item in Flagrum: stats, levels and the bonuses of each set.',
     community: 'Community – Flagrum',
     communityDesc: 'Join the Flagrum community on Reddit: r/Flagrum_RPG.',
   },
@@ -445,7 +449,7 @@ const en: Dict = {
 const pt: Dict = {
   htmlLang: 'pt',
   siteName: 'Flagrum',
-  nav: { home: 'Início', classes: 'Classes', spells: 'Feitiços', community: 'Comunidade', play: 'Jogar grátis', menu: 'Menu', language: 'Idioma' },
+  nav: { home: 'Início', classes: 'Classes', spells: 'Feitiços', gear: 'Conjuntos', community: 'Comunidade', play: 'Jogar grátis', menu: 'Menu', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG tático por turnos no seu navegador',
     homeDesc: 'Flagrum é um RPG isométrico 2D por turnos para navegador. Escolha entre 6 classes, domine 120 feitiços e explore um mundo para descobrir.',
@@ -453,6 +457,8 @@ const pt: Dict = {
     classesDesc: 'As 6 classes de Flagrum: seu visual e a passiva única que as distingue em combate.',
     spells: 'Feitiços – Flagrum',
     spellsDesc: 'Enciclopédia dos 120 feitiços de Flagrum: custos, alcance, efeitos e ranks.',
+    gear: 'Conjuntos – Flagrum',
+    gearDesc: 'Todos os conjuntos e itens de Flagrum: atributos, níveis e os bônus de cada conjunto.',
     community: 'Comunidade – Flagrum',
     communityDesc: 'Junte-se à comunidade de Flagrum no Reddit: r/Flagrum_RPG.',
   },

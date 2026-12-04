@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import SetDetail from '../components/SetDetail.svelte';
+import { gearLabels, gearText } from '../i18n/gear';
+import { href } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { getItem, getSet, itemView, setView } from '../lib/gear';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const g = gearLabels(lang);
+const set = getSet(id)!;
+const view = setView(set, lang);
+const items = view.pieces.map((p) => itemView(getItem(p.id)!, lang));
+const lead = gearText(lang).detailLead(view.pieces.length, view.level);
+---
+
+<Base lang={lang} page="set" id={id} title={`${view.name} – Flagrum`} description={`${view.name}. ${lead}`} image="/game/shop/leyenda.webp">
+  <section class="page-hero" style="--hero-img:url(/game/world/island.webp)">
+    <div class="wrap">
+      <p class="spell-hero__back"><a href={href(lang, 'gear')}>‹ {g.back}</a></p>
+      <h1>{view.name}</h1>
+      <p>{lead}</p>
+      <ul class="set-icons" aria-hidden="true">
+        {view.pieces.map((p) => (
+          <li><img src={`/game/items/${p.id}.webp`} alt="" width="64" height="64" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <SetDetail client:load items={items} bonuses={view.bonuses} labels={g} />
+    </div>
+  </section>
+</Base>

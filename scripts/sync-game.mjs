@@ -5,6 +5,7 @@
 //
 // Writes:
 //   src/data/game.json   classes, class spells (120), summons, in es/en/pt
+//   src/data/gear.json   equipment (items) and sets (panoplias) with bonuses, in es/en/pt
 //   public/game/**       art converted to WebP
 //   public/icons/**      favicons
 // The outputs are committed, so the site never needs the game repo to build.
@@ -117,7 +118,44 @@ for (const id of [...summonIds].sort()) {
   summons[id] = { name: tr(s, locales.summons, id, 'name') };
 }
 
+// ---- gear: equipment items + sets (panoplias)
+const itemLocales = { en: await readLocale('en', 'items'), pt: await readLocale('pt', 'items') };
+const setLocales = { en: await readLocale('en', 'sets'), pt: await readLocale('pt', 'sets') };
+const items = [];
+for (const file of (await readdir(path.join(repo, 'assets/items'))).filter((f) => f.endsWith('.json')).sort()) {
+  const id = file.replace(/\.json$/, '');
+  const it = await readJson('assets/items', file);
+  if (it.type !== 'equipment') continue;
+  items.push({
+    id,
+    name: tr(it, itemLocales, id, 'name'),
+    description: tr(it, itemLocales, id, 'description'),
+    slot: it.slot,
+    level: it.requirements?.level ?? 1,
+    set: it.set ?? null,
+    stats: it.stats ?? [],
+    weapon: it.weapon ?? null,
+    sockets: it.sockets ?? 0,
+    socketed: it.socketed ?? [],
+  });
+}
+const sets = [];
+for (const file of (await readdir(path.join(repo, 'assets/sets'))).filter((f) => f.endsWith('.json')).sort()) {
+  const id = file.replace(/\.json$/, '');
+  const st = await readJson('assets/sets', file);
+  const pieces = items.filter((i) => i.set === id);
+  sets.push({
+    id,
+    name: tr(st, setLocales, id, 'name'),
+    level: Math.max(...pieces.map((p) => p.level)),
+    bonuses: st.bonuses,
+    pieces: pieces.map((p) => p.id),
+  });
+}
+
 await mkdir(path.join(root, 'src/data'), { recursive: true });
+await writeFile(path.join(root, 'src/data/gear.json'), `${JSON.stringify({ items, sets })}\n`);
+console.log(`gear.json: ${items.length} items, ${sets.length} sets`);
 await writeFile(
   path.join(root, 'src/data/game.json'),
   `${JSON.stringify({ classes, spells, summons }, null, 1)}\n`,
@@ -151,6 +189,9 @@ for (const c of classes) {
 }
 for (const id of Object.keys(spells)) {
   await webp(a('icons/spells', `${id}.png`), out('game/spells', `${id}.webp`), { quality: 88 });
+}
+for (const it of items) {
+  await webp(a('items/icons', `${it.id}.png`), out('game/items', `${it.id}.webp`), { width: 128, quality: 88 });
 }
 for (const color of ['blue', 'brown', 'gold', 'green', 'pink', 'purple', 'red']) {
   await webp(a('icons/spell-frames', `${color}.png`), out('game/frames', `${color}.webp`), { quality: 90 });

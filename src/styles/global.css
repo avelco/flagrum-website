@@ -64,6 +64,11 @@
   --gold-hi: #ffd977;
   --bad: #c23b2b;
 
+  --rarity-common: #5cbf3f;
+  --rarity-rare: #3f8fe6;
+  --rarity-epic: #a35de0;
+  --rarity-legendary: #ee7a03;
+
   --el-earth: #d6a659;
   --el-fire: #ff7d52;
   --el-water: #62bdf5;
@@ -1004,4 +1009,29 @@ main {
   .class-card {
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------ sets (panoplias) */
+.set-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.set-icons li {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  border: 3px solid var(--row-edge);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 40%);
+}
+.set-icons img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }

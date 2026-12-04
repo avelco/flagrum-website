@@ -32,47 +32,47 @@
     },
     {
      "spell": "snare_trap",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "twin_daggers",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "hunters_mark",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "swift_strike",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "blinding_sand",
-     "level": 21
+     "level": 15
     },
     {
      "spell": "piercing_dagger",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "assassins_reflexes",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "serpent_nest",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "shadow_stride",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "dagger_fan",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "toxic_cocktail",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "latent_poison",
@@ -128,47 +128,47 @@
     },
     {
      "spell": "shield_turret",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "anchor_bolt",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "repair_drone",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "retractable_harpoon",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "blowtorch",
-     "level": 21
+     "level": 15
     },
     {
      "spell": "bastion_mode",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "shrapnel_grenade",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "combat_automaton",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "hydraulic_strike",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "magnetic_field",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "chain_discharge",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "guided_vehicle",
@@ -224,47 +224,47 @@
     },
     {
      "spell": "fate_thread",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "seal_of_silence",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "evil_eye",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "stone_shackles",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "cursed_debt",
-     "level": 21
+     "level": 15
     },
     {
      "spell": "corrosive_doubt",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "curse_echo",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "cursed_fissure",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "veil_of_omen",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "stacking_hex",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "shadow_exchange",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "soul_combustion",
@@ -320,47 +320,47 @@
     },
     {
      "spell": "recoil_thruster",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "calibrated_shot",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "pressure_jet",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "target_lock",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "triple_burst",
-     "level": 21
+     "level": 15
     },
     {
      "spell": "pulse_mine",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "aether_drain",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "overcharge",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "prismatic_ricochet",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "holographic_decoy",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "unstable_core",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "spectral_phase",
@@ -416,47 +416,47 @@
     },
     {
      "spell": "attack_command",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "feather_gust",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "searing_howl",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "wild_relay",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "ember_tortoise",
-     "level": 20
+     "level": 15
     },
     {
      "spell": "guardian_shell",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "wasp_swarm",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "coordinated_fangs",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "wild_evolution",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "stampede",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "stalking_beast",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "vital_claw",
@@ -512,47 +512,47 @@
     },
     {
      "spell": "jousting_lance",
-     "level": 6
+     "level": 3
     },
     {
      "spell": "challenge",
-     "level": 9
+     "level": 10
     },
     {
      "spell": "breaking_wave",
-     "level": 12
+     "level": 10
     },
     {
      "spell": "steel_wall",
-     "level": 17
+     "level": 15
     },
     {
      "spell": "shield_charge",
-     "level": 21
+     "level": 15
     },
     {
      "spell": "interpose",
-     "level": 27
+     "level": 20
     },
     {
      "spell": "guardians_punishment",
-     "level": 31
+     "level": 20
     },
     {
      "spell": "defensive_rebound",
-     "level": 36
+     "level": 30
     },
     {
      "spell": "banner_of_valor",
-     "level": 42
+     "level": 30
     },
     {
      "spell": "shield_sweep",
-     "level": 48
+     "level": 40
     },
     {
      "spell": "unyielding_anchor",
-     "level": 54
+     "level": 50
     },
     {
      "spell": "cleansing_torrent",
@@ -596,7 +596,7 @@
    "apCost": 3,
    "range": {
     "min": 2,
-    "max": 7
+    "max": 6
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -630,7 +630,7 @@
     {
      "range": {
       "min": 2,
-      "max": 8
+      "max": 7
      }
     },
     {
@@ -646,7 +646,7 @@
     {
      "range": {
       "min": 2,
-      "max": 9
+      "max": 8
      }
     },
     {
@@ -1024,7 +1024,7 @@
   "snare_trap": {
    "id": "snare_trap",
    "classId": "etnarre",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Cepo",
     "en": "Snare",
@@ -1141,7 +1141,7 @@
   "twin_daggers": {
    "id": "twin_daggers",
    "classId": "etnarre",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Dagas Gemelas",
     "en": "Twin Daggers",
@@ -1258,7 +1258,7 @@
   "hunters_mark": {
    "id": "hunters_mark",
    "classId": "etnarre",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Marca del Cazador",
     "en": "Hunter's Mark",
@@ -1345,7 +1345,7 @@
   "swift_strike": {
    "id": "swift_strike",
    "classId": "etnarre",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Golpe Veloz",
     "en": "Swift Strike",
@@ -1360,7 +1360,7 @@
    "apCost": 3,
    "range": {
     "min": 1,
-    "max": 3
+    "max": 4
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -1375,8 +1375,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 13
+     "min": 11,
+     "max": 15
     }
    ],
    "casterEffects": [],
@@ -1386,36 +1386,10 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
-       "max": 13
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 11,
-       "max": 14
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
        "min": 12,
-       "max": 15
+       "max": 16
       }
      ]
-    },
-    {
-     "range": {
-      "min": 1,
-      "max": 4
-     }
     },
     {
      "effects": [
@@ -1423,7 +1397,33 @@
        "type": "damage",
        "element": "air",
        "min": 13,
-       "max": 16
+       "max": 17
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 14,
+       "max": 17
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 1,
+      "max": 5
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
+       "max": 19
       }
      ]
     }
@@ -1432,7 +1432,7 @@
   "blinding_sand": {
    "id": "blinding_sand",
    "classId": "etnarre",
-   "level": 21,
+   "level": 15,
    "name": {
     "es": "Arena Cegadora",
     "en": "Blinding Sand",
@@ -1515,7 +1515,7 @@
   "piercing_dagger": {
    "id": "piercing_dagger",
    "classId": "etnarre",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Daga Perforante",
     "en": "Piercing Dagger",
@@ -1602,7 +1602,7 @@
   "assassins_reflexes": {
    "id": "assassins_reflexes",
    "classId": "etnarre",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Reflejos de Asesino",
     "en": "Assassin's Reflexes",
@@ -1689,7 +1689,7 @@
   "serpent_nest": {
    "id": "serpent_nest",
    "classId": "etnarre",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Nido de Serpientes",
     "en": "Serpent Nest",
@@ -1727,7 +1727,7 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
+       "min": 10,
        "max": 16
       }
      ]
@@ -1748,7 +1748,27 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 13,
+         "min": 12,
+         "max": 17
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "glyph",
+       "turns": 3,
+       "area": {
+        "shape": "cross",
+        "size": 1
+       },
+       "effects": [
+        {
+         "type": "damage",
+         "element": "air",
+         "min": 12,
          "max": 17
         }
        ]
@@ -1769,26 +1789,6 @@
          "type": "damage",
          "element": "air",
          "min": 13,
-         "max": 17
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "glyph",
-       "turns": 3,
-       "area": {
-        "shape": "cross",
-        "size": 1
-       },
-       "effects": [
-        {
-         "type": "damage",
-         "element": "air",
-         "min": 14,
          "max": 18
         }
        ]
@@ -1814,7 +1814,7 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 15,
+         "min": 14,
          "max": 20
         }
        ]
@@ -1826,7 +1826,7 @@
   "shadow_stride": {
    "id": "shadow_stride",
    "classId": "etnarre",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Paso en las Sombras",
     "en": "Shadow Stride",
@@ -1917,7 +1917,7 @@
   "dagger_fan": {
    "id": "dagger_fan",
    "classId": "etnarre",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Abanico de Dagas",
     "en": "Dagger Fan",
@@ -1972,16 +1972,6 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 19
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
        "min": 13,
        "max": 19
       }
@@ -1992,8 +1982,18 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 19
+       "min": 13,
+       "max": 20
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 14,
+       "max": 20
       }
      ]
     },
@@ -2003,7 +2003,7 @@
        "type": "damage",
        "element": "earth",
        "min": 16,
-       "max": 20
+       "max": 21
       }
      ]
     }
@@ -2012,7 +2012,7 @@
   "toxic_cocktail": {
    "id": "toxic_cocktail",
    "classId": "etnarre",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Cóctel Tóxico",
     "en": "Toxic Cocktail",
@@ -2718,6 +2718,12 @@
      "element": "fire",
      "min": 9,
      "max": 13
+    },
+    {
+     "type": "buff",
+     "stat": "damage",
+     "amount": -10,
+     "turns": 1
     }
    ],
    "casterEffects": [],
@@ -2729,6 +2735,12 @@
        "element": "fire",
        "min": 10,
        "max": 14
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
       }
      ]
     },
@@ -2739,6 +2751,12 @@
        "element": "fire",
        "min": 11,
        "max": 14
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
       }
      ]
     },
@@ -2749,6 +2767,12 @@
        "element": "fire",
        "min": 11,
        "max": 15
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -11,
+       "turns": 1
       }
      ]
     },
@@ -2759,6 +2783,12 @@
        "element": "fire",
        "min": 12,
        "max": 15
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -12,
+       "turns": 1
       }
      ]
     },
@@ -2769,6 +2799,12 @@
        "element": "fire",
        "min": 13,
        "max": 15
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -14,
+       "turns": 1
       }
      ]
     }
@@ -2807,8 +2843,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 9,
-     "max": 12
+     "min": 10,
+     "max": 15
     }
    ],
    "casterEffects": [],
@@ -2818,8 +2854,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 10,
-       "max": 14
+       "min": 12,
+       "max": 16
       }
      ]
     },
@@ -2834,8 +2870,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 11,
-       "max": 14
+       "min": 13,
+       "max": 17
       }
      ]
     },
@@ -2850,8 +2886,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 15
+       "min": 15,
+       "max": 18
       }
      ]
     }
@@ -2951,7 +2987,7 @@
   "shield_turret": {
    "id": "shield_turret",
    "classId": "ikusus",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Torreta escudo",
     "en": "Shield Turret",
@@ -3030,7 +3066,7 @@
   "anchor_bolt": {
    "id": "anchor_bolt",
    "classId": "ikusus",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Perno de anclaje",
     "en": "Anchor Bolt",
@@ -3157,7 +3193,7 @@
   "repair_drone": {
    "id": "repair_drone",
    "classId": "ikusus",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Dron reparador",
     "en": "Repair Drone",
@@ -3289,7 +3325,7 @@
   "retractable_harpoon": {
    "id": "retractable_harpoon",
    "classId": "ikusus",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Arpón retráctil",
     "en": "Retractable Harpoon",
@@ -3319,8 +3355,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 8,
-     "max": 12
+     "min": 9,
+     "max": 14
     },
     {
      "type": "pull",
@@ -3334,36 +3370,36 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 8,
-       "max": 12
-      },
-      {
-       "type": "pull",
-       "cells": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 10,
-       "max": 13
-      },
-      {
-       "type": "pull",
-       "cells": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 10,
+       "min": 9,
        "max": 14
+      },
+      {
+       "type": "pull",
+       "cells": 3
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 12,
+       "max": 15
+      },
+      {
+       "type": "pull",
+       "cells": 3
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 12,
+       "max": 16
       },
       {
        "type": "pull",
@@ -3382,8 +3418,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 11,
-       "max": 15
+       "min": 13,
+       "max": 17
       },
       {
        "type": "pull",
@@ -3396,7 +3432,7 @@
   "blowtorch": {
    "id": "blowtorch",
    "classId": "ikusus",
-   "level": 21,
+   "level": 15,
    "name": {
     "es": "Soplete",
     "en": "Blowtorch",
@@ -3426,7 +3462,7 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 5,
+     "min": 4,
      "max": 7
     },
     {
@@ -3444,7 +3480,7 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 5,
+       "min": 4,
        "max": 7
       },
       {
@@ -3474,7 +3510,7 @@
        "type": "poison",
        "element": "fire",
        "min": 3,
-       "max": 5,
+       "max": 4,
        "turns": 2
       }
      ]
@@ -3490,8 +3526,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 6,
-       "max": 9
+       "min": 5,
+       "max": 8
       },
       {
        "type": "poison",
@@ -3507,7 +3543,7 @@
   "bastion_mode": {
    "id": "bastion_mode",
    "classId": "ikusus",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Modo bastión",
     "en": "Bastion Mode",
@@ -3610,7 +3646,7 @@
   "shrapnel_grenade": {
    "id": "shrapnel_grenade",
    "classId": "ikusus",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Granada de metralla",
     "en": "Shrapnel Grenade",
@@ -3641,7 +3677,7 @@
      "type": "damage",
      "element": "fire",
      "min": 10,
-     "max": 15
+     "max": 14
     }
    ],
    "casterEffects": [],
@@ -3651,8 +3687,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 17
+       "min": 11,
+       "max": 16
       }
      ]
     },
@@ -3667,7 +3703,7 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
+       "min": 12,
        "max": 17
       }
      ]
@@ -3684,7 +3720,7 @@
        "type": "damage",
        "element": "fire",
        "min": 14,
-       "max": 18
+       "max": 17
       }
      ]
     }
@@ -3693,7 +3729,7 @@
   "combat_automaton": {
    "id": "combat_automaton",
    "classId": "ikusus",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Autómata de combate",
     "en": "Combat Automaton",
@@ -3773,7 +3809,7 @@
   "hydraulic_strike": {
    "id": "hydraulic_strike",
    "classId": "ikusus",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Golpe hidráulico",
     "en": "Hydraulic Strike",
@@ -3803,8 +3839,12 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 15,
-     "max": 20
+     "min": 14,
+     "max": 18
+    },
+    {
+     "type": "push",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -3814,8 +3854,40 @@
       {
        "type": "damage",
        "element": "water",
+       "min": 15,
+       "max": 19
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
        "min": 16,
        "max": 21
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -3825,7 +3897,11 @@
        "type": "damage",
        "element": "water",
        "min": 17,
-       "max": 21
+       "max": 22
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -3834,28 +3910,12 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 17,
+       "min": 19,
        "max": 23
-      }
-     ]
-    },
-    {
-     "effects": [
+      },
       {
-       "type": "damage",
-       "element": "water",
-       "min": 18,
-       "max": 24
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 20,
-       "max": 25
+       "type": "push",
+       "cells": 1
       }
      ]
     }
@@ -3864,7 +3924,7 @@
   "magnetic_field": {
    "id": "magnetic_field",
    "classId": "ikusus",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Campo magnético",
     "en": "Magnetic Field",
@@ -3944,7 +4004,7 @@
   "chain_discharge": {
    "id": "chain_discharge",
    "classId": "ikusus",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Descarga en cadena",
     "en": "Chain Discharge",
@@ -5012,7 +5072,7 @@
   "fate_thread": {
    "id": "fate_thread",
    "classId": "nixir",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Hilo del destino",
     "en": "Thread of Fate",
@@ -5099,7 +5159,7 @@
   "seal_of_silence": {
    "id": "seal_of_silence",
    "classId": "nixir",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Sello de silencio",
     "en": "Seal of Silence",
@@ -5182,7 +5242,7 @@
   "evil_eye": {
    "id": "evil_eye",
    "classId": "nixir",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Mal de ojo",
     "en": "Evil Eye",
@@ -5263,8 +5323,8 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 8,
+       "min": 4,
+       "max": 7,
        "turns": 4
       }
      ]
@@ -5274,7 +5334,7 @@
   "stone_shackles": {
    "id": "stone_shackles",
    "classId": "nixir",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Grilletes de piedra",
     "en": "Stone Shackles",
@@ -5304,14 +5364,12 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 9,
-     "max": 12
+     "min": 11,
+     "max": 15
     },
     {
-     "type": "poison",
-     "element": "earth",
-     "min": 3,
-     "max": 4,
+     "type": "condition",
+     "condition": "rooted",
      "turns": 1
     }
    ],
@@ -5322,14 +5380,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 14
+       "min": 12,
+       "max": 16
       },
       {
-       "type": "poison",
-       "element": "earth",
-       "min": 3,
-       "max": 4,
+       "type": "condition",
+       "condition": "rooted",
        "turns": 1
       }
      ]
@@ -5339,14 +5395,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 13
+       "min": 13,
+       "max": 17
       },
       {
-       "type": "poison",
-       "element": "earth",
-       "min": 4,
-       "max": 5,
+       "type": "condition",
+       "condition": "rooted",
        "turns": 1
       }
      ]
@@ -5356,14 +5410,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 14
+       "min": 14,
+       "max": 17
       },
       {
-       "type": "poison",
-       "element": "earth",
-       "min": 3,
-       "max": 6,
+       "type": "condition",
+       "condition": "rooted",
        "turns": 1
       }
      ]
@@ -5379,14 +5431,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 14
+       "min": 15,
+       "max": 19
       },
       {
-       "type": "poison",
-       "element": "earth",
-       "min": 5,
-       "max": 6,
+       "type": "condition",
+       "condition": "rooted",
        "turns": 1
       }
      ]
@@ -5396,7 +5446,7 @@
   "cursed_debt": {
    "id": "cursed_debt",
    "classId": "nixir",
-   "level": 21,
+   "level": 15,
    "name": {
     "es": "Deuda maldita",
     "en": "Cursed Debt",
@@ -5420,14 +5470,20 @@
     "size": 0
    },
    "affects": "rivals",
-   "cooldown": 0,
+   "cooldown": 4,
    "perTurn": 1,
    "effects": [
     {
      "type": "poison",
      "element": "earth",
-     "min": 5,
-     "max": 9,
+     "min": 8,
+     "max": 12,
+     "turns": 2
+    },
+    {
+     "type": "buff",
+     "stat": "resistance",
+     "amount": -15,
      "turns": 2
     }
    ],
@@ -5438,8 +5494,14 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 6,
-       "max": 9,
+       "min": 8,
+       "max": 13,
+       "turns": 2
+      },
+      {
+       "type": "buff",
+       "stat": "resistance",
+       "amount": -15,
        "turns": 2
       }
      ]
@@ -5449,8 +5511,14 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 6,
-       "max": 10,
+       "min": 10,
+       "max": 13,
+       "turns": 2
+      },
+      {
+       "type": "buff",
+       "stat": "resistance",
+       "amount": -20,
        "turns": 2
       }
      ]
@@ -5460,8 +5528,14 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 7,
-       "max": 10,
+       "min": 10,
+       "max": 14,
+       "turns": 2
+      },
+      {
+       "type": "buff",
+       "stat": "resistance",
+       "amount": -22,
        "turns": 2
       }
      ]
@@ -5477,8 +5551,14 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 8,
-       "max": 10,
+       "min": 11,
+       "max": 15,
+       "turns": 2
+      },
+      {
+       "type": "buff",
+       "stat": "resistance",
+       "amount": -25,
        "turns": 2
       }
      ]
@@ -5488,7 +5568,7 @@
   "corrosive_doubt": {
    "id": "corrosive_doubt",
    "classId": "nixir",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Duda corrosiva",
     "en": "Corrosive Doubt",
@@ -5575,7 +5655,7 @@
   "curse_echo": {
    "id": "curse_echo",
    "classId": "nixir",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Eco de la maldición",
     "en": "Curse Echo",
@@ -5605,8 +5685,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 13,
-     "max": 17
+     "min": 12,
+     "max": 16
     }
    ],
    "casterEffects": [],
@@ -5616,7 +5696,17 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
+       "min": 14,
+       "max": 17
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 14,
        "max": 18
       }
      ]
@@ -5627,17 +5717,7 @@
        "type": "damage",
        "element": "fire",
        "min": 15,
-       "max": 19
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 20
+       "max": 18
       }
      ]
     },
@@ -5652,8 +5732,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 21
+       "min": 17,
+       "max": 20
       }
      ]
     }
@@ -5662,7 +5742,7 @@
   "cursed_fissure": {
    "id": "cursed_fissure",
    "classId": "nixir",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Fisura maldita",
     "en": "Cursed Fissure",
@@ -5693,7 +5773,11 @@
      "type": "damage",
      "element": "earth",
      "min": 11,
-     "max": 16
+     "max": 15
+    },
+    {
+     "type": "push",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -5705,6 +5789,10 @@
        "element": "earth",
        "min": 12,
        "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -5715,6 +5803,10 @@
        "element": "earth",
        "min": 13,
        "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -5723,8 +5815,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 19
+       "min": 13,
+       "max": 18
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -5739,8 +5835,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
+       "min": 14,
        "max": 20
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     }
@@ -5749,7 +5849,7 @@
   "veil_of_omen": {
    "id": "veil_of_omen",
    "classId": "nixir",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Velo de presagio",
     "en": "Veil of Omen",
@@ -5836,7 +5936,7 @@
   "stacking_hex": {
    "id": "stacking_hex",
    "classId": "nixir",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Maldición acumulativa",
     "en": "Stacking Hex",
@@ -5928,7 +6028,7 @@
   "shadow_exchange": {
    "id": "shadow_exchange",
    "classId": "nixir",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Intercambio de sombras",
     "en": "Shadow Exchange",
@@ -6605,7 +6705,7 @@
    "apCost": 3,
    "range": {
     "min": 2,
-    "max": 7
+    "max": 6
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -6639,7 +6739,7 @@
     {
      "range": {
       "min": 2,
-      "max": 8
+      "max": 7
      }
     },
     {
@@ -6655,7 +6755,7 @@
     {
      "range": {
       "min": 2,
-      "max": 9
+      "max": 8
      }
     },
     {
@@ -6990,7 +7090,7 @@
   "recoil_thruster": {
    "id": "recoil_thruster",
    "classId": "rodarit",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Propulsor de retroceso",
     "en": "Recoil Thruster",
@@ -7055,7 +7155,7 @@
   "calibrated_shot": {
    "id": "calibrated_shot",
    "classId": "rodarit",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Disparo calibrado",
     "en": "Calibrated Shot",
@@ -7097,7 +7197,7 @@
        "type": "damage",
        "element": "air",
        "min": 15,
-       "max": 19
+       "max": 20
       }
      ]
     },
@@ -7142,7 +7242,7 @@
   "pressure_jet": {
    "id": "pressure_jet",
    "classId": "rodarit",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Chorro a presión",
     "en": "Pressure Jet",
@@ -7244,7 +7344,7 @@
   "target_lock": {
    "id": "target_lock",
    "classId": "rodarit",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Marca de objetivo",
     "en": "Target Lock",
@@ -7331,7 +7431,7 @@
   "triple_burst": {
    "id": "triple_burst",
    "classId": "rodarit",
-   "level": 21,
+   "level": 15,
    "name": {
     "es": "Ráfaga triple",
     "en": "Triple Burst",
@@ -7345,8 +7445,8 @@
    "frame": "air",
    "apCost": 4,
    "range": {
-    "min": 2,
-    "max": 6
+    "min": 1,
+    "max": 4
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -7361,20 +7461,20 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 4,
-     "max": 6
+     "min": 5,
+     "max": 8
     },
     {
      "type": "damage",
      "element": "air",
-     "min": 4,
-     "max": 6
+     "min": 5,
+     "max": 8
     },
     {
      "type": "damage",
      "element": "air",
-     "min": 4,
-     "max": 6
+     "min": 5,
+     "max": 8
     }
    ],
    "casterEffects": [],
@@ -7384,20 +7484,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
+       "min": 6,
+       "max": 8
       }
      ]
     },
@@ -7406,20 +7506,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 8
+       "min": 5,
+       "max": 10
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
+       "min": 5,
+       "max": 10
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
+       "min": 5,
+       "max": 10
       }
      ]
     },
@@ -7428,27 +7528,27 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 8
+       "min": 5,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 8
+       "min": 5,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 8
+       "min": 5,
+       "max": 11
       }
      ]
     },
     {
      "range": {
-      "min": 2,
-      "max": 7
+      "min": 1,
+      "max": 5
      }
     },
     {
@@ -7456,20 +7556,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 8
+       "min": 6,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 8
+       "min": 6,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 8
+       "min": 6,
+       "max": 11
       }
      ]
     }
@@ -7478,7 +7578,7 @@
   "pulse_mine": {
    "id": "pulse_mine",
    "classId": "rodarit",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Mina de pulso",
     "en": "Pulse Mine",
@@ -7516,7 +7616,7 @@
        "type": "damage",
        "element": "water",
        "min": 9,
-       "max": 13
+       "max": 12
       }
      ]
     }
@@ -7536,7 +7636,7 @@
          "type": "damage",
          "element": "water",
          "min": 12,
-         "max": 16
+         "max": 15
         }
        ]
       }
@@ -7555,7 +7655,7 @@
          "type": "damage",
          "element": "water",
          "min": 10,
-         "max": 16
+         "max": 15
         }
        ]
       }
@@ -7574,7 +7674,7 @@
          "type": "damage",
          "element": "water",
          "min": 11,
-         "max": 16
+         "max": 15
         }
        ]
       }
@@ -7599,7 +7699,7 @@
          "type": "damage",
          "element": "water",
          "min": 12,
-         "max": 16
+         "max": 15
         }
        ]
       }
@@ -7610,7 +7710,7 @@
   "aether_drain": {
    "id": "aether_drain",
    "classId": "rodarit",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Drenaje de éter",
     "en": "Aether Drain",
@@ -7635,13 +7735,18 @@
    },
    "affects": "rivals",
    "cooldown": 0,
-   "perTurn": 2,
+   "perTurn": 1,
    "effects": [
     {
      "type": "damage",
      "element": "air",
      "min": 9,
      "max": 13
+    },
+    {
+     "type": "reduce",
+     "resource": "ap",
+     "amount": 1
     }
    ],
    "casterEffects": [],
@@ -7653,6 +7758,11 @@
        "element": "air",
        "min": 11,
        "max": 13
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
       }
      ]
     },
@@ -7663,6 +7773,11 @@
        "element": "air",
        "min": 11,
        "max": 14
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
       }
      ]
     },
@@ -7673,6 +7788,11 @@
        "element": "air",
        "min": 12,
        "max": 15
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
       }
      ]
     },
@@ -7689,6 +7809,11 @@
        "element": "air",
        "min": 13,
        "max": 15
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
       }
      ]
     }
@@ -7697,7 +7822,7 @@
   "overcharge": {
    "id": "overcharge",
    "classId": "rodarit",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Sobrecarga",
     "en": "Overcharge",
@@ -7800,7 +7925,7 @@
   "prismatic_ricochet": {
    "id": "prismatic_ricochet",
    "classId": "rodarit",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Rebote prismático",
     "en": "Prismatic Ricochet",
@@ -7883,7 +8008,7 @@
   "holographic_decoy": {
    "id": "holographic_decoy",
    "classId": "rodarit",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Señuelo holográfico",
     "en": "Holographic Decoy",
@@ -7962,7 +8087,7 @@
   "unstable_core": {
    "id": "unstable_core",
    "classId": "rodarit",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Núcleo inestable",
     "en": "Unstable Core",
@@ -7993,7 +8118,7 @@
      "type": "poison",
      "element": "water",
      "min": 15,
-     "max": 21,
+     "max": 20,
      "turns": 1
     }
    ],
@@ -8005,6 +8130,17 @@
        "type": "poison",
        "element": "water",
        "min": 17,
+       "max": 21,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "poison",
+       "element": "water",
+       "min": 18,
        "max": 22,
        "turns": 1
       }
@@ -8016,18 +8152,7 @@
        "type": "poison",
        "element": "water",
        "min": 18,
-       "max": 23,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "poison",
-       "element": "water",
-       "min": 19,
-       "max": 25,
+       "max": 24,
        "turns": 1
       }
      ]
@@ -8043,8 +8168,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 21,
-       "max": 26,
+       "min": 20,
+       "max": 25,
        "turns": 1
       }
      ]
@@ -8195,8 +8320,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 19,
-     "max": 25
+     "min": 20,
+     "max": 27
     }
    ],
    "casterEffects": [],
@@ -8206,8 +8331,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 21,
-       "max": 27
+       "min": 23,
+       "max": 29
       }
      ]
     },
@@ -8222,8 +8347,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 23,
-       "max": 30
+       "min": 24,
+       "max": 32
       }
      ]
     },
@@ -8239,8 +8364,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 25,
-       "max": 33
+       "min": 26,
+       "max": 35
       }
      ]
     }
@@ -8744,8 +8869,12 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 8,
-     "max": 13
+     "min": 7,
+     "max": 12
+    },
+    {
+     "type": "pull",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -8755,8 +8884,12 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 10,
-       "max": 13
+       "min": 9,
+       "max": 12
+      },
+      {
+       "type": "pull",
+       "cells": 1
       }
      ]
     },
@@ -8771,8 +8904,12 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 11,
-       "max": 14
+       "min": 10,
+       "max": 13
+      },
+      {
+       "type": "pull",
+       "cells": 1
       }
      ]
     },
@@ -8787,8 +8924,12 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 15
+       "min": 11,
+       "max": 14
+      },
+      {
+       "type": "pull",
+       "cells": 1
       }
      ]
     }
@@ -8914,7 +9055,7 @@
   "attack_command": {
    "id": "attack_command",
    "classId": "saksiw",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Orden de ataque",
     "en": "Attack Command",
@@ -8994,7 +9135,7 @@
   "feather_gust": {
    "id": "feather_gust",
    "classId": "saksiw",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Ráfaga de plumas",
     "en": "Feather Gust",
@@ -9081,7 +9222,7 @@
   "searing_howl": {
    "id": "searing_howl",
    "classId": "saksiw",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Aullido abrasador",
     "en": "Searing Howl",
@@ -9168,7 +9309,7 @@
   "wild_relay": {
    "id": "wild_relay",
    "classId": "saksiw",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Relevo salvaje",
     "en": "Wild Relay",
@@ -9230,7 +9371,7 @@
   "ember_tortoise": {
    "id": "ember_tortoise",
    "classId": "saksiw",
-   "level": 20,
+   "level": 15,
    "name": {
     "es": "Invocación del jabalí",
     "en": "Wild Boar Summoning",
@@ -9310,7 +9451,7 @@
   "guardian_shell": {
    "id": "guardian_shell",
    "classId": "saksiw",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Caparazón guardián",
     "en": "Guardian Shell",
@@ -9427,7 +9568,7 @@
   "wasp_swarm": {
    "id": "wasp_swarm",
    "classId": "saksiw",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Enjambre de avispas",
     "en": "Wasp Swarm",
@@ -9469,8 +9610,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
-       "max": 5,
+       "min": 3,
+       "max": 6,
        "turns": 3
       }
      ]
@@ -9481,7 +9622,7 @@
        "type": "poison",
        "element": "air",
        "min": 3,
-       "max": 5,
+       "max": 6,
        "turns": 4
       }
      ]
@@ -9492,7 +9633,7 @@
        "type": "poison",
        "element": "air",
        "min": 3,
-       "max": 6,
+       "max": 7,
        "turns": 4
       }
      ]
@@ -9509,7 +9650,7 @@
        "type": "poison",
        "element": "air",
        "min": 3,
-       "max": 7,
+       "max": 8,
        "turns": 4
       }
      ]
@@ -9519,7 +9660,7 @@
   "coordinated_fangs": {
    "id": "coordinated_fangs",
    "classId": "saksiw",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Colmillos coordinados",
     "en": "Coordinated Fangs",
@@ -9550,11 +9691,21 @@
      "type": "damage",
      "element": "fire",
      "min": 13,
-     "max": 18
+     "max": 17
     }
    ],
    "casterEffects": [],
    "ranks": [
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 15,
+       "max": 18
+      }
+     ]
+    },
     {
      "effects": [
       {
@@ -9576,16 +9727,6 @@
      ]
     },
     {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 21
-      }
-     ]
-    },
-    {
      "range": {
       "min": 1,
       "max": 6
@@ -9597,7 +9738,7 @@
        "type": "damage",
        "element": "fire",
        "min": 18,
-       "max": 22
+       "max": 21
       }
      ]
     }
@@ -9606,7 +9747,7 @@
   "wild_evolution": {
    "id": "wild_evolution",
    "classId": "saksiw",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Evolución salvaje",
     "en": "Wild Evolution",
@@ -9712,7 +9853,7 @@
   "stampede": {
    "id": "stampede",
    "classId": "saksiw",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Estampida",
     "en": "Stampede",
@@ -9816,7 +9957,7 @@
   "stalking_beast": {
    "id": "stalking_beast",
    "classId": "saksiw",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Bestia acechante",
     "en": "Stalking Beast",
@@ -10691,22 +10832,22 @@
   "jousting_lance": {
    "id": "jousting_lance",
    "classId": "velarios",
-   "level": 6,
+   "level": 3,
    "name": {
     "es": "Lanza de justa",
     "en": "Jousting Lance",
     "pt": "Lança de Justa"
    },
    "description": {
-    "es": "Golpea con la lanza a un enemigo situado a corta distancia.",
-    "en": "Strikes an enemy at short range with the lance.",
-    "pt": "Golpeia com a lança um inimigo a curta distância."
+    "es": "Carga con la lanza en línea recta contra un enemigo.",
+    "en": "Charges an enemy in a straight line with the lance.",
+    "pt": "Investe com a lança em linha reta contra um inimigo."
    },
    "frame": "earth",
    "apCost": 3,
    "range": {
     "min": 2,
-    "max": 3
+    "max": 5
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -10721,8 +10862,12 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 9,
-     "max": 13
+     "min": 10,
+     "max": 15
+    },
+    {
+     "type": "push",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -10732,15 +10877,19 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 14
+       "min": 11,
+       "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
     {
      "range": {
       "min": 2,
-      "max": 4
+      "max": 6
      }
     },
     {
@@ -10748,15 +10897,19 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 15
+       "min": 12,
+       "max": 18
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
     {
      "range": {
       "min": 2,
-      "max": 5
+      "max": 7
      }
     },
     {
@@ -10765,7 +10918,11 @@
        "type": "damage",
        "element": "earth",
        "min": 13,
-       "max": 16
+       "max": 19
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     }
@@ -10774,7 +10931,7 @@
   "challenge": {
    "id": "challenge",
    "classId": "velarios",
-   "level": 9,
+   "level": 10,
    "name": {
     "es": "Desafío",
     "en": "Challenge",
@@ -10861,7 +11018,7 @@
   "breaking_wave": {
    "id": "breaking_wave",
    "classId": "velarios",
-   "level": 12,
+   "level": 10,
    "name": {
     "es": "Ola rompiente",
     "en": "Breaking Wave",
@@ -10902,8 +11059,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 12,
+       "max": 16
       }
      ]
     },
@@ -10912,8 +11069,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 12,
+       "max": 16
       },
       {
        "type": "push",
@@ -10960,7 +11117,7 @@
   "steel_wall": {
    "id": "steel_wall",
    "classId": "velarios",
-   "level": 17,
+   "level": 15,
    "name": {
     "es": "Muro de acero",
     "en": "Steel Wall",
@@ -11066,7 +11223,7 @@
   "shield_charge": {
    "id": "shield_charge",
    "classId": "velarios",
-   "level": 21,
+   "level": 15,
    "name": {
     "es": "Embestida",
     "en": "Shield Charge",
@@ -11097,7 +11254,11 @@
      "type": "damage",
      "element": "earth",
      "min": 13,
-     "max": 17
+     "max": 18
+    },
+    {
+     "type": "push",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -11108,7 +11269,11 @@
        "type": "damage",
        "element": "earth",
        "min": 15,
-       "max": 19
+       "max": 20
+      },
+      {
+       "type": "push",
+       "cells": 1
       }
      ]
     },
@@ -11118,7 +11283,11 @@
        "type": "damage",
        "element": "earth",
        "min": 15,
-       "max": 19
+       "max": 20
+      },
+      {
+       "type": "push",
+       "cells": 1
       },
       {
        "type": "reduce",
@@ -11132,8 +11301,12 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
+       "min": 17,
        "max": 20
+      },
+      {
+       "type": "push",
+       "cells": 1
       },
       {
        "type": "reduce",
@@ -11154,7 +11327,11 @@
        "type": "damage",
        "element": "earth",
        "min": 18,
-       "max": 21
+       "max": 22
+      },
+      {
+       "type": "push",
+       "cells": 1
       },
       {
        "type": "reduce",
@@ -11168,7 +11345,7 @@
   "interpose": {
    "id": "interpose",
    "classId": "velarios",
-   "level": 27,
+   "level": 20,
    "name": {
     "es": "Interposición",
     "en": "Interpose",
@@ -11230,7 +11407,7 @@
   "guardians_punishment": {
    "id": "guardians_punishment",
    "classId": "velarios",
-   "level": 31,
+   "level": 20,
    "name": {
     "es": "Castigo del guardián",
     "en": "Guardian's Punishment",
@@ -11245,7 +11422,7 @@
    "apCost": 3,
    "range": {
     "min": 1,
-    "max": 2
+    "max": 4
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -11260,8 +11437,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 10,
-     "max": 13
+     "min": 11,
+     "max": 15
     }
    ],
    "casterEffects": [],
@@ -11271,31 +11448,15 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 11,
-       "max": 15
+       "min": 13,
+       "max": 17
       }
      ]
     },
     {
      "range": {
       "min": 1,
-      "max": 3
-     }
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 12,
-       "max": 16
-      }
-     ]
-    },
-    {
-     "range": {
-      "min": 1,
-      "max": 4
+      "max": 5
      }
     },
     {
@@ -11304,7 +11465,23 @@
        "type": "damage",
        "element": "water",
        "min": 14,
-       "max": 16
+       "max": 17
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 1,
+      "max": 6
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 15,
+       "max": 19
       }
      ]
     }
@@ -11313,7 +11490,7 @@
   "defensive_rebound": {
    "id": "defensive_rebound",
    "classId": "velarios",
-   "level": 36,
+   "level": 30,
    "name": {
     "es": "Rebote defensivo",
     "en": "Defensive Rebound",
@@ -11404,7 +11581,7 @@
   "banner_of_valor": {
    "id": "banner_of_valor",
    "classId": "velarios",
-   "level": 42,
+   "level": 30,
    "name": {
     "es": "Estandarte de valor",
     "en": "Banner of Valor",
@@ -11496,7 +11673,7 @@
   "shield_sweep": {
    "id": "shield_sweep",
    "classId": "velarios",
-   "level": 48,
+   "level": 40,
    "name": {
     "es": "Barrido de escudo",
     "en": "Shield Sweep",
@@ -11526,8 +11703,12 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 12,
-     "max": 17
+     "min": 11,
+     "max": 15
+    },
+    {
+     "type": "push",
+     "cells": 1
     }
    ],
    "casterEffects": [],
@@ -11537,8 +11718,52 @@
       {
        "type": "damage",
        "element": "earth",
+       "min": 12,
+       "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 12,
+       "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
        "min": 13,
-       "max": 18
+       "max": 17
+      },
+      {
+       "type": "push",
+       "cells": 1
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
       }
      ]
     },
@@ -11549,6 +11774,10 @@
        "element": "earth",
        "min": 13,
        "max": 18
+      },
+      {
+       "type": "push",
+       "cells": 1
       },
       {
        "type": "buff",
@@ -11564,39 +11793,11 @@
        "type": "damage",
        "element": "earth",
        "min": 14,
-       "max": 19
-      },
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 15,
        "max": 20
       },
       {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 16,
-       "max": 22
+       "type": "push",
+       "cells": 1
       },
       {
        "type": "buff",
@@ -11611,7 +11812,7 @@
   "unyielding_anchor": {
    "id": "unyielding_anchor",
    "classId": "velarios",
-   "level": 54,
+   "level": 50,
    "name": {
     "es": "Ancla inamovible",
     "en": "Unyielding Anchor",

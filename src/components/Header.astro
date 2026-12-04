@@ -11,11 +11,12 @@ interface Props {
 const { lang, page, id } = Astro.props;
 const d = t(lang);
 const alts = alternates(page, id);
-const section = page === 'class' ? 'classes' : page === 'spell' ? 'spells' : page;
+const section = page === 'class' ? 'classes' : page === 'spell' ? 'spells' : page === 'set' ? 'gear' : page;
 const links = [
   { key: 'home', label: d.nav.home },
   { key: 'classes', label: d.nav.classes },
   { key: 'spells', label: d.nav.spells },
+  { key: 'gear', label: d.nav.gear },
   { key: 'community', label: d.nav.community },
 ].map((l) => ({ ...l, href: href(lang, l.key as Page), current: l.key === section }));
 ---

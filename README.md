@@ -13,6 +13,8 @@ Public URL: https://website.flagrum.surfingbird.space/
 | Classes (6) | `/es/clases/` | `/en/classes/` | `/pt/classes/` |
 | Class | `/es/clases/<id>/` | `/en/classes/<id>/` | `/pt/classes/<id>/` |
 | Spells (120) | `/es/hechizos/` | `/en/spells/` | `/pt/feiticos/` |
+| Sets + items (48 / 396) | `/es/panoplias/` | `/en/sets/` | `/pt/conjuntos/` |
+| Set (bonuses + pieces) | `/es/panoplias/<id>/` | `/en/sets/<id>/` | `/pt/conjuntos/<id>/` |
 | Spell (ranks 1–6) | `/es/hechizos/<id>/` | `/en/spells/<id>/` | `/pt/feiticos/<id>/` |
 | Community → r/Flagrum_RPG | `/es/comunidad/` | `/en/community/` | `/pt/comunidade/` |
 
@@ -40,7 +42,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 ## Game content
 
-Classes, spells, translations and art come from the game repo and are committed here
+Classes, spells, equipment (`src/data/gear.json`: items, sets and bonuses), translations and art come from the game repo and are committed here
 (`src/data/game.json`, `public/game/`, `public/fonts/`, `public/icons/`), so building the site never
 needs the game repo. After the game's content changes, re-sync:
 

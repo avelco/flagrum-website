@@ -1,12 +1,12 @@
 import { DEFAULT_LANG, LANGS, type Lang } from './ui';
 
-export type Page = 'home' | 'classes' | 'class' | 'spells' | 'spell' | 'community';
+export type Page = 'home' | 'classes' | 'class' | 'spells' | 'spell' | 'gear' | 'set' | 'community';
 
 // Translated URL slugs: /es/clases, /en/classes, /pt/classes, /pt/feiticos…
-export const SLUGS: Record<Lang, { classes: string; spells: string; community: string }> = {
-  es: { classes: 'clases', spells: 'hechizos', community: 'comunidad' },
-  en: { classes: 'classes', spells: 'spells', community: 'community' },
-  pt: { classes: 'classes', spells: 'feiticos', community: 'comunidade' },
+export const SLUGS: Record<Lang, { classes: string; spells: string; gear: string; community: string }> = {
+  es: { classes: 'clases', spells: 'hechizos', gear: 'panoplias', community: 'comunidad' },
+  en: { classes: 'classes', spells: 'spells', gear: 'sets', community: 'community' },
+  pt: { classes: 'classes', spells: 'feiticos', gear: 'conjuntos', community: 'comunidade' },
 };
 
 export function href(lang: Lang, page: Page, id?: string): string {
@@ -22,6 +22,10 @@ export function href(lang: Lang, page: Page, id?: string): string {
       return `/${lang}/${s.spells}/`;
     case 'spell':
       return `/${lang}/${s.spells}/${id}/`;
+    case 'gear':
+      return `/${lang}/${s.gear}/`;
+    case 'set':
+      return `/${lang}/${s.gear}/${id}/`;
     case 'community':
       return `/${lang}/${s.community}/`;
   }

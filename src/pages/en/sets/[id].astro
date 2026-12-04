@@ -1,0 +1,9 @@
+---
+import GearSet from '../../../views/GearSet.astro';
+import { gearSets } from '../../../lib/gear';
+export const prerender = true;
+export const getStaticPaths = () => gearSets.map((s) => ({ params: { id: s.id } }));
+const { id } = Astro.params;
+---
+
+<GearSet lang="en" id={id!} />

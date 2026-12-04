@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import GearExplorer from '../components/GearExplorer.svelte';
+import { gearLabels } from '../i18n/gear';
+import { t, type Lang } from '../i18n/ui';
+import { SLOT_ORDER, STAT_ORDER, gearItems, gearSets, itemView, setView } from '../lib/gear';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const g = gearLabels(lang);
+const sets = gearSets.map((s) => setView(s, lang));
+const items = gearItems.map((i) => itemView(i, lang));
+const present = new Set(items.flatMap((i) => i.stats.map((s) => s.stat)));
+for (const s of sets) for (const st of s.stats) present.add(st);
+const statKeys = STAT_ORDER.filter((s) => present.has(s));
+---
+
+<Base lang={lang} page="gear" title={d.meta.gear} description={d.meta.gearDesc} image="/game/shop/leyenda.webp">
+  <section class="page-hero" style="--hero-img:url(/game/world/island.webp)">
+    <div class="wrap">
+      <h1>{g.title}</h1>
+      <p>{g.lead}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <GearExplorer client:load sets={sets} items={items} labels={g} slots={SLOT_ORDER} statKeys={statKeys} />
+    </div>
+  </section>
+</Base>
