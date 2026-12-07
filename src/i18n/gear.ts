@@ -29,6 +29,14 @@ export interface GearText {
   levelN: string;
   bonusTitle: string;
   bonusNote: string;
+  dropsTitle: string;
+  dropKinds: Record<'monster' | 'chest' | 'quest' | 'npc', string>;
+  dropGuaranteed: string;
+  dropLevel: string;
+  dropBoss: string;
+  dropMinLevel: string;
+  dropChance: string;
+  weaponsNote: string;
   bonusActive: string;
   noBonusYet: string;
   equipped: string;
@@ -48,8 +56,6 @@ export interface GearText {
   back: string;
   weapon: string;
   apRange: (ap: number, min: number, max: number) => string;
-  sockets: (n: number) => string;
-  socketed: string;
   statsTitle: string;
   slots: Record<string, string>;
   rarities: Record<'common' | 'rare' | 'epic' | 'legendary', string>;
@@ -62,7 +68,7 @@ const es: GearText = {
   lead: 'Todos los sets y piezas de equipo del juego, con sus características y los bonus que se activan al juntar piezas.',
   tabSets: 'Panoplias',
   tabItems: 'Objetos',
-  search: 'Buscar por nombre…',
+  search: 'Buscar por nombre o monstruo…',
   all: 'Todos',
   level: 'Nivel',
   levelFrom: 'Desde nivel',
@@ -91,6 +97,14 @@ const es: GearText = {
   levelN: 'Nivel {n}',
   bonusTitle: 'Bonus de la panoplia',
   bonusNote: 'Bonus por piezas equipadas: se suma a las características de las piezas. Cada umbral reemplaza al anterior, no se acumulan.',
+  dropsTitle: 'Dónde se consigue',
+  dropKinds: { monster: 'Monstruo', chest: 'Cofre', quest: 'Misión', npc: 'NPC' },
+  dropGuaranteed: 'Seguro',
+  dropLevel: 'Nivel {n}',
+  dropBoss: 'Jefe',
+  dropMinLevel: 'solo si el monstruo es de nivel {n} o más',
+  dropChance: 'Prob. de drop',
+  weaponsNote: 'Ninguna panoplia incluye armas: estas son las armas del juego, objetos sueltos que se combinan con cualquier panoplia.',
   bonusActive: 'Bonus activo',
   noBonusYet: 'Aún no llegas al primer umbral de piezas.',
   equipped: 'Equipada',
@@ -110,8 +124,6 @@ const es: GearText = {
   back: 'Todas las panoplias',
   weapon: 'Arma',
   apRange: (ap, min, max) => `${ap} PA · alcance ${min === max ? max : `${min}–${max}`}`,
-  sockets: (n) => `${n} ${n === 1 ? 'hueco' : 'huecos'} de hechizo`,
-  socketed: 'Hechizo engarzado',
   statsTitle: 'Características',
   slots: { hat: 'Sombrero', cloak: 'Capa', shoulders: 'Hombreras', amulet: 'Amuleto', ring: 'Anillo', belt: 'Cinturón', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
   rarities: { common: 'Común', rare: 'Raro', epic: 'Épico', legendary: 'Legendario' },
@@ -130,7 +142,7 @@ const en: GearText = {
   lead: 'Every set and piece of equipment in the game, with their stats and the bonuses that unlock as you gather pieces.',
   tabSets: 'Sets',
   tabItems: 'Items',
-  search: 'Search by name…',
+  search: 'Search by name or monster…',
   all: 'All',
   level: 'Level',
   levelFrom: 'From level',
@@ -159,6 +171,14 @@ const en: GearText = {
   levelN: 'Level {n}',
   bonusTitle: 'Set bonus',
   bonusNote: 'Bonus for equipped pieces: it is added on top of the pieces\' own stats. Each threshold replaces the previous one; they do not stack.',
+  dropsTitle: 'Where to get it',
+  dropKinds: { monster: 'Monster', chest: 'Chest', quest: 'Quest', npc: 'NPC' },
+  dropGuaranteed: 'Guaranteed',
+  dropLevel: 'Level {n}',
+  dropBoss: 'Boss',
+  dropMinLevel: 'only from a monster of level {n} or higher',
+  dropChance: 'Drop chance',
+  weaponsNote: 'No set includes weapons: these are the weapons of the game, loose items you can combine with any set.',
   bonusActive: 'Active bonus',
   noBonusYet: 'You have not reached the first piece threshold yet.',
   equipped: 'Equipped',
@@ -178,8 +198,6 @@ const en: GearText = {
   back: 'All sets',
   weapon: 'Weapon',
   apRange: (ap, min, max) => `${ap} AP · range ${min === max ? max : `${min}–${max}`}`,
-  sockets: (n) => `${n} spell ${n === 1 ? 'socket' : 'sockets'}`,
-  socketed: 'Socketed spell',
   statsTitle: 'Stats',
   slots: { hat: 'Hat', cloak: 'Cloak', shoulders: 'Shoulders', amulet: 'Amulet', ring: 'Ring', belt: 'Belt', boots: 'Boots', weapon: 'Weapon', shield: 'Shield' },
   rarities: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
@@ -198,7 +216,7 @@ const pt: GearText = {
   lead: 'Todos os conjuntos e peças de equipamento do jogo, com seus atributos e os bônus que se ativam ao juntar peças.',
   tabSets: 'Conjuntos',
   tabItems: 'Itens',
-  search: 'Buscar pelo nome…',
+  search: 'Buscar por nome ou monstro…',
   all: 'Todos',
   level: 'Nível',
   levelFrom: 'Do nível',
@@ -227,6 +245,14 @@ const pt: GearText = {
   levelN: 'Nível {n}',
   bonusTitle: 'Bônus do conjunto',
   bonusNote: 'Bônus por peças equipadas: soma-se aos atributos das peças. Cada marco substitui o anterior, não se acumulam.',
+  dropsTitle: 'Onde conseguir',
+  dropKinds: { monster: 'Monstro', chest: 'Baú', quest: 'Missão', npc: 'NPC' },
+  dropGuaranteed: 'Garantido',
+  dropLevel: 'Nível {n}',
+  dropBoss: 'Chefe',
+  dropMinLevel: 'só se o monstro for de nível {n} ou mais',
+  dropChance: 'Chance de drop',
+  weaponsNote: 'Nenhum conjunto inclui armas: estas são as armas do jogo, itens avulsos que se combinam com qualquer conjunto.',
   bonusActive: 'Bônus ativo',
   noBonusYet: 'Você ainda não chegou ao primeiro marco de peças.',
   equipped: 'Equipada',
@@ -246,8 +272,6 @@ const pt: GearText = {
   back: 'Todos os conjuntos',
   weapon: 'Arma',
   apRange: (ap, min, max) => `${ap} PA · alcance ${min === max ? max : `${min}–${max}`}`,
-  sockets: (n) => `${n} ${n === 1 ? 'espaço' : 'espaços'} de feitiço`,
-  socketed: 'Feitiço encaixado',
   statsTitle: 'Atributos',
   slots: { hat: 'Chapéu', cloak: 'Capa', shoulders: 'Ombreiras', amulet: 'Amuleto', ring: 'Anel', belt: 'Cinto', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
   rarities: { common: 'Comum', rare: 'Raro', epic: 'Épico', legendary: 'Lendário' },
@@ -268,7 +292,7 @@ export const gearText = (lang: Lang): GearText => texts[lang];
 
 /** The labels the islands get: serialisable, so without the functions (those run on the server). */
 export function gearLabels(lang: Lang) {
-  const { apRange: _a, sockets: _s, detailLead: _d, ...labels } = gearText(lang);
+  const { apRange: _a, detailLead: _d, ...labels } = gearText(lang);
   return labels;
 }
 export type GearLabels = ReturnType<typeof gearLabels>;

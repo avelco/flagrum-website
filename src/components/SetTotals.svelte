@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { rangeText, setTotals, signed, statIcon, unit, type BonusStep, type PieceStats } from '../lib/gearFormat';
+  import StatIcon from './StatIcon.svelte';
+  import { rangeText, setTotals, signed, unit, type BonusStep, type PieceStats } from '../lib/gearFormat';
   import type { GearLabels } from '../i18n/gear';
 
   let {
@@ -26,7 +27,7 @@
     {#each lines as l (l.stat)}
       <div class="tot__row" role="row">
         <span role="cell" class="tot__stat">
-          {#if statIcon(l.stat)}<img src={statIcon(l.stat)} alt="" width="16" height="16" />{:else}<i></i>{/if}
+          <StatIcon stat={l.stat} />
           {labels.stats[l.stat] ?? l.stat}
         </span>
         <span role="cell" class="tot__muted">
@@ -70,17 +71,6 @@
     display: flex;
     gap: 7px;
     align-items: center;
-  }
-  .tot__stat img {
-    width: 16px;
-    height: 16px;
-  }
-  .tot__stat i {
-    width: 7px;
-    height: 7px;
-    margin: 0 4.5px;
-    background: var(--gold);
-    transform: rotate(45deg);
   }
   .tot__muted {
     color: var(--ink-soft);

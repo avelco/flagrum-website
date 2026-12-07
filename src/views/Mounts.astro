@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import MountExplorer from '../components/MountExplorer.svelte';
+import { mountLabels, mountText } from '../i18n/mounts';
+import { t, type Lang } from '../i18n/ui';
+import { gearMounts, mountRules, mountView } from '../lib/gear';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const m = mountText(lang);
+const mounts = gearMounts.map((x) => mountView(x, lang));
+---
+
+<Base lang={lang} page="mounts" title={d.meta.mounts} description={d.meta.mountsDesc} image="/game/shop/cosmeticos.webp">
+  <section class="page-hero" style="--hero-img:url(/game/shop/cosmeticos.webp)">
+    <div class="wrap">
+      <h1>{m.title}</h1>
+      <p>{m.lead}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="panel panel--pad mount-rules">
+        <h2>{m.rulesTitle}</h2>
+        <ul>
+          {m.rules(mountRules.speedPct, mountRules.bagSlots).map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <MountExplorer client:load mounts={mounts} labels={mountLabels(lang)} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mount-rules h2 {
+    margin: 0 0 10px;
+  }
+  .mount-rules ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+  }
+</style>

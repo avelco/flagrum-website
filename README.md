@@ -13,9 +13,10 @@ Public URL: https://website.flagrum.surfingbird.space/
 | Classes (6) | `/es/clases/` | `/en/classes/` | `/pt/classes/` |
 | Class | `/es/clases/<id>/` | `/en/classes/<id>/` | `/pt/classes/<id>/` |
 | Spells (120) | `/es/hechizos/` | `/en/spells/` | `/pt/feiticos/` |
-| Sets + items (48 / 396) | `/es/panoplias/` | `/en/sets/` | `/pt/conjuntos/` |
+| Sets + items (48 / 396; opens on items) | `/es/panoplias/` | `/en/sets/` | `/pt/conjuntos/` |
 | Set (bonuses + pieces) | `/es/panoplias/<id>/` | `/en/sets/<id>/` | `/pt/conjuntos/<id>/` |
 | Spell (ranks 1–6) | `/es/hechizos/<id>/` | `/en/spells/<id>/` | `/pt/feiticos/<id>/` |
+| Mounts (13; own section) | `/es/monturas/` | `/en/mounts/` | `/pt/montarias/` |
 | Community → r/Flagrum_RPG | `/es/comunidad/` | `/en/community/` | `/pt/comunidade/` |
 
 `/` redirects by `Accept-Language` (Spanish by default). `/up` is liveness, `/api/health` checks Postgres.
@@ -52,9 +53,10 @@ FLAGRUM_REPO=/path/to/flagrum npm run sync:game   # default: ../../flagrum
 
 It runs `scripts/sync-game.mjs` in a throwaway `node:22-alpine` container (same `sharp` build as the
 dev container) and converts the art to WebP. Only the 120 player spells are published (not monster or
-summon spells). They are found by walking the classes' legacy `kit`, which is only the *source list*:
-since the game's ADR-071/ADR-080 a class is just appearance + one passive, and spells drop as loot,
-are socketed into gear and rank up by use — so the site never ties a spell to a class. The passive
+summon spells). Since 2026-12-04 each class learns its own 20 spells by level (`spells` in the class
+file, same list as `kit`), so the class page shows its spell book and every spell page names the class
+that learns it. Ranks are bought with spell points (2 per level, rank N costs N − 1) and the game caps
+them at 5 for now: the site shows rank 6 but marks it closed (`RANK_CAP` in `src/lib/game.ts`). The passive
 texts and decorative accent colours live in `src/data/classMeta.ts`.
 
 Spell text is built by `src/lib/spellText.ts`, a port of the game client's `effectLines()`

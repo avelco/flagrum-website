@@ -4,7 +4,7 @@ import RankSelector from '../components/RankSelector.svelte';
 import SpellIcon from '../components/SpellIcon.svelte';
 import { href } from '../i18n/routes';
 import { t, type Lang } from '../i18n/ui';
-import { allSpells, getSpell } from '../lib/game';
+import { classSpells, getClass, getSpell } from '../lib/game';
 import { CRIT_BASE_PCT } from '../lib/spellText';
 import { rankViews } from '../lib/spellView';
 
@@ -16,12 +16,10 @@ const { lang, id } = Astro.props;
 const d = t(lang);
 const spell = getSpell(id)!;
 const ranks = rankViews(spell, lang);
-// Spells are not tied to a class: suggest others of the same type, closest in level first.
-const related = allSpells()
-  .filter((s) => s.id !== id && s.frame === spell.frame)
-  .sort((a, b) => Math.abs(a.level - spell.level) - Math.abs(b.level - spell.level) || a.level - b.level)
-  .slice(0, 12)
-  .sort((a, b) => a.level - b.level);
+const cls = getClass(spell.classId)!;
+const className = cls.name[lang];
+// The rest of the class's spells, in the order it learns them.
+const related = classSpells(spell.classId).filter((s) => s.id !== id);
 const name = spell.name[lang];
 ---
 
@@ -36,9 +34,10 @@ const name = spell.name[lang];
           <p>{spell.description[lang]}</p>
           <dl class="spell-stats">
             <div class="spell-stat"><dt>{d.spells.element}</dt><dd>{d.spells.frames[spell.frame]}</dd></div>
+            <div class="spell-stat"><dt>{d.spells.classLabel}</dt><dd><a href={href(lang, 'class', cls.id)}>{className}</a></dd></div>
             <div class="spell-stat"><dt>{d.classes.level}</dt><dd>{spell.level}</dd></div>
           </dl>
-          <p class="spell-hero__hint">{d.spells.levelHint(spell.level)}</p>
+          <p class="spell-hero__hint">{d.spells.learnHint(spell.level, className)}</p>
         </div>
       </div>
     </div>
@@ -60,11 +59,13 @@ const name = spell.name[lang];
             rangeDiagram: d.spells.rangeDiagram,
             areaDiagram: d.spells.areaDiagram,
             self: d.spells.self,
+            locked: d.spells.rankLocked,
+            lockedTip: d.spells.rankLockedTip,
           }}
         />
       </div>
       <aside class="panel">
-        <h2 class="panel__title">{d.spells.sameType}</h2>
+        <h2 class="panel__title">{d.spells.sameClass(className)}</h2>
         <ul class="effects-list">
           {related.map((s) => (
             <li><a href={href(lang, 'spell', s.id)}>{s.name[lang]}</a> · {d.classes.level} {s.level}</li>

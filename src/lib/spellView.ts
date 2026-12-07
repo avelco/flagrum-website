@@ -1,7 +1,7 @@
 // Plain, serialisable spell data for the Svelte islands (all text already in the page language).
 import { href } from '../i18n/routes';
 import { t, type Frame, type Lang } from '../i18n/ui';
-import { maxRank, spellAtRank, type Spell } from './game';
+import { getClass, maxRank, RANK_CAP, rankCost, spellAtRank, type Spell } from './game';
 import { areaDiagram, rangeDiagram, type Diagram } from './diagram';
 import { affectsText, areaLabel, canCrit, damageLines, effectLines, otherLines, rangeText } from './spellText';
 
@@ -11,6 +11,8 @@ export interface SpellCardData {
   description: string;
   level: number;
   frame: Frame;
+  classId: string;
+  className: string;
   ap: number;
   range: string;
   cooldown: number;
@@ -25,6 +27,8 @@ export function spellCard(s: Spell, lang: Lang): SpellCardData {
     description: s.description[lang],
     level: s.level,
     frame: s.frame,
+    classId: s.classId,
+    className: getClass(s.classId)?.name[lang] ?? s.classId,
     ap: s.apCost,
     range: rangeText(s, lang),
     cooldown: s.cooldown,
@@ -35,6 +39,10 @@ export function spellCard(s: Spell, lang: Lang): SpellCardData {
 
 export interface RankView {
   rank: number;
+  /** «Cuesta N puntos de hechizo», empty for rank 1. */
+  costText: string;
+  /** Beyond the rank cap: shown, but not reachable yet. */
+  locked: boolean;
   stats: { label: string; value: string; changed: boolean }[];
   damage: { normal: { text: string; changed: boolean }[]; critical: { text: string; changed: boolean }[] };
   others: { text: string; changed: boolean }[];
@@ -68,6 +76,8 @@ export function rankViews(base: Spell, lang: Lang): RankView[] {
     ].filter(Boolean);
     views.push({
       rank,
+      costText: rank > 1 ? d.spells.rankCost(rankCost(rank)) : '',
+      locked: rank > RANK_CAP,
       stats: stats.map((x, i) => ({ ...x, changed: !!prev && prev.stats[i] !== x.value })),
       damage: {
         normal: dmg.normal.map((text) => ({ text, changed: !!prev && !prev.effects.has(text) })),

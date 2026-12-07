@@ -17,6 +17,7 @@ const links = [
   { key: 'classes', label: d.nav.classes },
   { key: 'spells', label: d.nav.spells },
   { key: 'gear', label: d.nav.gear },
+  { key: 'mounts', label: d.nav.mounts },
   { key: 'community', label: d.nav.community },
 ].map((l) => ({ ...l, href: href(lang, l.key as Page), current: l.key === section }));
 ---

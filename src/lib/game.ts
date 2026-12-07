@@ -89,6 +89,11 @@ export const allSpells = (): Spell[] => classes.flatMap((c) => classSpells(c.id)
 
 export const maxRank = (s: Spell) => 1 + s.ranks.length;
 
+/** Highest rank a player can reach for now (SPELL_RANK_CAP); rank 6 asks for level 101 and stays closed. */
+export const RANK_CAP = 5;
+/** Spell points needed to raise a spell to `rank` (the game charges N − 1). */
+export const rankCost = (rank: number) => rank - 1;
+
 /** The spell at `rank`: base plus accumulated upgrades (port of spellAtRank in game-core). */
 export function spellAtRank(s: Spell, rank: number): Spell {
   const top = Math.max(1, Math.min(Math.floor(rank), maxRank(s)));

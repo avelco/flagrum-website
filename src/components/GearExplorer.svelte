@@ -17,7 +17,7 @@
   const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const PAGE = 48;
 
-  let tab = $state<'sets' | 'items'>('sets');
+  let tab = $state<'sets' | 'items'>('items');
   let q = $state('');
   let from = $state('');
   let to = $state('');
@@ -28,8 +28,23 @@
   let sort = $state('level');
   let limit = $state(PAGE);
 
+  // The sets tab shows the weapons when "Weapon" is picked: no set has one, but they belong here too.
+  const view = $derived<'sets' | 'items'>(tab === 'sets' && slot !== 'weapon' ? 'sets' : 'items');
   const levels = $derived(
-    [...new Set((tab === 'sets' ? sets.map((s) => s.level) : items.map((i) => i.level)))].sort((a, b) => a - b),
+    [...new Set((view === 'sets' ? sets.map((s) => s.level) : items.filter((i) => tab === 'items' || i.slot === 'weapon').map((i) => i.level)))].sort((a, b) => a - b),
+  );
+  // Each tab only offers the slots and stats that exist in its own data (no set has a weapon).
+  const slotsOf = $derived(
+    slots.filter((sl) =>
+      tab === 'sets' ? sl === 'weapon' || sets.some((s) => s.pieces.some((p) => p.slot === sl)) : items.some((i) => i.slot === sl),
+    ),
+  );
+  const statsOf = $derived(
+    statKeys.filter((k) =>
+      view === 'sets'
+        ? sets.some((s) => s.stats.includes(k))
+        : items.some((i) => (tab === 'items' || i.slot === 'weapon') && i.stats.some((x) => x.stat === k)),
+    ),
   );
   const setsById = $derived(new Map(sets.map((s) => [s.id, s])));
   const itemsById = $derived(new Map(items.map((i) => [i.id, i])));
@@ -55,15 +70,18 @@
         (!stat || i.stats.some((s) => s.stat === stat)) &&
         (!slot || i.slot === slot) &&
         (origin === '' || (origin === 'set' ? i.setId !== null : i.setId === null)) &&
-        (!needle || norm(i.name).includes(needle) || (i.setName !== null && norm(i.setName).includes(needle))),
+        (!needle ||
+          norm(i.name).includes(needle) ||
+          (i.setName !== null && norm(i.setName).includes(needle)) ||
+          i.drops.some((d) => norm(d.name).includes(needle))),
     );
     return [...list].sort(sort === 'name' ? byName : (a, b) => a.level - b.level || byName(a, b));
   });
 
-  const total = $derived(tab === 'sets' ? sets.length : items.length);
-  const count = $derived(tab === 'sets' ? shownSets.length : shownItems.length);
+  const total = $derived(view === 'sets' ? sets.length : tab === 'items' ? items.length : items.filter((i) => i.slot === 'weapon').length);
+  const count = $derived(view === 'sets' ? shownSets.length : shownItems.length);
   const resultsText = $derived(
-    (tab === 'sets' ? labels.resultsSets : labels.resultsItems)
+    (view === 'sets' ? labels.resultsSets : labels.resultsItems)
       .replace('{n}', String(count))
       .replace('{total}', String(total)),
   );
@@ -78,6 +96,12 @@
   function pick(t: 'sets' | 'items') {
     tab = t;
     from = to = '';
+    // Keep a filter only if the other tab has that option too.
+    const sl = t === 'sets' ? slot === 'weapon' || sets.some((s) => s.pieces.some((p) => p.slot === slot)) : items.some((i) => i.slot === slot);
+    const st = t === 'sets' ? sets.some((s) => s.stats.includes(stat)) || (slot === 'weapon' && items.some((i) => i.slot === 'weapon' && i.stats.some((x) => x.stat === stat))) : items.some((i) => i.stats.some((x) => x.stat === stat));
+    if (!sl) slot = '';
+    if (!st) stat = '';
+    origin = '';
     limit = PAGE;
   }
   // Any filter change goes back to the first page.
@@ -120,14 +144,14 @@
       <span>{labels.stat}</span>
       <select bind:value={stat} aria-label={labels.stat}>
         <option value="">{labels.all}</option>
-        {#each statKeys as k}<option value={k}>{labels.stats[k] ?? k}</option>{/each}
+        {#each statsOf as k}<option value={k}>{labels.stats[k] ?? k}</option>{/each}
       </select>
     </label>
     <label class="gx__field">
       <span>{labels.slot}</span>
       <select bind:value={slot} aria-label={labels.slot}>
         <option value="">{labels.all}</option>
-        {#each slots as s}<option value={s}>{labels.slots[s] ?? s}</option>{/each}
+        {#each slotsOf as s}<option value={s}>{labels.slots[s] ?? s}</option>{/each}
       </select>
     </label>
     {#if tab === 'items'}
@@ -159,13 +183,14 @@
     {#if filtered}<button type="button" class="gx__reset" onclick={reset}>{labels.reset}</button>{/if}
   </p>
   <p class="gx__note">{labels.rarityNote}</p>
+  {#if tab === 'sets' && slot === 'weapon'}<p class="gx__note gx__note--info">{labels.weaponsNote}</p>{/if}
 
   {#if count === 0}
     <div class="panel panel--pad gx__none">
       <p>{labels.none}</p>
       <button type="button" class="btn btn--ghost" onclick={reset}>{labels.reset}</button>
     </div>
-  {:else if tab === 'sets'}
+  {:else if view === 'sets'}
     <div class="gx__sets">
       {#each shownSets.slice(0, limit) as s (s.id)}
         <article class="set panel">
@@ -350,6 +375,9 @@
     margin: 0 4px 12px;
     color: var(--ink-faint);
     font-size: 0.88rem;
+  }
+  .gx__note--info {
+    color: var(--gold-hi);
   }
   .gx__none {
     display: grid;

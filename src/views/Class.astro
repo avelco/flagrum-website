@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import { ACCENT, TRAITS } from '../data/classMeta';
 import { href } from '../i18n/routes';
 import { t, type Lang } from '../i18n/ui';
-import { classes, getClass } from '../lib/game';
+import SpellIcon from '../components/SpellIcon.svelte';
+import { classes, classSpells, getClass } from '../lib/game';
+import { effectLines } from '../lib/spellText';
 
 interface Props {
   lang: Lang;
@@ -18,6 +20,7 @@ const i = classes.findIndex((c) => c.id === id);
 const prev = classes[(i + classes.length - 1) % classes.length]!;
 const next = classes[(i + 1) % classes.length]!;
 const name = cls.name[lang];
+const book = classSpells(id);
 ---
 
 <Base
@@ -49,11 +52,25 @@ const name = cls.name[lang];
 
   <section class="section">
     <div class="wrap">
-      <div class="cta-band panel" style="--img:url(/game/shop/leyenda.webp)">
-        <h2>{d.classes.spellsTitle}</h2>
-        <p>{d.classes.spellsText}</p>
-        <a class="btn btn--lg" href={href(lang, 'spells')}>{d.classes.spellsCta}</a>
+      <div class="title">
+        <h2>{d.classes.bookTitle(name)}</h2>
       </div>
+      <p class="lead">{d.classes.bookText}</p>
+      <ol class="book">
+        {book.map((s) => (
+          <li>
+            <a class="book__spell panel" href={href(lang, 'spell', s.id)}>
+              <SpellIcon id={s.id} frame={s.frame} size={64} />
+              <span class="book__body">
+                <strong>{s.name[lang]}</strong>
+                <small>{d.classes.learnedAt(s.level)} · {s.apCost} {d.spells.ap}</small>
+                <span class="book__fx">{effectLines(s, lang).slice(0, 2).join(' · ')}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="book__more"><a class="btn btn--ghost" href={href(lang, 'spells')}>{d.classes.spellsCta}</a></p>
       <nav class="class-nav" aria-label={d.classes.all}>
         <a class="btn btn--ghost" href={href(lang, 'class', prev.id)}>‹ {prev.name[lang]}</a>
         <a class="btn btn--ghost" href={href(lang, 'classes')}>{d.classes.all}</a>

@@ -19,8 +19,8 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 interface Dict {
   htmlLang: string;
   siteName: string;
-  nav: { home: string; classes: string; spells: string; gear: string; community: string; play: string; menu: string; language: string };
-  meta: { home: string; homeDesc: string; classes: string; classesDesc: string; spells: string; spellsDesc: string; gear: string; gearDesc: string; community: string; communityDesc: string };
+  nav: { home: string; classes: string; spells: string; gear: string; mounts: string; community: string; play: string; menu: string; language: string };
+  meta: { home: string; homeDesc: string; classes: string; classesDesc: string; spells: string; spellsDesc: string; gear: string; gearDesc: string; mounts: string; mountsDesc: string; community: string; communityDesc: string };
   home: {
     kicker: string;
     heroTitle: string;
@@ -44,8 +44,9 @@ interface Dict {
     viewClass: string;
     passive: string;
     pickNote: string;
-    spellsTitle: string;
-    spellsText: string;
+    bookTitle: (name: string) => string;
+    bookText: string;
+    learnedAt: (lvl: number) => string;
     spellsCta: string;
     level: string;
     prev: string;
@@ -61,7 +62,8 @@ interface Dict {
     all: string;
     results: string; // template with {n} and {total}
     none: string;
-    cols: { name: string; level: string; ap: string; range: string; cooldown: string };
+    cols: { name: string; level: string; ap: string; range: string; cooldown: string; class: string };
+    classLabel: string;
     ap: string;
     range: string;
     cooldown: string;
@@ -69,8 +71,11 @@ interface Dict {
     rank: string;
     rankN: (n: number, max: number) => string;
     effects: string;
-    levelHint: (lvl: number) => string;
-    sameType: string;
+    learnHint: (lvl: number, cls: string) => string;
+    sameClass: (cls: string) => string;
+    rankCost: (points: number) => string;
+    rankLocked: string;
+    rankLockedTip: string;
     how: { title: string; steps: { title: string; text: string }[] };
     back: string;
     view: string;
@@ -115,6 +120,7 @@ interface Dict {
     pull: (cells: string) => string;
     teleport: string;
     swap: string;
+    charge: string;
     buff: (amount: string, turns: string) => string;
     reduce: (steal: boolean, amount: number, resource: string) => string;
     poison: (el: string, min: number, max: number, turns: string) => string;
@@ -135,16 +141,18 @@ interface Dict {
 const es: Dict = {
   htmlLang: 'es',
   siteName: 'Flagrum',
-  nav: { home: 'Inicio', classes: 'Clases', spells: 'Hechizos', gear: 'Panoplias', community: 'Comunidad', play: 'Jugar gratis', menu: 'Menú', language: 'Idioma' },
+  nav: { home: 'Inicio', classes: 'Clases', spells: 'Hechizos', gear: 'Panoplias', mounts: 'Monturas', community: 'Comunidad', play: 'Jugar gratis', menu: 'Menú', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG táctico por turnos en tu navegador',
     homeDesc: 'Flagrum es un RPG isométrico 2D por turnos para navegador. Elige entre 6 clases, domina 120 hechizos y explora un mundo por descubrir.',
     classes: 'Clases – Flagrum',
-    classesDesc: 'Las 6 clases de Flagrum: su aspecto y la pasiva única que las distingue en combate.',
+    classesDesc: 'Las 6 clases de Flagrum: su aspecto, su pasiva única y los 20 hechizos que cada una aprende.',
     spells: 'Hechizos – Flagrum',
     spellsDesc: 'Enciclopedia de los 120 hechizos de Flagrum: costes, alcance, efectos y rangos.',
     gear: 'Panoplias – Flagrum',
     gearDesc: 'Todas las panoplias y objetos de Flagrum: características, niveles y bonus de cada set.',
+    mounts: 'Monturas – Flagrum',
+    mountsDesc: 'Todas las monturas de Flagrum: cómo se consiguen y qué dan. Todas iguales: solo cambia el aspecto.',
     community: 'Comunidad – Flagrum',
     communityDesc: 'Únete a la comunidad de Flagrum en Reddit: r/Flagrum_RPG.',
   },
@@ -157,10 +165,10 @@ const es: Dict = {
     ctaSecondary: 'Descubre las clases',
     stats: { characters: 'personajes creados', classes: 'clases', spells: 'hechizos' },
     chooseTitle: 'Elige tu clase',
-    chooseLead: 'Seis aspectos, cada uno con su propia pasiva. Los hechizos no dependen de la clase: los consigues y los engarzas en tu equipo.',
+    chooseLead: 'Seis clases, cada una con su aspecto, su pasiva y sus propios hechizos, que aprende al subir de nivel.',
     features: [
       { title: 'Combate táctico por turnos', text: 'Mueve, apunta y lanza hechizos sobre un tablero isométrico. Cada punto de acción y de movimiento cuenta.', img: '/game/world/island.webp' },
-      { title: '120 hechizos que dominar', text: 'Consíguelos como botín, engárzalos en tu equipo y mejóralos usándolos, hasta seis rangos. Empujes, glifos, trampas, invocaciones y mucho más.', img: '/game/shop/leyenda.webp' },
+      { title: '120 hechizos que dominar', text: 'Cada clase aprende los suyos al subir de nivel y los mejora con puntos de hechizo. Empujes, glifos, trampas, invocaciones y mucho más.', img: '/game/shop/leyenda.webp' },
       { title: 'Un mundo por explorar', text: 'De la isla de los primeros pasos al continente: costas, desiertos, roquedales y bosques.', img: '/game/world/continent.webp' },
       { title: 'Gratis y en tu navegador', text: 'Sin descargas ni instalaciones. Abre la página y juega en cualquier equipo.', img: '/game/shop/viajero.webp' },
     ],
@@ -171,13 +179,14 @@ const es: Dict = {
   },
   classes: {
     title: 'Las seis clases',
-    lead: 'Todas las clases empiezan igual. Cada una aporta su aspecto y una pasiva única que premia cómo juegas.',
+    lead: 'Cada clase aporta su aspecto, una pasiva única que premia cómo juegas y sus 20 hechizos, que aprende al subir de nivel.',
     players: 'de los personajes',
     viewClass: 'Ver clase',
     passive: 'Pasiva',
-    pickNote: 'Elegir clase solo cambia tu aspecto y tu pasiva: todos los personajes empiezan con las mismas características.',
-    spellsTitle: 'Los hechizos no dependen de la clase',
-    spellsText: 'Se consiguen como botín, se engarzan en los huecos de tu equipo y suben de rango cuanto más los usas. Cualquier clase puede llevar cualquiera.',
+    pickNote: 'Todos los personajes empiezan con las mismas características: al elegir clase cambian tu aspecto, tu pasiva y tus hechizos.',
+    bookTitle: (name) => `Los hechizos de ${name}`,
+    bookText: 'Los aprende al subir de nivel: tres desde el nivel 1 y el último al llegar al 100. Cada nivel da 2 puntos de hechizo para mejorarlos.',
+    learnedAt: (lvl) => `Nivel ${lvl}`,
     spellsCta: 'Ver todos los hechizos',
     level: 'Nivel',
     prev: 'Clase anterior',
@@ -193,7 +202,8 @@ const es: Dict = {
     all: 'Todos',
     results: '{n} de {total} hechizos',
     none: 'Ningún hechizo coincide con esos filtros.',
-    cols: { name: 'Hechizo', level: 'Nivel', ap: 'PA', range: 'Alcance', cooldown: 'Recarga' },
+    cols: { name: 'Hechizo', level: 'Nivel', ap: 'PA', range: 'Alcance', cooldown: 'Recarga', class: 'Clase' },
+    classLabel: 'Clase',
     ap: 'PA',
     range: 'Alcance',
     cooldown: 'Recarga',
@@ -201,14 +211,17 @@ const es: Dict = {
     rank: 'Rango',
     rankN: (n, max) => `Rango ${n} de ${max}`,
     effects: 'Efectos',
-    levelHint: (lvl) => `Puede caer de monstruos de nivel ${lvl} o superior.`,
-    sameType: 'Otros hechizos del mismo tipo',
+    learnHint: (lvl, cls) => `Lo aprende la clase ${cls} al llegar al nivel ${lvl}.`,
+    sameClass: (cls) => `Más hechizos de ${cls}`,
+    rankCost: (n) => `Subirlo a este rango cuesta ${n} ${n === 1 ? 'punto' : 'puntos'} de hechizo.`,
+    rankLocked: 'El rango 6 todavía no se puede alcanzar: pide nivel 101.',
+    rankLockedTip: 'Cerrado por ahora',
     how: {
       title: 'Cómo funcionan los hechizos',
       steps: [
-        { title: 'Consíguelos', text: 'No se aprenden al subir de nivel ni dependen de tu clase: caen como botín al vencer monstruos y también se intercambian.' },
-        { title: 'Engárzalos', text: 'Cada pieza de equipo tiene huecos (hasta dos) y da los hechizos que lleve engarzados.' },
-        { title: 'Mejóralos', text: 'Cuanto más usas un hechizo, más sube de rango, del 1 al 6.' },
+        { title: 'Apréndelos', text: 'Cada clase tiene sus 20 hechizos y los aprende al subir de nivel: tres desde el nivel 1 y el último al llegar al 100.' },
+        { title: 'Gana puntos', text: 'Cada nivel que subes te da 2 puntos de hechizo para mejorarlos, sin esperar al combate.' },
+        { title: 'Mejóralos', text: 'Subir un hechizo al rango N cuesta N − 1 puntos. Por ahora el tope es el rango 5; el 6 está cerrado.' },
       ],
     },
     back: 'Todos los hechizos',
@@ -272,6 +285,7 @@ const es: Dict = {
     pull: (cells) => `Atrae ${cells}`,
     teleport: 'Salta a la casilla',
     swap: 'Intercambia posiciones',
+    charge: 'Carga hasta el objetivo',
     buff: (amount, turns) => `${amount} (${turns})`,
     reduce: (steal, amount, resource) => `${steal ? 'Roba' : 'Quita'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `Veneno ${el} ${min}–${max} × ${turns}`,
@@ -292,16 +306,18 @@ const es: Dict = {
 const en: Dict = {
   htmlLang: 'en',
   siteName: 'Flagrum',
-  nav: { home: 'Home', classes: 'Classes', spells: 'Spells', gear: 'Sets', community: 'Community', play: 'Play for free', menu: 'Menu', language: 'Language' },
+  nav: { home: 'Home', classes: 'Classes', spells: 'Spells', gear: 'Sets', mounts: 'Mounts', community: 'Community', play: 'Play for free', menu: 'Menu', language: 'Language' },
   meta: {
     home: 'Flagrum – Turn-based tactical RPG in your browser',
     homeDesc: 'Flagrum is a 2D isometric turn-based browser RPG. Pick one of 6 classes, master 120 spells and explore a world to discover.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'The 6 classes of Flagrum: their look and the unique passive that sets them apart in combat.',
+    classesDesc: 'The 6 classes of Flagrum: their look, their unique passive and the 20 spells each one learns.',
     spells: 'Spells – Flagrum',
     spellsDesc: 'Encyclopedia of the 120 spells of Flagrum: costs, range, effects and ranks.',
     gear: 'Sets – Flagrum',
     gearDesc: 'Every set and item in Flagrum: stats, levels and the bonuses of each set.',
+    mounts: 'Mounts – Flagrum',
+    mountsDesc: 'Every mount in Flagrum: how to get it and what it gives. They are all the same: only the look changes.',
     community: 'Community – Flagrum',
     communityDesc: 'Join the Flagrum community on Reddit: r/Flagrum_RPG.',
   },
@@ -314,10 +330,10 @@ const en: Dict = {
     ctaSecondary: 'Discover the classes',
     stats: { characters: 'characters created', classes: 'classes', spells: 'spells' },
     chooseTitle: 'Choose your class',
-    chooseLead: 'Six looks, each with its own passive. Spells do not depend on your class: you find them and socket them into your gear.',
+    chooseLead: 'Six classes, each with its own look, passive and spells, learned as you level up.',
     features: [
       { title: 'Turn-based tactical combat', text: 'Move, aim and cast on an isometric board. Every action point and movement point counts.', img: '/game/world/island.webp' },
-      { title: '120 spells to master', text: 'Find them as loot, socket them into your gear and upgrade them by using them, up to six ranks. Pushes, glyphs, traps, summons and much more.', img: '/game/shop/leyenda.webp' },
+      { title: '120 spells to master', text: 'Each class learns its own as it levels up and upgrades them with spell points. Pushes, glyphs, traps, summons and much more.', img: '/game/shop/leyenda.webp' },
       { title: 'A world to explore', text: 'From the starting island to the continent: coasts, deserts, badlands and forests.', img: '/game/world/continent.webp' },
       { title: 'Free, in your browser', text: 'No downloads or installs. Open the page and play on any device.', img: '/game/shop/viajero.webp' },
     ],
@@ -328,13 +344,14 @@ const en: Dict = {
   },
   classes: {
     title: 'The six classes',
-    lead: 'Every class starts the same. Each brings its own look and a unique passive that rewards how you play.',
+    lead: 'Each class brings its own look, a unique passive that rewards how you play and its 20 spells, learned as you level up.',
     players: 'of all characters',
     viewClass: 'View class',
     passive: 'Passive',
-    pickNote: 'Choosing a class only changes your look and your passive: every character starts with the same stats.',
-    spellsTitle: 'Spells do not depend on your class',
-    spellsText: 'You find them as loot, socket them into your gear and rank them up the more you use them. Any class can carry any spell.',
+    pickNote: 'Every character starts with the same stats: choosing a class changes your look, your passive and your spells.',
+    bookTitle: (name) => `${name} spells`,
+    bookText: 'Learned by levelling up: three from level 1 and the last one at level 100. Each level gives 2 spell points to upgrade them.',
+    learnedAt: (lvl) => `Level ${lvl}`,
     spellsCta: 'See all spells',
     level: 'Level',
     prev: 'Previous class',
@@ -350,7 +367,8 @@ const en: Dict = {
     all: 'All',
     results: '{n} of {total} spells',
     none: 'No spell matches those filters.',
-    cols: { name: 'Spell', level: 'Level', ap: 'AP', range: 'Range', cooldown: 'Cooldown' },
+    cols: { name: 'Spell', level: 'Level', ap: 'AP', range: 'Range', cooldown: 'Cooldown', class: 'Class' },
+    classLabel: 'Class',
     ap: 'AP',
     range: 'Range',
     cooldown: 'Cooldown',
@@ -358,14 +376,17 @@ const en: Dict = {
     rank: 'Rank',
     rankN: (n, max) => `Rank ${n} of ${max}`,
     effects: 'Effects',
-    levelHint: (lvl) => `Can drop from monsters of level ${lvl} or higher.`,
-    sameType: 'Other spells of the same type',
+    learnHint: (lvl, cls) => `Learned by the ${cls} class at level ${lvl}.`,
+    sameClass: (cls) => `More ${cls} spells`,
+    rankCost: (n) => `Upgrading to this rank costs ${n} spell ${n === 1 ? 'point' : 'points'}.`,
+    rankLocked: 'Rank 6 cannot be reached yet: it requires level 101.',
+    rankLockedTip: 'Closed for now',
     how: {
       title: 'How spells work',
       steps: [
-        { title: 'Find them', text: 'They are not learned by levelling up and do not depend on your class: they drop as loot from monsters and can also be traded.' },
-        { title: 'Socket them', text: 'Each piece of gear has sockets (up to two) and grants the spells socketed in it.' },
-        { title: 'Rank them up', text: 'The more you use a spell, the higher its rank climbs, from 1 to 6.' },
+        { title: 'Learn them', text: 'Each class has its own 20 spells and learns them as it levels up: three from level 1 and the last one at level 100.' },
+        { title: 'Earn points', text: 'Every level you gain grants 2 spell points to upgrade them, with no need to wait for a fight.' },
+        { title: 'Rank them up', text: 'Upgrading a spell to rank N costs N − 1 points. For now the cap is rank 5; rank 6 is closed.' },
       ],
     },
     back: 'All spells',
@@ -429,6 +450,7 @@ const en: Dict = {
     pull: (cells) => `Pulls ${cells}`,
     teleport: 'Jumps to the cell',
     swap: 'Swaps places',
+    charge: 'Charges to the target',
     buff: (amount, turns) => `${amount} (${turns})`,
     reduce: (steal, amount, resource) => `${steal ? 'Steals' : 'Removes'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `${min}–${max} ${el} poison × ${turns}`,
@@ -449,16 +471,18 @@ const en: Dict = {
 const pt: Dict = {
   htmlLang: 'pt',
   siteName: 'Flagrum',
-  nav: { home: 'Início', classes: 'Classes', spells: 'Feitiços', gear: 'Conjuntos', community: 'Comunidade', play: 'Jogar grátis', menu: 'Menu', language: 'Idioma' },
+  nav: { home: 'Início', classes: 'Classes', spells: 'Feitiços', gear: 'Conjuntos', mounts: 'Montarias', community: 'Comunidade', play: 'Jogar grátis', menu: 'Menu', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG tático por turnos no seu navegador',
     homeDesc: 'Flagrum é um RPG isométrico 2D por turnos para navegador. Escolha entre 6 classes, domine 120 feitiços e explore um mundo para descobrir.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'As 6 classes de Flagrum: seu visual e a passiva única que as distingue em combate.',
+    classesDesc: 'As 6 classes de Flagrum: seu visual, sua passiva única e os 20 feitiços que cada uma aprende.',
     spells: 'Feitiços – Flagrum',
     spellsDesc: 'Enciclopédia dos 120 feitiços de Flagrum: custos, alcance, efeitos e ranks.',
     gear: 'Conjuntos – Flagrum',
     gearDesc: 'Todos os conjuntos e itens de Flagrum: atributos, níveis e os bônus de cada conjunto.',
+    mounts: 'Montarias – Flagrum',
+    mountsDesc: 'Todas as montarias de Flagrum: como conseguir e o que dão. São todas iguais: só muda o visual.',
     community: 'Comunidade – Flagrum',
     communityDesc: 'Junte-se à comunidade de Flagrum no Reddit: r/Flagrum_RPG.',
   },
@@ -471,10 +495,10 @@ const pt: Dict = {
     ctaSecondary: 'Descubra as classes',
     stats: { characters: 'personagens criados', classes: 'classes', spells: 'feitiços' },
     chooseTitle: 'Escolha sua classe',
-    chooseLead: 'Seis visuais, cada um com sua própria passiva. Os feitiços não dependem da classe: você os consegue e os encaixa no seu equipamento.',
+    chooseLead: 'Seis classes, cada uma com seu visual, sua passiva e seus próprios feitiços, aprendidos ao subir de nível.',
     features: [
       { title: 'Combate tático por turnos', text: 'Mova-se, mire e lance feitiços num tabuleiro isométrico. Cada ponto de ação e de movimento conta.', img: '/game/world/island.webp' },
-      { title: '120 feitiços para dominar', text: 'Consiga-os como saque, encaixe-os no equipamento e melhore-os usando-os, até seis ranks. Empurrões, glifos, armadilhas, invocações e muito mais.', img: '/game/shop/leyenda.webp' },
+      { title: '120 feitiços para dominar', text: 'Cada classe aprende os seus ao subir de nível e os melhora com pontos de feitiço. Empurrões, glifos, armadilhas, invocações e muito mais.', img: '/game/shop/leyenda.webp' },
       { title: 'Um mundo para explorar', text: 'Da ilha dos primeiros passos ao continente: costas, desertos, pedreiras e florestas.', img: '/game/world/continent.webp' },
       { title: 'Grátis, no seu navegador', text: 'Sem downloads nem instalações. Abra a página e jogue em qualquer dispositivo.', img: '/game/shop/viajero.webp' },
     ],
@@ -485,13 +509,14 @@ const pt: Dict = {
   },
   classes: {
     title: 'As seis classes',
-    lead: 'Todas as classes começam iguais. Cada uma traz seu visual e uma passiva única que premia como você joga.',
+    lead: 'Cada classe traz seu visual, uma passiva única que premia como você joga e seus 20 feitiços, aprendidos ao subir de nível.',
     players: 'dos personagens',
     viewClass: 'Ver classe',
     passive: 'Passiva',
-    pickNote: 'Escolher a classe só muda seu visual e sua passiva: todos os personagens começam com os mesmos atributos.',
-    spellsTitle: 'Os feitiços não dependem da classe',
-    spellsText: 'Eles caem como saque, são encaixados nos espaços do seu equipamento e sobem de rank quanto mais você os usa. Qualquer classe pode levar qualquer um.',
+    pickNote: 'Todos os personagens começam com os mesmos atributos: ao escolher a classe mudam seu visual, sua passiva e seus feitiços.',
+    bookTitle: (name) => `Os feitiços de ${name}`,
+    bookText: 'Ela os aprende ao subir de nível: três desde o nível 1 e o último ao chegar ao 100. Cada nível dá 2 pontos de feitiço para melhorá-los.',
+    learnedAt: (lvl) => `Nível ${lvl}`,
     spellsCta: 'Ver todos os feitiços',
     level: 'Nível',
     prev: 'Classe anterior',
@@ -507,7 +532,8 @@ const pt: Dict = {
     all: 'Todos',
     results: '{n} de {total} feitiços',
     none: 'Nenhum feitiço corresponde a esses filtros.',
-    cols: { name: 'Feitiço', level: 'Nível', ap: 'PA', range: 'Alcance', cooldown: 'Recarga' },
+    cols: { name: 'Feitiço', level: 'Nível', ap: 'PA', range: 'Alcance', cooldown: 'Recarga', class: 'Classe' },
+    classLabel: 'Classe',
     ap: 'PA',
     range: 'Alcance',
     cooldown: 'Recarga',
@@ -515,14 +541,17 @@ const pt: Dict = {
     rank: 'Rank',
     rankN: (n, max) => `Rank ${n} de ${max}`,
     effects: 'Efeitos',
-    levelHint: (lvl) => `Pode cair de monstros de nível ${lvl} ou superior.`,
-    sameType: 'Outros feitiços do mesmo tipo',
+    learnHint: (lvl, cls) => `Aprendido pela classe ${cls} ao chegar ao nível ${lvl}.`,
+    sameClass: (cls) => `Mais feitiços de ${cls}`,
+    rankCost: (n) => `Subir para este rank custa ${n} ${n === 1 ? 'ponto' : 'pontos'} de feitiço.`,
+    rankLocked: 'O rank 6 ainda não pode ser alcançado: exige nível 101.',
+    rankLockedTip: 'Fechado por enquanto',
     how: {
       title: 'Como funcionam os feitiços',
       steps: [
-        { title: 'Consiga-os', text: 'Não se aprendem ao subir de nível nem dependem da sua classe: caem como saque ao vencer monstros e também podem ser trocados.' },
-        { title: 'Encaixe-os', text: 'Cada peça de equipamento tem espaços (até dois) e concede os feitiços encaixados nela.' },
-        { title: 'Melhore-os', text: 'Quanto mais você usa um feitiço, mais sobe de rank, de 1 a 6.' },
+        { title: 'Aprenda-os', text: 'Cada classe tem seus 20 feitiços e os aprende ao subir de nível: três desde o nível 1 e o último ao chegar ao 100.' },
+        { title: 'Ganhe pontos', text: 'Cada nível que você sobe dá 2 pontos de feitiço para melhorá-los, sem esperar pelo combate.' },
+        { title: 'Melhore-os', text: 'Subir um feitiço para o rank N custa N − 1 pontos. Por enquanto o limite é o rank 5; o 6 está fechado.' },
       ],
     },
     back: 'Todos os feitiços',
@@ -586,6 +615,7 @@ const pt: Dict = {
     pull: (cells) => `Puxa ${cells}`,
     teleport: 'Teleporta para a casa',
     swap: 'Troca de lugar',
+    charge: 'Avança até o alvo',
     buff: (amount, turns) => `${amount} (${turns})`,
     reduce: (steal, amount, resource) => `${steal ? 'Rouba' : 'Remove'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `Veneno de ${el} ${min}–${max} × ${turns}`,

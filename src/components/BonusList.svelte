@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { signed, statIcon, unit } from '../lib/gearFormat';
+  import StatIcon from './StatIcon.svelte';
+  import { signed, unit } from '../lib/gearFormat';
   import type { SetBonus } from '../lib/gear';
   import { fill, type GearLabels } from '../i18n/gear';
 
@@ -29,7 +30,7 @@
       <ul>
         {#each b.stats as s}
           <li class:hl={highlight.includes(s.stat)}>
-            {#if statIcon(s.stat)}<img src={statIcon(s.stat)} alt="" width="16" height="16" />{:else}<i></i>{/if}
+            <StatIcon stat={s.stat} />
             <b>{signed(s.value)}{unit(s.stat)}</b>
             {labels.stats[s.stat] ?? s.stat}
           </li>
@@ -91,17 +92,6 @@
   }
   li.hl {
     color: var(--gold-hi);
-  }
-  li img {
-    width: 16px;
-    height: 16px;
-  }
-  li i {
-    width: 7px;
-    height: 7px;
-    margin: 0 4.5px;
-    background: var(--gold);
-    transform: rotate(45deg);
   }
   .bonus__note {
     margin: 2px 2px 0;

@@ -1035,3 +1035,45 @@ main {
   height: 64px;
   object-fit: contain;
 }
+
+/* Class page: the class's spell book, in the order it learns them */
+.book {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  margin: 24px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.book__spell {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 100%;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.book__spell:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+.book__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.book__body small {
+  color: var(--gold-hi);
+  font-family: var(--font-ui);
+}
+.book__fx {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.book__more {
+  margin-top: 24px;
+  text-align: center;
+}

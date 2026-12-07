@@ -20,17 +20,44 @@ export function signed(n: number): string {
   return n > 0 ? `+${n}` : num(n);
 }
 
-/** The game's symbol for a line: the element icon of its characteristic or resistance. */
-const ELEMENT_OF: Record<string, string> = {
-  strength: 'earth', intelligence: 'fire', chance: 'water', agility: 'air',
-  res_earth: 'earth', res_fire: 'fire', res_water: 'water', res_air: 'air',
-  resfix_earth: 'earth', resfix_fire: 'fire', resfix_water: 'water', resfix_air: 'air',
-  vitality: 'heal', heals: 'heal',
+/**
+ * The symbol the game draws before an equipment line (statSymbol in equipmentText.ts): the heart for
+ * vitality and heals, the element for a characteristic, the element with a small shield for a
+ * resistance, and HUD icons for AP, MP, range, damage, critical, loot and push resistance.
+ * `null`: no symbol (traps, summons), the game leaves an empty slot.
+ */
+export type StatSymbol =
+  | { kind: 'glyph'; element: string; resistance: boolean }
+  | { kind: 'icon'; name: string };
+
+const CHARACTERISTIC_ELEMENT: Record<string, string> = {
+  strength: 'earth',
+  intelligence: 'fire',
+  chance: 'water',
+  agility: 'air',
 };
-export const statIcon = (stat: string): string | null => {
-  const el = ELEMENT_OF[stat];
-  return el ? `/game/elements/${el}.webp` : null;
-};
+export function statSymbol(stat: string): StatSymbol | null {
+  if (stat === 'vitality' || stat === 'heals') return { kind: 'icon', name: 'hp' };
+  if (stat === 'drop') return { kind: 'icon', name: 'coins' };
+  const element = CHARACTERISTIC_ELEMENT[stat];
+  if (element) return { kind: 'glyph', element, resistance: false };
+  const res = /^res(?:fix)?_(earth|fire|water|air)$/.exec(stat);
+  if (res) return { kind: 'glyph', element: res[1]!, resistance: true };
+  switch (stat) {
+    case 'ap':
+    case 'mp':
+    case 'critical':
+      return { kind: 'icon', name: stat };
+    case 'range':
+      return { kind: 'icon', name: 'buff-range' };
+    case 'damage':
+    case 'push_damage':
+      return { kind: 'icon', name: 'buff-damage' };
+    case 'push_resistance':
+      return { kind: 'icon', name: 'shield' };
+  }
+  return null;
+}
 
 /** Order the stats appear in (filters, lists and totals). */
 export const STAT_ORDER = [

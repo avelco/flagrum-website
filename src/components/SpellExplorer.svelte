@@ -5,6 +5,7 @@
   interface Labels {
     search: string;
     type: string;
+    classLabel: string;
     all: string;
     ap: string;
     sort: string;
@@ -18,10 +19,14 @@
 
   const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const frames = ['earth', 'fire', 'water', 'air', 'heal', 'support', 'summon'];
+  const classOptions = $derived(
+    [...new Map(spells.map((s) => [s.classId, s.className])).entries()].sort((a, b) => a[1].localeCompare(b[1])),
+  );
   const apValues = $derived([...new Set(spells.map((s) => s.ap))].sort((a, b) => a - b));
 
   let q = $state('');
   let frame = $state('');
+  let cls = $state('');
   let ap = $state('');
   let sort = $state('level');
 
@@ -31,6 +36,7 @@
     const list = spells.filter(
       (s) =>
         (!frame || s.frame === frame) &&
+        (!cls || s.classId === cls) &&
         (!ap || s.ap === Number(ap)) &&
         (!needle || index.get(s.id)?.includes(needle)),
     );
@@ -46,6 +52,7 @@
   function reset() {
     q = '';
     frame = '';
+    cls = '';
     ap = '';
     sort = 'level';
   }
@@ -56,6 +63,15 @@
     <label class="ex__field ex__field--grow">
       <span>{labels.search}</span>
       <input type="search" bind:value={q} placeholder={labels.search} autocomplete="off" />
+    </label>
+    <label class="ex__field">
+      <span>{labels.classLabel}</span>
+      <select bind:value={cls}>
+        <option value="">{labels.all}</option>
+        {#each classOptions as [id, name]}
+          <option value={id}>{name}</option>
+        {/each}
+      </select>
     </label>
     <label class="ex__field">
       <span>{labels.ap}</span>
@@ -113,7 +129,7 @@
           <span role="cell"><SpellIcon id={s.id} frame={s.frame} size={52} /></span>
           <span role="cell" class="ex__name">
             <strong>{s.name}</strong>
-            <small>{labels.cols.level} {s.level}</small>
+            <small>{s.className} · {labels.cols.level} {s.level}</small>
           </span>
           <span role="cell" class="ex__hide">{s.level}</span>
           <span role="cell" class="ex__num">{s.ap} <small>{labels.cols.ap}</small></span>

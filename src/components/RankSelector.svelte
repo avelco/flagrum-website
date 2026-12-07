@@ -11,6 +11,8 @@
     rangeDiagram: string;
     areaDiagram: string;
     self: string;
+    locked: string;
+    lockedTip: string;
   }
   let { ranks, labels }: { ranks: RankView[]; labels: Labels } = $props();
 
@@ -37,11 +39,23 @@
   {#if ranks.length > 1}
     <div class="ranks__tabs" role="group" aria-label={labels.rank}>
       {#each ranks as r}
-        <button type="button" aria-pressed={current === r.rank} onclick={() => (current = r.rank)}>
-          {r.rank}
+        <button
+          type="button"
+          class:locked={r.locked}
+          title={r.locked ? labels.lockedTip : undefined}
+          aria-pressed={current === r.rank}
+          onclick={() => (current = r.rank)}
+        >
+          {r.rank}{#if r.locked}<span aria-hidden="true"> 🔒</span>{/if}
         </button>
       {/each}
     </div>
+  {/if}
+
+  {#if view.locked}
+    <p class="ranks__cost ranks__cost--locked">{labels.locked}</p>
+  {:else if view.costText}
+    <p class="ranks__cost">{view.costText}</p>
   {/if}
 
   <div aria-live="polite">
@@ -122,6 +136,17 @@
     border-color: var(--gold);
     background: linear-gradient(180deg, var(--gold-hi), var(--gold));
     color: #2a1d02;
+  }
+  .ranks__tabs button.locked {
+    opacity: 0.6;
+  }
+  .ranks__cost {
+    margin: 0 0 10px;
+    color: var(--gold-hi);
+    font-size: 0.95rem;
+  }
+  .ranks__cost--locked {
+    color: var(--ink-soft);
   }
   .ranks__stats {
     display: flex;

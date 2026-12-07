@@ -56,6 +56,8 @@ function effectLinesOf(effects: readonly Effect[], caster: readonly Effect[], la
         return fx.teleport;
       case 'swap':
         return fx.swap;
+      case 'charge':
+        return fx.charge;
       case 'buff':
         return fx.buff(statAmount(e.stat ?? '', e.amount ?? 0, lang), turns(e.turns));
       case 'reduce':

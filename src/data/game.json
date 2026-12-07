@@ -611,8 +611,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 9,
-     "max": 13
+     "min": 13,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -622,8 +622,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       }
      ]
     },
@@ -638,8 +638,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 15
+       "min": 16,
+       "max": 22
       }
      ]
     },
@@ -654,8 +654,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 16
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -697,8 +697,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 6,
-       "max": 7
+       "min": 9,
+       "max": 10
       },
       {
        "type": "reduce",
@@ -718,8 +718,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 6,
-         "max": 9
+         "min": 9,
+         "max": 13
         },
         {
          "type": "reduce",
@@ -744,8 +744,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 7,
-         "max": 9
+         "min": 10,
+         "max": 13
         },
         {
          "type": "reduce",
@@ -770,8 +770,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 7,
-         "max": 10
+         "min": 10,
+         "max": 15
         },
         {
          "type": "reduce",
@@ -817,8 +817,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 8,
-     "max": 11
+     "min": 12,
+     "max": 16
     },
     {
      "type": "push",
@@ -832,8 +832,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 8,
-       "max": 11
+       "min": 12,
+       "max": 16
       },
       {
        "type": "push",
@@ -846,8 +846,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 8,
-       "max": 11
+       "min": 12,
+       "max": 16
       },
       {
        "type": "push",
@@ -860,8 +860,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       },
       {
        "type": "push",
@@ -874,8 +874,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       },
       {
        "type": "push",
@@ -888,8 +888,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 10,
-       "max": 15
+       "min": 15,
+       "max": 22
       },
       {
        "type": "push",
@@ -932,14 +932,14 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 5,
-     "max": 7
+     "min": 7,
+     "max": 10
     },
     {
      "type": "poison",
      "element": "air",
-     "min": 2,
-     "max": 3,
+     "min": 3,
+     "max": 4,
      "turns": 2
     }
    ],
@@ -950,31 +950,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 4,
-       "max": 7
-      },
-      {
-       "type": "poison",
-       "element": "air",
-       "min": 2,
-       "max": 3,
-       "turns": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 5,
+       "min": 6,
        "max": 10
       },
       {
        "type": "poison",
        "element": "air",
-       "min": 2,
-       "max": 2,
+       "min": 3,
+       "max": 4,
        "turns": 3
       }
      ]
@@ -984,14 +967,31 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 11
+       "min": 7,
+       "max": 15
+      },
+      {
+       "type": "poison",
+       "element": "air",
+       "min": 3,
+       "max": 3,
+       "turns": 3
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 7,
+       "max": 16
       },
       {
        "type": "poison",
        "element": "air",
        "min": 1,
-       "max": 3,
+       "max": 4,
        "turns": 3
       }
      ]
@@ -1007,14 +1007,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 10
+       "min": 9,
+       "max": 15
       },
       {
        "type": "poison",
        "element": "air",
        "min": 1,
-       "max": 4,
+       "max": 6,
        "turns": 3
       }
      ]
@@ -1078,8 +1078,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 5,
-         "max": 7
+         "min": 7,
+         "max": 10
         },
         {
          "type": "reduce",
@@ -1098,8 +1098,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 6,
-         "max": 8
+         "min": 9,
+         "max": 12
         },
         {
          "type": "reduce",
@@ -1124,8 +1124,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 7,
-         "max": 9
+         "min": 10,
+         "max": 13
         },
         {
          "type": "reduce",
@@ -1171,14 +1171,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 6,
-     "max": 10
+     "min": 9,
+     "max": 15
     },
     {
      "type": "damage",
      "element": "earth",
-     "min": 6,
-     "max": 10
+     "min": 9,
+     "max": 15
     }
    ],
    "casterEffects": [],
@@ -1188,14 +1188,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 7,
-       "max": 10
+       "min": 10,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 7,
-       "max": 10
+       "min": 10,
+       "max": 15
       }
      ]
     },
@@ -1204,14 +1204,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 7,
-       "max": 9
+       "min": 10,
+       "max": 13
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       }
      ]
     },
@@ -1220,14 +1220,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 8,
-       "max": 10
+       "min": 12,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
-       "max": 11
+       "min": 13,
+       "max": 16
       }
      ]
     },
@@ -1242,14 +1242,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 8,
-       "max": 11
+       "min": 12,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 12
+       "min": 16,
+       "max": 18
       }
      ]
     }
@@ -1375,8 +1375,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -1386,8 +1386,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -1396,8 +1396,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       }
      ]
     },
@@ -1406,8 +1406,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     },
@@ -1422,8 +1422,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       }
      ]
     }
@@ -1545,8 +1545,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -1556,8 +1556,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       }
      ]
     },
@@ -1566,8 +1566,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       }
      ]
     },
@@ -1576,8 +1576,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 18
+       "min": 19,
+       "max": 26
       }
      ]
     },
@@ -1592,8 +1592,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 20
+       "min": 20,
+       "max": 29
       }
      ]
     }
@@ -1727,8 +1727,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 10,
-       "max": 16
+       "min": 15,
+       "max": 23
       }
      ]
     }
@@ -1748,8 +1748,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 12,
-         "max": 17
+         "min": 18,
+         "max": 25
         }
        ]
       }
@@ -1768,8 +1768,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 12,
-         "max": 17
+         "min": 18,
+         "max": 25
         }
        ]
       }
@@ -1788,8 +1788,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 13,
-         "max": 18
+         "min": 19,
+         "max": 26
         }
        ]
       }
@@ -1814,8 +1814,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 14,
-         "max": 20
+         "min": 20,
+         "max": 29
         }
        ]
       }
@@ -1949,6 +1949,13 @@
      "element": "earth",
      "min": 11,
      "max": 17
+    },
+    {
+     "type": "damage",
+     "element": "earth",
+     "min": 5,
+     "max": 8,
+     "lifeSteal": true
     }
    ],
    "casterEffects": [],
@@ -1959,7 +1966,14 @@
        "type": "damage",
        "element": "earth",
        "min": 13,
-       "max": 19
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 8,
+       "lifeSteal": true
       }
      ]
     },
@@ -1973,7 +1987,14 @@
        "type": "damage",
        "element": "earth",
        "min": 13,
-       "max": 19
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 8,
+       "lifeSteal": true
       }
      ]
     },
@@ -1984,6 +2005,13 @@
        "element": "earth",
        "min": 13,
        "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 9,
+       "lifeSteal": true
       }
      ]
     },
@@ -1994,6 +2022,13 @@
        "element": "earth",
        "min": 14,
        "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 9,
+       "lifeSteal": true
       }
      ]
     },
@@ -2003,7 +2038,14 @@
        "type": "damage",
        "element": "earth",
        "min": 16,
-       "max": 21
+       "max": 22
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 7,
+       "max": 9,
+       "lifeSteal": true
       }
      ]
     }
@@ -2133,8 +2175,8 @@
     {
      "type": "poison",
      "element": "air",
-     "min": 5,
-     "max": 7,
+     "min": 7,
+     "max": 10,
      "turns": 3
     }
    ],
@@ -2145,8 +2187,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
-       "max": 7,
+       "min": 6,
+       "max": 10,
        "turns": 4
       }
      ]
@@ -2156,8 +2198,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
-       "max": 8,
+       "min": 6,
+       "max": 12,
        "turns": 4
       }
      ]
@@ -2167,8 +2209,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
-       "max": 9,
+       "min": 6,
+       "max": 13,
        "turns": 4
       }
      ]
@@ -2184,8 +2226,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 5,
-       "max": 9,
+       "min": 7,
+       "max": 13,
        "turns": 4
       }
      ]
@@ -2232,8 +2274,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       }
      ]
     }
@@ -2252,8 +2294,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 16,
-         "max": 20
+         "min": 23,
+         "max": 29
         }
        ]
       }
@@ -2271,8 +2313,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 12,
-         "max": 20
+         "min": 18,
+         "max": 29
         }
        ]
       }
@@ -2290,8 +2332,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 15,
-         "max": 20
+         "min": 22,
+         "max": 29
         }
        ]
       }
@@ -2315,8 +2357,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 16,
-         "max": 22
+         "min": 23,
+         "max": 32
         }
        ]
       }
@@ -2487,13 +2529,20 @@
      "type": "damage",
      "element": "earth",
      "min": 9,
-     "max": 12
+     "max": 13
+    },
+    {
+     "type": "damage",
+     "element": "earth",
+     "min": 4,
+     "max": 5,
+     "lifeSteal": true
     },
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 12
+     "min": 13,
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -2503,14 +2552,21 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
+       "min": 11,
        "max": 13
       },
       {
        "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 6,
+       "lifeSteal": true
+      },
+      {
+       "type": "damage",
        "element": "air",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       }
      ]
     },
@@ -2520,40 +2576,25 @@
        "type": "damage",
        "element": "earth",
        "min": 9,
-       "max": 12
+       "max": 13
       },
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 9,
-       "max": 12
-      },
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 2,
-       "max": 3
-      }
-     ]
-    },
-    {
-     "effects": [
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
-       "max": 12
+       "min": 4,
+       "max": 5,
+       "lifeSteal": true
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 2,
+       "min": 3,
        "max": 4
       }
      ]
@@ -2564,19 +2605,26 @@
        "type": "damage",
        "element": "earth",
        "min": 9,
-       "max": 14
+       "max": 13
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 5,
+       "lifeSteal": true
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 14
+       "min": 13,
+       "max": 18
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 2,
-       "max": 4
+       "min": 3,
+       "max": 6
       }
      ]
     },
@@ -2585,20 +2633,56 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
+       "min": 9,
        "max": 14
       },
       {
        "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 6,
+       "lifeSteal": true
+      },
+      {
+       "type": "damage",
        "element": "air",
-       "min": 10,
+       "min": 13,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 3,
+       "max": 6
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 11,
        "max": 14
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 6,
+       "lifeSteal": true
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
+       "max": 20
       },
       {
        "type": "damage",
        "element": "air",
        "min": 1,
-       "max": 4
+       "max": 6
       }
      ]
     }
@@ -2716,8 +2800,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 9,
-     "max": 13
+     "min": 13,
+     "max": 19
     },
     {
      "type": "buff",
@@ -2733,8 +2817,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 10,
-       "max": 14
+       "min": 15,
+       "max": 20
       },
       {
        "type": "buff",
@@ -2749,8 +2833,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       },
       {
        "type": "buff",
@@ -2765,8 +2849,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 11,
-       "max": 15
+       "min": 16,
+       "max": 22
       },
       {
        "type": "buff",
@@ -2781,8 +2865,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       },
       {
        "type": "buff",
@@ -2797,8 +2881,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 15
+       "min": 19,
+       "max": 22
       },
       {
        "type": "buff",
@@ -2843,8 +2927,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 10,
-     "max": 15
+     "min": 15,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -2854,8 +2938,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -2870,8 +2954,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       }
      ]
     },
@@ -2886,8 +2970,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       }
      ]
     }
@@ -3096,8 +3180,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 8,
-     "max": 11
+     "min": 12,
+     "max": 16
     },
     {
      "type": "reduce",
@@ -3112,8 +3196,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 8,
-       "max": 11
+       "min": 12,
+       "max": 16
       },
       {
        "type": "reduce",
@@ -3127,8 +3211,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 8,
-       "max": 11
+       "min": 12,
+       "max": 16
       },
       {
        "type": "reduce",
@@ -3147,8 +3231,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       },
       {
        "type": "reduce",
@@ -3173,8 +3257,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 10,
-       "max": 14
+       "min": 15,
+       "max": 20
       },
       {
        "type": "reduce",
@@ -3355,8 +3439,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 9,
-     "max": 14
+     "min": 13,
+     "max": 20
     },
     {
      "type": "pull",
@@ -3370,8 +3454,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 9,
-       "max": 14
+       "min": 13,
+       "max": 20
       },
       {
        "type": "pull",
@@ -3384,8 +3468,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       },
       {
        "type": "pull",
@@ -3398,8 +3482,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       },
       {
        "type": "pull",
@@ -3418,8 +3502,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       },
       {
        "type": "pull",
@@ -3462,14 +3546,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 4,
-     "max": 7
+     "min": 6,
+     "max": 10
     },
     {
      "type": "poison",
      "element": "fire",
-     "min": 2,
-     "max": 3,
+     "min": 3,
+     "max": 4,
      "turns": 2
     }
    ],
@@ -3480,14 +3564,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 4,
-       "max": 7
+       "min": 6,
+       "max": 10
       },
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 4,
+       "min": 4,
+       "max": 6,
        "turns": 2
       }
      ]
@@ -3503,14 +3587,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 5,
-       "max": 7
+       "min": 7,
+       "max": 10
       },
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 4,
+       "min": 4,
+       "max": 6,
        "turns": 2
       }
      ]
@@ -3526,14 +3610,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 5,
-       "max": 8
+       "min": 7,
+       "max": 12
       },
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 4,
+       "min": 4,
+       "max": 6,
        "turns": 2
       }
      ]
@@ -3676,8 +3760,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 10,
-     "max": 14
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -3687,8 +3771,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 11,
-       "max": 16
+       "min": 16,
+       "max": 23
       }
      ]
     },
@@ -3703,8 +3787,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       }
      ]
     },
@@ -3719,8 +3803,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     }
@@ -3839,8 +3923,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 14,
-     "max": 18
+     "min": 20,
+     "max": 26
     },
     {
      "type": "push",
@@ -3854,8 +3938,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       },
       {
        "type": "push",
@@ -3868,8 +3952,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 16,
-       "max": 19
+       "min": 23,
+       "max": 28
       },
       {
        "type": "push",
@@ -3882,8 +3966,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 16,
-       "max": 21
+       "min": 23,
+       "max": 31
       },
       {
        "type": "push",
@@ -3896,8 +3980,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 17,
-       "max": 22
+       "min": 25,
+       "max": 32
       },
       {
        "type": "push",
@@ -3910,8 +3994,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 23
+       "min": 28,
+       "max": 34
       },
       {
        "type": "push",
@@ -4034,8 +4118,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 15,
-     "max": 19
+     "min": 22,
+     "max": 28
     }
    ],
    "casterEffects": [],
@@ -4045,8 +4129,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 17,
-       "max": 21
+       "min": 25,
+       "max": 31
       }
      ]
     },
@@ -4061,8 +4145,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 23
+       "min": 26,
+       "max": 34
       }
      ]
     },
@@ -4078,8 +4162,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 19,
-       "max": 25
+       "min": 28,
+       "max": 36
       }
      ]
     }
@@ -4313,8 +4397,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 20,
-     "max": 25
+     "min": 29,
+     "max": 36
     },
     {
      "type": "push",
@@ -4328,8 +4412,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 21,
-       "max": 27
+       "min": 31,
+       "max": 39
       },
       {
        "type": "push",
@@ -4342,27 +4426,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 21,
-       "max": 27
-      },
-      {
-       "type": "push",
-       "cells": 2
-      },
-      {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 22,
-       "max": 29
+       "min": 31,
+       "max": 39
       },
       {
        "type": "push",
@@ -4380,8 +4445,27 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 24,
-       "max": 30
+       "min": 32,
+       "max": 42
+      },
+      {
+       "type": "push",
+       "cells": 2
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 35,
+       "max": 44
       },
       {
        "type": "push",
@@ -4400,8 +4484,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 26,
-       "max": 32
+       "min": 38,
+       "max": 47
       },
       {
        "type": "push",
@@ -4733,8 +4817,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 7,
-     "max": 11
+     "min": 10,
+     "max": 16
     },
     {
      "type": "reduce",
@@ -4749,8 +4833,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       },
       {
        "type": "reduce",
@@ -4764,8 +4848,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       },
       {
        "type": "reduce",
@@ -4779,8 +4863,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 13
+       "min": 13,
+       "max": 19
       },
       {
        "type": "reduce",
@@ -4800,8 +4884,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 14
+       "min": 13,
+       "max": 20
       },
       {
        "type": "reduce",
@@ -4916,7 +5000,7 @@
    "frame": "fire",
    "apCost": 3,
    "range": {
-    "min": 1,
+    "min": 2,
     "max": 6
    },
    "lineOfSight": true,
@@ -4927,13 +5011,13 @@
    },
    "affects": "rivals",
    "cooldown": 0,
-   "perTurn": 2,
+   "perTurn": 3,
    "effects": [
     {
      "type": "damage",
      "element": "fire",
-     "min": 8,
-     "max": 13
+     "min": 13,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -4943,34 +5027,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 13
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 10,
-       "max": 13
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       }
      ]
     },
     {
      "range": {
-      "min": 1,
+      "min": 2,
       "max": 7
      }
     },
@@ -4979,8 +5043,24 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 15
+       "min": 16,
+       "max": 22
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 2,
+      "max": 8
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -5019,8 +5099,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 8,
-     "max": 12
+     "min": 12,
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -5030,8 +5110,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       }
      ]
     },
@@ -5046,8 +5126,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 13
+       "min": 16,
+       "max": 19
       }
      ]
     },
@@ -5062,8 +5142,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 14
+       "min": 18,
+       "max": 20
       }
      ]
     }
@@ -5272,8 +5352,8 @@
     {
      "type": "poison",
      "element": "fire",
-     "min": 3,
-     "max": 5,
+     "min": 4,
+     "max": 7,
      "turns": 3
     }
    ],
@@ -5284,8 +5364,8 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 6,
+       "min": 4,
+       "max": 9,
        "turns": 3
       }
      ]
@@ -5295,8 +5375,8 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 6,
+       "min": 4,
+       "max": 9,
        "turns": 4
       }
      ]
@@ -5306,8 +5386,8 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 3,
-       "max": 7,
+       "min": 4,
+       "max": 10,
        "turns": 4
       }
      ]
@@ -5323,8 +5403,8 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 4,
-       "max": 7,
+       "min": 6,
+       "max": 10,
        "turns": 4
       }
      ]
@@ -5364,8 +5444,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     },
     {
      "type": "condition",
@@ -5380,8 +5460,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       },
       {
        "type": "condition",
@@ -5395,8 +5475,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       },
       {
        "type": "condition",
@@ -5410,8 +5490,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       },
       {
        "type": "condition",
@@ -5431,8 +5511,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       },
       {
        "type": "condition",
@@ -5476,8 +5556,8 @@
     {
      "type": "poison",
      "element": "earth",
-     "min": 8,
-     "max": 12,
+     "min": 12,
+     "max": 18,
      "turns": 2
     },
     {
@@ -5494,8 +5574,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 8,
-       "max": 13,
+       "min": 12,
+       "max": 19,
        "turns": 2
       },
       {
@@ -5511,8 +5591,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 10,
-       "max": 13,
+       "min": 15,
+       "max": 19,
        "turns": 2
       },
       {
@@ -5528,8 +5608,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 10,
-       "max": 14,
+       "min": 15,
+       "max": 20,
        "turns": 2
       },
       {
@@ -5551,8 +5631,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 11,
-       "max": 15,
+       "min": 16,
+       "max": 22,
        "turns": 2
       },
       {
@@ -5685,8 +5765,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 12,
-     "max": 16
+     "min": 18,
+     "max": 23
     }
    ],
    "casterEffects": [],
@@ -5696,8 +5776,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     },
@@ -5706,8 +5786,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 14,
-       "max": 18
+       "min": 20,
+       "max": 26
       }
      ]
     },
@@ -5716,8 +5796,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       }
      ]
     },
@@ -5732,8 +5812,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 17,
-       "max": 20
+       "min": 25,
+       "max": 29
       }
      ]
     }
@@ -5772,8 +5852,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     },
     {
      "type": "push",
@@ -5787,8 +5867,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       },
       {
        "type": "push",
@@ -5801,8 +5881,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       },
       {
        "type": "push",
@@ -5815,8 +5895,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 18
+       "min": 19,
+       "max": 26
       },
       {
        "type": "push",
@@ -5835,8 +5915,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 20
+       "min": 20,
+       "max": 29
       },
       {
        "type": "push",
@@ -5966,8 +6046,8 @@
     {
      "type": "poison",
      "element": "earth",
-     "min": 6,
-     "max": 11,
+     "min": 10,
+     "max": 15,
      "turns": 3
     }
    ],
@@ -5978,8 +6058,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 5,
-       "max": 11,
+       "min": 7,
+       "max": 15,
        "turns": 4
       }
      ]
@@ -5989,8 +6069,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 6,
-       "max": 11,
+       "min": 9,
+       "max": 15,
        "turns": 4
       }
      ]
@@ -6000,8 +6080,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 6,
-       "max": 12,
+       "min": 9,
+       "max": 16,
        "turns": 4
       }
      ]
@@ -6017,8 +6097,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 7,
-       "max": 12,
+       "min": 10,
+       "max": 16,
        "turns": 4
       }
      ]
@@ -6129,8 +6209,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 15,
-     "max": 20
+     "min": 22,
+     "max": 29
     }
    ],
    "casterEffects": [],
@@ -6140,8 +6220,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 17,
-       "max": 21
+       "min": 25,
+       "max": 31
       }
      ]
     },
@@ -6150,8 +6230,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 22
+       "min": 26,
+       "max": 32
       }
      ]
     },
@@ -6160,8 +6240,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 19,
-       "max": 23
+       "min": 28,
+       "max": 34
       }
      ]
     },
@@ -6176,8 +6256,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 21,
-       "max": 24
+       "min": 31,
+       "max": 35
       }
      ]
     }
@@ -6306,8 +6386,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 17,
-     "max": 24
+     "min": 25,
+     "max": 35
     },
     {
      "type": "condition",
@@ -6322,8 +6402,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 19,
-       "max": 26
+       "min": 28,
+       "max": 38
       },
       {
        "type": "condition",
@@ -6337,8 +6417,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 19,
-       "max": 26
+       "min": 28,
+       "max": 38
       },
       {
        "type": "condition",
@@ -6357,8 +6437,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 21,
-       "max": 28
+       "min": 31,
+       "max": 41
       },
       {
        "type": "condition",
@@ -6384,8 +6464,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 23,
-       "max": 30
+       "min": 34,
+       "max": 44
       },
       {
        "type": "condition",
@@ -6602,14 +6682,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 13,
-     "max": 18
+     "min": 19,
+     "max": 26
     },
     {
      "type": "damage",
      "element": "fire",
-     "min": 11,
-     "max": 16
+     "min": 16,
+     "max": 23
     }
    ],
    "casterEffects": [],
@@ -6619,14 +6699,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       }
      ]
     },
@@ -6635,14 +6715,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       }
      ]
     },
@@ -6651,14 +6731,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 20
+       "min": 22,
+       "max": 29
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 20
+       "min": 22,
+       "max": 29
       }
      ]
     },
@@ -6674,14 +6754,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 16,
-       "max": 22
+       "min": 23,
+       "max": 32
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 16,
-       "max": 22
+       "min": 23,
+       "max": 32
       }
      ]
     }
@@ -6720,8 +6800,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 13
+     "min": 13,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -6731,8 +6811,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       }
      ]
     },
@@ -6747,8 +6827,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
-       "max": 15
+       "min": 16,
+       "max": 22
       }
      ]
     },
@@ -6763,8 +6843,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
-       "max": 16
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -6798,13 +6878,13 @@
    },
    "affects": "rivals",
    "cooldown": 0,
-   "perTurn": 2,
+   "perTurn": 3,
    "effects": [
     {
      "type": "damage",
      "element": "water",
-     "min": 8,
-     "max": 12
+     "min": 13,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -6814,28 +6894,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 9,
-       "max": 12
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 10,
-       "max": 13
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 10,
-       "max": 14
+       "min": 16,
+       "max": 20
       }
      ]
     },
@@ -6850,8 +6910,24 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 11,
-       "max": 15
+       "min": 16,
+       "max": 22
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 2,
+      "max": 8
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -6890,8 +6966,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 9,
-     "max": 12
+     "min": 13,
+     "max": 18
     },
     {
      "type": "push",
@@ -6905,8 +6981,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       },
       {
        "type": "push",
@@ -6919,8 +6995,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       },
       {
        "type": "push",
@@ -6933,8 +7009,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 10,
-       "max": 14
+       "min": 15,
+       "max": 20
       },
       {
        "type": "push",
@@ -6947,8 +7023,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       },
       {
        "type": "push",
@@ -6961,8 +7037,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       },
       {
        "type": "push",
@@ -7185,8 +7261,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 13,
-     "max": 18
+     "min": 19,
+     "max": 26
     }
    ],
    "casterEffects": [],
@@ -7196,8 +7272,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 20
+       "min": 22,
+       "max": 29
       }
      ]
     },
@@ -7206,8 +7282,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 20
+       "min": 22,
+       "max": 29
       }
      ]
     },
@@ -7216,8 +7292,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 17,
-       "max": 20
+       "min": 25,
+       "max": 29
       }
      ]
     },
@@ -7232,8 +7308,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 18,
-       "max": 23
+       "min": 26,
+       "max": 34
       }
      ]
     }
@@ -7272,8 +7348,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 10,
-     "max": 15
+     "min": 15,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -7283,8 +7359,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       }
      ]
     },
@@ -7293,8 +7369,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 17
+       "min": 18,
+       "max": 25
       },
       {
        "type": "reduce",
@@ -7308,8 +7384,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       },
       {
        "type": "reduce",
@@ -7329,8 +7405,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 14,
-       "max": 18
+       "min": 20,
+       "max": 26
       },
       {
        "type": "reduce",
@@ -7461,20 +7537,20 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 5,
-     "max": 8
+     "min": 7,
+     "max": 12
     },
     {
      "type": "damage",
      "element": "air",
-     "min": 5,
-     "max": 8
+     "min": 7,
+     "max": 12
     },
     {
      "type": "damage",
      "element": "air",
-     "min": 5,
-     "max": 8
+     "min": 7,
+     "max": 12
     }
    ],
    "casterEffects": [],
@@ -7484,20 +7560,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 8
+       "min": 9,
+       "max": 12
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 8
+       "min": 9,
+       "max": 12
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 8
+       "min": 9,
+       "max": 12
       }
      ]
     },
@@ -7506,20 +7582,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 10
+       "min": 7,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 10
+       "min": 7,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 10
+       "min": 7,
+       "max": 15
       }
      ]
     },
@@ -7528,20 +7604,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 11
+       "min": 7,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 11
+       "min": 7,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 5,
-       "max": 11
+       "min": 7,
+       "max": 16
       }
      ]
     },
@@ -7556,20 +7632,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 11
+       "min": 9,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 11
+       "min": 9,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 11
+       "min": 9,
+       "max": 16
       }
      ]
     }
@@ -7615,8 +7691,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       }
      ]
     }
@@ -7635,8 +7711,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 12,
-         "max": 15
+         "min": 18,
+         "max": 22
         }
        ]
       }
@@ -7654,8 +7730,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 10,
-         "max": 15
+         "min": 15,
+         "max": 22
         }
        ]
       }
@@ -7673,8 +7749,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 11,
-         "max": 15
+         "min": 16,
+         "max": 22
         }
        ]
       }
@@ -7698,8 +7774,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 12,
-         "max": 15
+         "min": 18,
+         "max": 22
         }
        ]
       }
@@ -7740,8 +7816,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 13
+     "min": 13,
+     "max": 19
     },
     {
      "type": "reduce",
@@ -7756,8 +7832,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
-       "max": 13
+       "min": 16,
+       "max": 19
       },
       {
        "type": "reduce",
@@ -7771,8 +7847,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       },
       {
        "type": "reduce",
@@ -7786,8 +7862,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       },
       {
        "type": "reduce",
@@ -7807,8 +7883,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
-       "max": 15
+       "min": 19,
+       "max": 22
       },
       {
        "type": "reduce",
@@ -7955,8 +8031,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -7966,8 +8042,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -7982,8 +8058,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 14,
-       "max": 18
+       "min": 20,
+       "max": 26
       }
      ]
     },
@@ -7998,8 +8074,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       }
      ]
     }
@@ -8117,8 +8193,8 @@
     {
      "type": "poison",
      "element": "water",
-     "min": 15,
-     "max": 20,
+     "min": 22,
+     "max": 29,
      "turns": 1
     }
    ],
@@ -8129,8 +8205,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 17,
-       "max": 21,
+       "min": 25,
+       "max": 31,
        "turns": 1
       }
      ]
@@ -8140,8 +8216,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 18,
-       "max": 22,
+       "min": 26,
+       "max": 32,
        "turns": 1
       }
      ]
@@ -8151,8 +8227,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 18,
-       "max": 24,
+       "min": 26,
+       "max": 35,
        "turns": 1
       }
      ]
@@ -8168,8 +8244,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 20,
-       "max": 25,
+       "min": 29,
+       "max": 36,
        "turns": 1
       }
      ]
@@ -8320,8 +8396,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 20,
-     "max": 27
+     "min": 29,
+     "max": 39
     }
    ],
    "casterEffects": [],
@@ -8331,8 +8407,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 23,
-       "max": 29
+       "min": 34,
+       "max": 42
       }
      ]
     },
@@ -8347,8 +8423,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 24,
-       "max": 32
+       "min": 35,
+       "max": 47
       }
      ]
     },
@@ -8364,8 +8440,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 26,
-       "max": 35
+       "min": 38,
+       "max": 51
       }
      ]
     }
@@ -8404,8 +8480,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 20,
-     "max": 28
+     "min": 29,
+     "max": 41
     }
    ],
    "casterEffects": [],
@@ -8415,8 +8491,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 21,
-       "max": 29
+       "min": 31,
+       "max": 42
       }
      ]
     },
@@ -8425,8 +8501,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 22,
-       "max": 31
+       "min": 32,
+       "max": 45
       }
      ]
     },
@@ -8435,8 +8511,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 24,
-       "max": 33
+       "min": 35,
+       "max": 48
       }
      ]
     },
@@ -8452,8 +8528,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 26,
-       "max": 36
+       "min": 38,
+       "max": 53
       }
      ]
     }
@@ -8492,8 +8568,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 17,
-     "max": 24
+     "min": 25,
+     "max": 35
     },
     {
      "type": "reduce",
@@ -8508,8 +8584,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 26
+       "min": 28,
+       "max": 38
       },
       {
        "type": "reduce",
@@ -8523,8 +8599,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 26
+       "min": 28,
+       "max": 38
       },
       {
        "type": "reduce",
@@ -8543,8 +8619,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 21,
-       "max": 28
+       "min": 31,
+       "max": 41
       },
       {
        "type": "reduce",
@@ -8570,8 +8646,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 23,
-       "max": 30
+       "min": 34,
+       "max": 44
       },
       {
        "type": "reduce",
@@ -8620,8 +8696,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 22,
-     "max": 30
+     "min": 32,
+     "max": 44
     }
    ],
    "casterEffects": [],
@@ -8631,8 +8707,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 25,
-       "max": 33
+       "min": 36,
+       "max": 48
       }
      ]
     },
@@ -8641,8 +8717,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 26,
-       "max": 34
+       "min": 38,
+       "max": 50
       }
      ]
     },
@@ -8651,8 +8727,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 28,
-       "max": 35
+       "min": 41,
+       "max": 51
       }
      ]
     },
@@ -8668,8 +8744,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 30,
-       "max": 38
+       "min": 44,
+       "max": 55
       }
      ]
     }
@@ -8869,8 +8945,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 7,
-     "max": 12
+     "min": 10,
+     "max": 18
     },
     {
      "type": "pull",
@@ -8884,8 +8960,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 9,
-       "max": 12
+       "min": 13,
+       "max": 18
       },
       {
        "type": "pull",
@@ -8904,8 +8980,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 10,
-       "max": 13
+       "min": 15,
+       "max": 19
       },
       {
        "type": "pull",
@@ -8924,8 +9000,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 20
       },
       {
        "type": "pull",
@@ -8968,8 +9044,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 6,
-     "max": 9
+     "min": 9,
+     "max": 13
     },
     {
      "type": "buff",
@@ -8985,8 +9061,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 9
+       "min": 9,
+       "max": 13
       },
       {
        "type": "buff",
@@ -9001,8 +9077,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
-       "max": 9
+       "min": 9,
+       "max": 13
       },
       {
        "type": "buff",
@@ -9017,8 +9093,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 11
+       "min": 10,
+       "max": 16
       },
       {
        "type": "buff",
@@ -9039,8 +9115,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 8,
-       "max": 12
+       "min": 12,
+       "max": 18
       },
       {
        "type": "buff",
@@ -9165,8 +9241,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 14
+     "min": 13,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -9176,8 +9252,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 10,
-       "max": 14
+       "min": 15,
+       "max": 20
       }
      ]
     },
@@ -9186,8 +9262,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       }
      ]
     },
@@ -9196,8 +9272,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -9212,8 +9288,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 14,
-       "max": 16
+       "min": 20,
+       "max": 23
       }
      ]
     }
@@ -9252,8 +9328,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -9263,8 +9339,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 16
+       "min": 19,
+       "max": 23
       }
      ]
     },
@@ -9273,8 +9349,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       }
      ]
     },
@@ -9283,8 +9359,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     },
@@ -9299,8 +9375,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       }
      ]
     }
@@ -9598,8 +9674,8 @@
     {
      "type": "poison",
      "element": "air",
-     "min": 3,
-     "max": 5,
+     "min": 4,
+     "max": 7,
      "turns": 3
     }
    ],
@@ -9610,8 +9686,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 3,
-       "max": 6,
+       "min": 4,
+       "max": 9,
        "turns": 3
       }
      ]
@@ -9621,8 +9697,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 3,
-       "max": 6,
+       "min": 4,
+       "max": 9,
        "turns": 4
       }
      ]
@@ -9632,8 +9708,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 3,
-       "max": 7,
+       "min": 4,
+       "max": 10,
        "turns": 4
       }
      ]
@@ -9649,8 +9725,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 3,
-       "max": 8,
+       "min": 4,
+       "max": 12,
        "turns": 4
       }
      ]
@@ -9690,8 +9766,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 13,
-     "max": 17
+     "min": 19,
+     "max": 25
     }
    ],
    "casterEffects": [],
@@ -9701,8 +9777,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 18
+       "min": 22,
+       "max": 26
       }
      ]
     },
@@ -9711,8 +9787,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       }
      ]
     },
@@ -9721,8 +9797,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 16,
-       "max": 20
+       "min": 23,
+       "max": 29
       }
      ]
     },
@@ -9737,8 +9813,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 21
+       "min": 26,
+       "max": 31
       }
      ]
     }
@@ -9883,8 +9959,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 13,
-     "max": 17
+     "min": 19,
+     "max": 25
     },
     {
      "type": "reduce",
@@ -9899,8 +9975,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 14,
-       "max": 19
+       "min": 20,
+       "max": 28
       },
       {
        "type": "reduce",
@@ -9920,8 +9996,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 21
+       "min": 22,
+       "max": 31
       },
       {
        "type": "reduce",
@@ -9942,8 +10018,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 17,
-       "max": 22
+       "min": 25,
+       "max": 32
       },
       {
        "type": "reduce",
@@ -10062,8 +10138,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 14,
-     "max": 19
+     "min": 20,
+     "max": 28
     }
    ],
    "casterEffects": [],
@@ -10073,8 +10149,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 21
+       "min": 22,
+       "max": 31
       }
      ]
     },
@@ -10083,8 +10159,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 16,
-       "max": 21
+       "min": 23,
+       "max": 31
       }
      ]
     },
@@ -10093,8 +10169,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 17,
-       "max": 23
+       "min": 25,
+       "max": 34
       }
      ]
     },
@@ -10109,8 +10185,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 18,
-       "max": 25
+       "min": 26,
+       "max": 36
       }
      ]
     }
@@ -10309,8 +10385,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 21,
-     "max": 28
+     "min": 31,
+     "max": 41
     }
    ],
    "casterEffects": [],
@@ -10320,8 +10396,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 23,
-       "max": 30
+       "min": 34,
+       "max": 44
       }
      ]
     },
@@ -10330,8 +10406,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 31
+       "min": 36,
+       "max": 45
       }
      ]
     },
@@ -10340,8 +10416,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 26,
-       "max": 33
+       "min": 38,
+       "max": 48
       }
      ]
     },
@@ -10357,8 +10433,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 28,
-       "max": 35
+       "min": 41,
+       "max": 51
       }
      ]
     }
@@ -10454,15 +10530,15 @@
     "pt": "Golpe de Escudo"
    },
    "description": {
-    "es": "Golpea con el escudo a un enemigo adyacente y lo desplaza.",
-    "en": "Strikes an adjacent enemy with the shield and knocks it back.",
-    "pt": "Golpeia com o escudo um inimigo adjacente e o desloca."
+    "es": "Golpea con el escudo a un enemigo cercano, le roba vida y le quita movimiento.",
+    "en": "Strikes a nearby enemy with the shield, steals its life and drains its movement.",
+    "pt": "Golpeia com o escudo um inimigo próximo, rouba sua vida e lhe tira movimento."
    },
    "frame": "earth",
    "apCost": 3,
    "range": {
     "min": 1,
-    "max": 1
+    "max": 2
    },
    "lineOfSight": true,
    "target": "fighter",
@@ -10477,12 +10553,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 10,
-     "max": 12
+     "min": 15,
+     "max": 18,
+     "lifeSteal": true
     },
     {
-     "type": "push",
-     "cells": 1
+     "type": "reduce",
+     "resource": "mp",
+     "amount": 1
     }
    ],
    "casterEffects": [],
@@ -10492,12 +10570,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 13
+       "min": 16,
+       "max": 20,
+       "lifeSteal": true
       },
       {
-       "type": "push",
-       "cells": 1
+       "type": "reduce",
+       "resource": "mp",
+       "amount": 1
       }
      ]
     },
@@ -10506,12 +10586,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 10,
-       "max": 13
+       "min": 16,
+       "max": 20,
+       "lifeSteal": true
       },
       {
-       "type": "push",
-       "cells": 2
+       "type": "reduce",
+       "resource": "mp",
+       "amount": 1
       }
      ]
     },
@@ -10520,40 +10602,36 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 14
+       "min": 16,
+       "max": 22,
+       "lifeSteal": true
       },
       {
-       "type": "push",
-       "cells": 2
+       "type": "reduce",
+       "resource": "mp",
+       "amount": 1
       }
      ]
+    },
+    {
+     "range": {
+      "min": 1,
+      "max": 3
+     }
     },
     {
      "effects": [
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 15
+       "min": 19,
+       "max": 23,
+       "lifeSteal": true
       },
       {
-       "type": "push",
-       "cells": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 12,
-       "max": 17
-      },
-      {
-       "type": "push",
-       "cells": 2
+       "type": "reduce",
+       "resource": "mp",
+       "amount": 1
       }
      ]
     }
@@ -10683,8 +10761,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 10,
-     "max": 14
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -10694,8 +10772,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 15
+       "min": 18,
+       "max": 22
       }
      ]
     },
@@ -10704,8 +10782,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 15
+       "min": 19,
+       "max": 22
       }
      ]
     },
@@ -10714,8 +10792,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 16
+       "min": 19,
+       "max": 23
       }
      ]
     },
@@ -10730,8 +10808,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     }
@@ -10785,6 +10863,40 @@
      "effects": [
       {
        "type": "shield",
+       "amount": 16,
+       "percentOf": "caster",
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "shield",
+       "amount": 17,
+       "percentOf": "caster",
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "shield",
+       "amount": 18,
+       "percentOf": "caster",
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 1,
+      "max": 5
+     },
+     "effects": [
+      {
+       "type": "shield",
        "amount": 20,
        "percentOf": "caster",
        "turns": 2
@@ -10795,33 +10907,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 25,
-       "percentOf": "caster",
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "shield",
-       "amount": 28,
-       "percentOf": "caster",
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "range": {
-      "min": 1,
-      "max": 5
-     }
-    },
-    {
-     "effects": [
-      {
-       "type": "shield",
-       "amount": 32,
+       "amount": 23,
        "percentOf": "caster",
        "turns": 2
       }
@@ -10839,9 +10925,9 @@
     "pt": "Lança de Justa"
    },
    "description": {
-    "es": "Carga con la lanza en línea recta contra un enemigo.",
-    "en": "Charges an enemy in a straight line with the lance.",
-    "pt": "Investe com a lança em linha reta contra um inimigo."
+    "es": "Arroja la lanza contra un enemigo lejano.",
+    "en": "Hurls the lance at a distant enemy.",
+    "pt": "Arremessa a lança contra um inimigo distante."
    },
    "frame": "earth",
    "apCost": 3,
@@ -10862,12 +10948,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 10,
-     "max": 15
-    },
-    {
-     "type": "push",
-     "cells": 1
+     "min": 13,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -10877,12 +10959,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 17
-      },
-      {
-       "type": "push",
-       "cells": 1
+       "min": 16,
+       "max": 23
       }
      ]
     },
@@ -10897,12 +10975,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 18
-      },
-      {
-       "type": "push",
-       "cells": 1
+       "min": 16,
+       "max": 25
       }
      ]
     },
@@ -10917,12 +10991,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 19
-      },
-      {
-       "type": "push",
-       "cells": 1
+       "min": 18,
+       "max": 26
       }
      ]
     }
@@ -11048,8 +11118,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -11059,32 +11129,44 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       }
-     ]
+     ],
+     "range": {
+      "min": 1,
+      "max": 2
+     }
     },
     {
      "effects": [
       {
        "type": "damage",
        "element": "water",
-       "min": 12,
-       "max": 16
+       "min": 18,
+       "max": 23
       },
       {
        "type": "push",
        "cells": 1
       }
-     ]
+     ],
+     "range": {
+      "min": 1,
+      "max": 3
+     }
     },
     {
+     "range": {
+      "min": 1,
+      "max": 4
+     },
      "effects": [
       {
        "type": "damage",
        "element": "water",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       },
       {
        "type": "push",
@@ -11103,8 +11185,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       },
       {
        "type": "push",
@@ -11119,102 +11201,71 @@
    "classId": "velarios",
    "level": 15,
    "name": {
-    "es": "Muro de acero",
-    "en": "Steel Wall",
-    "pt": "Muralha de Aço"
+    "es": "Empujón de acero",
+    "en": "Steel Shove",
+    "pt": "Empurrão de Aço"
    },
    "description": {
-    "es": "Clava el escudo en el suelo y protege a los aliados cercanos.",
-    "en": "Drives the shield into the ground and protects nearby allies.",
-    "pt": "Crava o escudo no chão e protege os aliados próximos."
+    "es": "Golpea con el escudo a un enemigo adyacente y lo empuja lejos.",
+    "en": "Strikes an adjacent enemy with the shield and shoves it away.",
+    "pt": "Golpeia com o escudo um inimigo adjacente e o empurra para longe."
    },
    "frame": "support",
-   "apCost": 4,
+   "apCost": 3,
    "range": {
-    "min": 0,
-    "max": 0
+    "min": 1,
+    "max": 1
    },
    "lineOfSight": true,
-   "target": "self",
+   "target": "fighter",
    "area": {
-    "shape": "cross",
-    "size": 1
+    "shape": "point",
+    "size": 0
    },
-   "affects": "allies",
-   "cooldown": 4,
+   "affects": "rivals",
+   "cooldown": 0,
    "perTurn": 1,
    "effects": [
     {
-     "type": "shield",
-     "amount": 15,
-     "percentOf": "caster",
-     "turns": 2
+     "type": "push",
+     "cells": 1
     }
    ],
-   "casterEffects": [
-    {
-     "type": "condition",
-     "condition": "rooted",
-     "turns": 2
-    },
-    {
-     "type": "condition",
-     "condition": "stabilized",
-     "turns": 2
-    }
-   ],
+   "casterEffects": [],
    "ranks": [
     {
      "effects": [
       {
-       "type": "shield",
-       "amount": 20,
-       "percentOf": "caster",
-       "turns": 2
+       "type": "push",
+       "cells": 2
       }
      ]
     },
     {
      "effects": [
       {
-       "type": "shield",
-       "amount": 25,
-       "percentOf": "caster",
-       "turns": 2
+       "type": "push",
+       "cells": 3
+      }
+     ]
+    },
+    {
+     "apCost": 2
+    },
+    {
+     "effects": [
+      {
+       "type": "push",
+       "cells": 4
       }
      ],
-     "area": {
-      "shape": "cross",
-      "size": 2
-     }
+     "perTurn": 2
     },
     {
      "effects": [
       {
-       "type": "shield",
-       "amount": 28,
-       "percentOf": "caster",
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "shield",
-       "amount": 31,
-       "percentOf": "caster",
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "shield",
-       "amount": 36,
-       "percentOf": "caster",
-       "turns": 2
+       "type": "push",
+       "cells": 5
       }
      ]
     }
@@ -11230,14 +11281,14 @@
     "pt": "Investida"
    },
    "description": {
-    "es": "Carga contra un enemigo y lo golpea con el escudo por delante.",
-    "en": "Charges at an enemy and strikes it shield-first.",
-    "pt": "Avança contra um inimigo e o golpeia com o escudo à frente."
+    "es": "Se lanza contra un enemigo y lo golpea con el escudo, empujándolo cada vez más lejos.",
+    "en": "Rushes an enemy and strikes it with the shield, knocking it back farther the higher the rank.",
+    "pt": "Lança-se contra um inimigo e o golpeia com o escudo, empurrando-o cada vez mais longe."
    },
    "frame": "earth",
    "apCost": 4,
    "range": {
-    "min": 2,
+    "min": 1,
     "max": 4
    },
    "lineOfSight": true,
@@ -11253,8 +11304,11 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 13,
-     "max": 18
+     "min": 18,
+     "max": 23
+    },
+    {
+     "type": "charge"
     },
     {
      "type": "push",
@@ -11268,8 +11322,11 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 20
+       "min": 20,
+       "max": 26
+      },
+      {
+       "type": "charge"
       },
       {
        "type": "push",
@@ -11282,17 +11339,15 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 20
+       "min": 20,
+       "max": 26
+      },
+      {
+       "type": "charge"
       },
       {
        "type": "push",
-       "cells": 1
-      },
-      {
-       "type": "reduce",
-       "resource": "mp",
-       "amount": 1
+       "cells": 2
       }
      ]
     },
@@ -11301,42 +11356,53 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 17,
-       "max": 20
+       "min": 22,
+       "max": 26
+      },
+      {
+       "type": "charge"
       },
       {
        "type": "push",
-       "cells": 1
-      },
-      {
-       "type": "reduce",
-       "resource": "mp",
-       "amount": 1
+       "cells": 2
       }
      ]
     },
     {
      "range": {
-      "min": 2,
+      "min": 1,
       "max": 5
-     }
+     },
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 22,
+       "max": 26
+      },
+      {
+       "type": "charge"
+      },
+      {
+       "type": "push",
+       "cells": 3
+      }
+     ]
     },
     {
      "effects": [
       {
        "type": "damage",
        "element": "earth",
-       "min": 18,
-       "max": 22
+       "min": 23,
+       "max": 29
+      },
+      {
+       "type": "charge"
       },
       {
        "type": "push",
-       "cells": 1
-      },
-      {
-       "type": "reduce",
-       "resource": "mp",
-       "amount": 1
+       "cells": 3
       }
      ]
     }
@@ -11352,9 +11418,9 @@
     "pt": "Interposição"
    },
    "description": {
-    "es": "Se interpone entre un aliado y el peligro, ocupando su lugar.",
-    "en": "Steps between an ally and danger, taking their place.",
-    "pt": "Coloca-se entre um aliado e o perigo, ocupando o lugar dele."
+    "es": "Cambia de sitio con cualquier combatiente, aliado o enemigo.",
+    "en": "Swaps places with any fighter, ally or enemy.",
+    "pt": "Troca de lugar com qualquer combatente, aliado ou inimigo."
    },
    "frame": "support",
    "apCost": 3,
@@ -11368,7 +11434,7 @@
     "shape": "point",
     "size": 0
    },
-   "affects": "allies",
+   "affects": "all",
    "cooldown": 4,
    "perTurn": 1,
    "effects": [
@@ -11437,8 +11503,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 11,
-     "max": 15
+     "min": 16,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -11448,8 +11514,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 17
+       "min": 19,
+       "max": 25
       }
      ]
     },
@@ -11464,8 +11530,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 14,
-       "max": 17
+       "min": 20,
+       "max": 25
       }
      ]
     },
@@ -11480,8 +11546,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
-       "max": 19
+       "min": 22,
+       "max": 28
       }
      ]
     }
@@ -11497,9 +11563,9 @@
     "pt": "Rebote Defensivo"
    },
    "description": {
-    "es": "Refuerza el escudo para castigar a quienes golpeen al Velario.",
-    "en": "Reinforces the shield to punish those who strike the Velario.",
-    "pt": "Reforça o escudo para punir quem golpear o Velario."
+    "es": "Devuelve a quien lo golpea parte del daño que recibe.",
+    "en": "Returns part of the damage it takes to whoever hits it.",
+    "pt": "Devolve a quem o golpeia parte do dano que recebe."
    },
    "frame": "support",
    "apCost": 3,
@@ -11514,13 +11580,13 @@
     "size": 0
    },
    "affects": "all",
-   "cooldown": 4,
+   "cooldown": 5,
    "perTurn": 1,
    "effects": [
     {
      "type": "buff",
-     "stat": "resistance",
-     "amount": 10,
+     "stat": "rebound",
+     "amount": 20,
      "turns": 2
     }
    ],
@@ -11530,8 +11596,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 12,
+       "stat": "rebound",
+       "amount": 25,
        "turns": 2
       }
      ]
@@ -11540,8 +11606,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 15,
+       "stat": "rebound",
+       "amount": 30,
        "turns": 2
       }
      ]
@@ -11550,8 +11616,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 16,
+       "stat": "rebound",
+       "amount": 40,
        "turns": 2
       }
      ]
@@ -11560,8 +11626,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 18,
+       "stat": "rebound",
+       "amount": 50,
        "turns": 2
       }
      ]
@@ -11570,8 +11636,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 21,
+       "stat": "rebound",
+       "amount": 57,
        "turns": 2
       }
      ]
@@ -11588,9 +11654,9 @@
     "pt": "Estandarte do Valor"
    },
    "description": {
-    "es": "Planta un estandarte que fortalece a los aliados cercanos.",
-    "en": "Plants a banner that strengthens nearby allies.",
-    "pt": "Finca um estandarte que fortalece os aliados próximos."
+    "es": "Planta un estandarte que multiplica el daño de él y de los aliados cercanos.",
+    "en": "Plants a banner that multiplies the damage of the caster and nearby allies.",
+    "pt": "Finca um estandarte que multiplica o dano de quem o lança e dos aliados próximos."
    },
    "frame": "support",
    "apCost": 4,
@@ -11602,7 +11668,7 @@
    "target": "cell",
    "area": {
     "shape": "circle",
-    "size": 2
+    "size": 1
    },
    "affects": "allies",
    "cooldown": 5,
@@ -11610,8 +11676,8 @@
    "effects": [
     {
      "type": "buff",
-     "stat": "resistance",
-     "amount": 10,
+     "stat": "damage",
+     "amount": 20,
      "turns": 2
     }
    ],
@@ -11621,8 +11687,8 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 15,
+       "stat": "damage",
+       "amount": 40,
        "turns": 2
       }
      ]
@@ -11631,39 +11697,43 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 15,
-       "turns": 3
+       "stat": "damage",
+       "amount": 60,
+       "turns": 2
       }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 16,
-       "turns": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 18,
-       "turns": 3
-      }
-     ]
+     ],
+     "area": {
+      "shape": "circle",
+      "size": 2
+     }
     },
     {
      "apCost": 3,
      "effects": [
       {
        "type": "buff",
-       "stat": "resistance",
-       "amount": 21,
+       "stat": "damage",
+       "amount": 80,
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": 100,
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": 100,
        "turns": 3
       }
      ]
@@ -11707,6 +11777,13 @@
      "max": 15
     },
     {
+     "type": "damage",
+     "element": "earth",
+     "min": 5,
+     "max": 7,
+     "lifeSteal": true
+    },
+    {
      "type": "push",
      "cells": 1
     }
@@ -11718,8 +11795,15 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
+       "min": 13,
        "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 8,
+       "lifeSteal": true
       },
       {
        "type": "push",
@@ -11732,8 +11816,15 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
+       "min": 13,
        "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 8,
+       "lifeSteal": true
       },
       {
        "type": "push",
@@ -11754,6 +11845,13 @@
        "element": "earth",
        "min": 13,
        "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 8,
+       "lifeSteal": true
       },
       {
        "type": "push",
@@ -11776,6 +11874,13 @@
        "max": 18
       },
       {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 8,
+       "lifeSteal": true
+      },
+      {
        "type": "push",
        "cells": 1
       },
@@ -11794,6 +11899,13 @@
        "element": "earth",
        "min": 14,
        "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 9,
+       "lifeSteal": true
       },
       {
        "type": "push",
@@ -11843,30 +11955,12 @@
      "type": "condition",
      "condition": "stabilized",
      "turns": 2
-    },
-    {
-     "type": "buff",
-     "stat": "resistance",
-     "amount": 25,
-     "turns": 2
     }
    ],
    "casterEffects": [],
    "ranks": [
     {
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "stabilized",
-       "turns": 2
-      },
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 30,
-       "turns": 2
-      }
-     ]
+     "cooldown": 4
     },
     {
      "effects": [
@@ -11874,57 +11968,21 @@
        "type": "condition",
        "condition": "stabilized",
        "turns": 3
-      },
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 30,
-       "turns": 3
       }
      ]
+    },
+    {
+     "apCost": 2
+    },
+    {
+     "cooldown": 3
     },
     {
      "effects": [
       {
        "type": "condition",
        "condition": "stabilized",
-       "turns": 3
-      },
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 33,
-       "turns": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "stabilized",
-       "turns": 3
-      },
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 36,
-       "turns": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "stabilized",
-       "turns": 3
-      },
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 41,
-       "turns": 3
+       "turns": 4
       }
      ]
     }
@@ -11963,8 +12021,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 15,
-     "max": 20
+     "min": 22,
+     "max": 29
     }
    ],
    "casterEffects": [],
@@ -11974,8 +12032,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 16,
-       "max": 21
+       "min": 23,
+       "max": 31
       }
      ]
     },
@@ -11984,8 +12042,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 17,
-       "max": 23
+       "min": 25,
+       "max": 34
       }
      ]
     },
@@ -11994,8 +12052,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 24
+       "min": 26,
+       "max": 35
       }
      ]
     },
@@ -12010,8 +12068,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 20,
-       "max": 25
+       "min": 29,
+       "max": 36
       }
      ]
     }
@@ -12027,9 +12085,9 @@
     "pt": "Juramento Protetor"
    },
    "description": {
-    "es": "Jura proteger a un compañero y absorbe parte de su daño.",
-    "en": "Swears to protect a companion and absorbs part of their damage.",
-    "pt": "Jura proteger um companheiro e absorve parte do dano dele."
+    "es": "Jura proteger a un compañero: la mitad de cada daño que reciba se la lleva el Velario.",
+    "en": "Swears to protect a companion: the Velarios takes half of every hit they receive.",
+    "pt": "Jura proteger um companheiro: metade de cada dano que ele receber vai para o Velarios."
    },
    "frame": "support",
    "apCost": 4,
@@ -12048,43 +12106,15 @@
    "perTurn": 1,
    "effects": [
     {
-     "type": "buff",
-     "stat": "resistance",
-     "amount": 25,
+     "type": "condition",
+     "condition": "sworn",
      "turns": 2
     }
    ],
    "casterEffects": [],
    "ranks": [
     {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 30,
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 35,
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 38,
-       "turns": 2
-      }
-     ]
+     "cooldown": 4
     },
     {
      "range": {
@@ -12093,15 +12123,19 @@
      }
     },
     {
-     "apCost": 3,
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "resistance",
-       "amount": 44,
-       "turns": 2
-      }
-     ]
+     "range": {
+      "min": 1,
+      "max": 7
+     }
+    },
+    {
+     "range": {
+      "min": 1,
+      "max": 8
+     }
+    },
+    {
+     "apCost": 3
     }
    ]
   },
@@ -12232,6 +12266,13 @@
      "element": "earth",
      "min": 22,
      "max": 29
+    },
+    {
+     "type": "damage",
+     "element": "earth",
+     "min": 10,
+     "max": 13,
+     "lifeSteal": true
     }
    ],
    "casterEffects": [],
@@ -12241,8 +12282,15 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 24,
+       "min": 25,
        "max": 31
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 14,
+       "lifeSteal": true
       }
      ]
     },
@@ -12253,6 +12301,13 @@
        "element": "earth",
        "min": 25,
        "max": 31
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 11,
+       "max": 14,
+       "lifeSteal": true
       }
      ]
     },
@@ -12262,7 +12317,14 @@
        "type": "damage",
        "element": "earth",
        "min": 25,
-       "max": 33
+       "max": 34
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 11,
+       "max": 14,
+       "lifeSteal": true
       }
      ]
     },
@@ -12272,7 +12334,14 @@
        "type": "damage",
        "element": "earth",
        "min": 27,
-       "max": 34
+       "max": 35
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 12,
+       "max": 15,
+       "lifeSteal": true
       }
      ]
     },
@@ -12283,7 +12352,14 @@
        "type": "damage",
        "element": "earth",
        "min": 29,
-       "max": 37
+       "max": 38
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 13,
+       "max": 16,
+       "lifeSteal": true
       }
      ]
     }
@@ -12321,7 +12397,7 @@
    "effects": [
     {
      "type": "shield",
-     "amount": 35,
+     "amount": 40,
      "percentOf": "caster",
      "turns": 3,
      "decay": 33
@@ -12333,7 +12409,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 40,
+       "amount": 55,
        "percentOf": "caster",
        "turns": 3,
        "decay": 33
@@ -12344,7 +12420,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 45,
+       "amount": 70,
        "percentOf": "caster",
        "turns": 3,
        "decay": 33
@@ -12361,7 +12437,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 50,
+       "amount": 85,
        "percentOf": "caster",
        "turns": 3,
        "decay": 33
@@ -12378,7 +12454,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 55,
+       "amount": 100,
        "percentOf": "caster",
        "turns": 3,
        "decay": 33
@@ -12396,7 +12472,7 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 63,
+       "amount": 100,
        "percentOf": "caster",
        "turns": 3,
        "decay": 33

@@ -1,6 +1,7 @@
 <script lang="ts">
   import BonusList from './BonusList.svelte';
-  import { rangeText, scale, statIcon, unit, type Rarity } from '../lib/gearFormat';
+  import StatIcon from './StatIcon.svelte';
+  import { rangeText, scale, unit, type Rarity } from '../lib/gearFormat';
   import { RARITY_MULT } from '../lib/gearFormat';
   import type { ItemView, SetBonus } from '../lib/gear';
   import { fill, type GearLabels } from '../i18n/gear';
@@ -42,7 +43,7 @@
     <ul class="item__stats">
       {#each item.stats as s}
         <li class:hl={highlight.includes(s.stat)}>
-          {#if statIcon(s.stat)}<img src={statIcon(s.stat)} alt="" width="16" height="16" />{:else}<i></i>{/if}
+          <StatIcon stat={s.stat} />
           <span>{labels.stats[s.stat] ?? s.stat}</span>
           <b>{rangeText(scale(s.min, mult), scale(s.max, mult))}{unit(s.stat)}</b>
         </li>
@@ -54,12 +55,23 @@
         {#each item.weapon.lines as l}<p><b>{l}</b></p>{/each}
       </div>
     {/if}
-    {#if item.sockets}
-      <p class="item__sockets">
-        {item.sockets}{#if item.socketed.length}
-          · {labels.socketed}:
-          {#each item.socketed as sp, i}{i ? ', ' : ''}<a href={sp.href}>{sp.name}</a>{/each}{/if}
-      </p>
+    {#if item.drops.length}
+      <details class="item__drops">
+        <summary>{labels.dropsTitle} <small>({item.drops.length})</small></summary>
+        <ul>
+          {#each item.drops as d}
+            <li>
+              <span class="item__kind item__kind--{d.kind}">{labels.dropKinds[d.kind]}</span>
+              <span class="item__src">
+                {d.name}{#if d.detail}<small>{d.detail}</small>{/if}
+              </span>
+              <b class="item__chance" class:sure={d.chance === null} title={labels.dropChance}>
+                {d.chance === null ? labels.dropGuaranteed : `${d.chance} %`}
+              </b>
+            </li>
+          {/each}
+        </ul>
+      </details>
     {/if}
     {#if selected !== null}
       <label class="item__equip">
@@ -137,17 +149,6 @@
   .item__stats li.hl {
     color: var(--gold-hi);
   }
-  .item__stats img {
-    width: 16px;
-    height: 16px;
-  }
-  .item__stats i {
-    width: 7px;
-    height: 7px;
-    margin: 0 4.5px;
-    background: var(--gold);
-    transform: rotate(45deg);
-  }
   .item__weapon {
     margin-top: 8px;
     padding: 6px 10px;
@@ -158,11 +159,62 @@
   .item__weapon p {
     margin: 0;
   }
-  .item__sockets,
   .item__set {
     margin: 8px 0 0;
     color: var(--ink-soft);
     font-size: 0.9rem;
+  }
+  .item__drops ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .item__drops li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: baseline;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgb(0 0 0 / 28%);
+    font-size: 0.9rem;
+  }
+  .item__kind {
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 10%);
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .item__kind--monster {
+    background: rgb(194 59 43 / 30%);
+  }
+  .item__kind--chest {
+    background: rgb(232 182 74 / 25%);
+  }
+  .item__kind--quest,
+  .item__kind--npc {
+    background: rgb(95 155 235 / 25%);
+  }
+  .item__src small {
+    display: block;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .item__chance {
+    font-family: var(--font-ui);
+    color: var(--gold-hi);
+    white-space: nowrap;
+  }
+  .item__chance.sure {
+    color: var(--accent-hi);
   }
   .item.off {
     opacity: 0.55;
