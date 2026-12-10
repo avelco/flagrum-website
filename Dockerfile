@@ -8,8 +8,9 @@ RUN npm ci
 FROM deps AS build
 ENV ASTRO_TELEMETRY_DISABLED=1
 COPY . .
-ARG SITE_URL=https://website.flagrum.surfingbird.space
-ENV SITE_URL=${SITE_URL}
+ARG SITE_URL=https://flagrum.online
+ARG SITE_HOST=flagrum.online
+ENV SITE_URL=${SITE_URL} SITE_HOST=${SITE_HOST}
 # DATABASE_URL is only read at request time, not during the build.
 RUN npm run build
 

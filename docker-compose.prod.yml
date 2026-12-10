@@ -6,7 +6,7 @@
 # Stop:    docker compose -f docker-compose.prod.yml down
 #
 # Variables (shell or .env):
-#   SITE_HOST              Public domain (default: website.flagrum.surfingbird.space)
+#   SITE_HOST              Public domain (default: flagrum.online)
 #   TRAEFIK_CERT_RESOLVER  Traefik certificate resolver (default: letsencrypt)
 #   DATABASE_URL           Postgres connection string (required)
 #
@@ -28,7 +28,8 @@ services:
       dockerfile: Dockerfile
       target: runner
       args:
-        SITE_URL: https://${SITE_HOST:-website.flagrum.surfingbird.space}
+        SITE_URL: https://${SITE_HOST:-flagrum.online}
+        SITE_HOST: ${SITE_HOST:-flagrum.online}
     image: flagrum-website:latest
     container_name: flagrum_website
     restart: unless-stopped
@@ -40,14 +41,25 @@ services:
       - "traefik.docker.network=service_network"
 
       # Redirect all HTTP traffic to HTTPS.
-      - "traefik.http.routers.flagrum-website-prod-http.rule=Host(`${SITE_HOST:-website.flagrum.surfingbird.space}`)"
+      - "traefik.http.routers.flagrum-website-prod-http.rule=Host(`${SITE_HOST:-flagrum.online}`) || Host(`www.${SITE_HOST:-flagrum.online}`)"
       - "traefik.http.routers.flagrum-website-prod-http.entrypoints=web"
       - "traefik.http.routers.flagrum-website-prod-http.middlewares=flagrum-website-redirect-https"
       - "traefik.http.middlewares.flagrum-website-redirect-https.redirectscheme.scheme=https"
       - "traefik.http.middlewares.flagrum-website-redirect-https.redirectscheme.permanent=true"
 
+      # www -> apex (HTTPS).
+      - "traefik.http.routers.flagrum-website-prod-www.rule=Host(`www.${SITE_HOST:-flagrum.online}`)"
+      - "traefik.http.routers.flagrum-website-prod-www.entrypoints=websecure"
+      - "traefik.http.routers.flagrum-website-prod-www.tls=true"
+      - "traefik.http.routers.flagrum-website-prod-www.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}"
+      - "traefik.http.routers.flagrum-website-prod-www.middlewares=flagrum-website-redirect-apex"
+      - "traefik.http.routers.flagrum-website-prod-www.service=flagrum-website-prod"
+      - "traefik.http.middlewares.flagrum-website-redirect-apex.redirectregex.regex=^https?://www\\.(.*)"
+      - "traefik.http.middlewares.flagrum-website-redirect-apex.redirectregex.replacement=https://$${1}"
+      - "traefik.http.middlewares.flagrum-website-redirect-apex.redirectregex.permanent=true"
+
       # Serve the site over HTTPS.
-      - "traefik.http.routers.flagrum-website-prod.rule=Host(`${SITE_HOST:-website.flagrum.surfingbird.space}`)"
+      - "traefik.http.routers.flagrum-website-prod.rule=Host(`${SITE_HOST:-flagrum.online}`)"
       - "traefik.http.routers.flagrum-website-prod.entrypoints=websecure"
       - "traefik.http.routers.flagrum-website-prod.tls=true"
       - "traefik.http.routers.flagrum-website-prod.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}"

@@ -3,7 +3,7 @@
 Marketing + encyclopedia site for the Flagrum game, in the style of dofus.com.
 Astro (SSR, Node adapter) + Svelte 5 islands, backed by the `flagrum` Postgres database.
 
-Public URL: https://website.flagrum.surfingbird.space/
+Public URL: https://flagrum.online/ (game: https://game.flagrum.online/)
 
 ## Pages (es / en / pt)
 

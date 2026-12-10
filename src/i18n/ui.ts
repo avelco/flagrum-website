@@ -4,7 +4,7 @@ export type Lang = 'es' | 'en' | 'pt';
 export const LANGS: readonly Lang[] = ['es', 'en', 'pt'];
 export const DEFAULT_LANG: Lang = 'es';
 
-export const PLAY_URL = 'https://flagrum.surfingbird.space';
+export const PLAY_URL = 'https://game.flagrum.online';
 export const REDDIT_URL = 'https://www.reddit.com/r/Flagrum_RPG/';
 
 type Element = 'earth' | 'fire' | 'water' | 'air';

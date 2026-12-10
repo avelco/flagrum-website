@@ -4,7 +4,7 @@ import svelte from '@astrojs/svelte';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-const HOST = 'website.flagrum.surfingbird.space';
+const HOST = process.env.SITE_HOST ?? 'flagrum.online';
 const SITE = process.env.SITE_URL ?? `https://${HOST}`;
 const traefikDev = process.env.TRAEFIK_DEV === '1';
 
@@ -27,7 +27,7 @@ export default defineConfig({
   server: {
     host: true,
     port: 4321,
-    allowedHosts: [HOST],
+    allowedHosts: [HOST, `www.${HOST}`],
   },
   security: {
     // Behind Traefik/edge: the Origin header carries the public https host.
