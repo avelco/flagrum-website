@@ -122,6 +122,7 @@ interface Dict {
     swap: string;
     charge: string;
     buff: (amount: string, turns: string) => string;
+    buffLater: (amount: string, turns: string, wait: number) => string;
     reduce: (steal: boolean, amount: number, resource: string) => string;
     poison: (el: string, min: number, max: number, turns: string) => string;
     shield: (amount: number, turns: string) => string;
@@ -287,6 +288,8 @@ const es: Dict = {
     swap: 'Intercambia posiciones',
     charge: 'Carga hasta el objetivo',
     buff: (amount, turns) => `${amount} (${turns})`,
+    buffLater: (amount, turns, wait) =>
+      `${amount} (${turns}, ${wait === 1 ? 'desde el turno siguiente' : `dentro de ${wait} turnos`})`,
     reduce: (steal, amount, resource) => `${steal ? 'Roba' : 'Quita'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `Veneno ${el} ${min}–${max} × ${turns}`,
     shield: (amount, turns) => `Escudo ${amount} (${turns})`,
@@ -452,6 +455,8 @@ const en: Dict = {
     swap: 'Swaps places',
     charge: 'Charges to the target',
     buff: (amount, turns) => `${amount} (${turns})`,
+    buffLater: (amount, turns, wait) =>
+      `${amount} (${turns}, ${wait === 1 ? 'from next turn' : `in ${wait} turns`})`,
     reduce: (steal, amount, resource) => `${steal ? 'Steals' : 'Removes'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `${min}–${max} ${el} poison × ${turns}`,
     shield: (amount, turns) => `Shield ${amount} (${turns})`,
@@ -617,6 +622,8 @@ const pt: Dict = {
     swap: 'Troca de lugar',
     charge: 'Avança até o alvo',
     buff: (amount, turns) => `${amount} (${turns})`,
+    buffLater: (amount, turns, wait) =>
+      `${amount} (${turns}, ${wait === 1 ? 'a partir do próximo turno' : `daqui a ${wait} turnos`})`,
     reduce: (steal, amount, resource) => `${steal ? 'Rouba' : 'Remove'} ${amount} ${resource}`,
     poison: (el, min, max, turns) => `Veneno de ${el} ${min}–${max} × ${turns}`,
     shield: (amount, turns) => `Escudo ${amount} (${turns})`,

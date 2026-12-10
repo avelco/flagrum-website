@@ -18,6 +18,8 @@ export interface Effect {
   cells?: number;
   stat?: string;
   turns?: number;
+  /** The state starts this many turns later (Reconfiguración). */
+  delay?: number;
   resource?: 'ap' | 'mp';
   steal?: boolean;
   percentOf?: string;

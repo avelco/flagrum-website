@@ -131,7 +131,7 @@
     min-height: 40px;
     padding: 0 16px;
     border: 1px solid rgb(255 255 255 / 18%);
-    border-radius: 999px;
+    border-radius: 8px;
     background: rgb(0 0 0 / 30%);
     color: inherit;
     font: inherit;

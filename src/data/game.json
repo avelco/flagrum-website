@@ -4020,7 +4020,7 @@
     "pt": "Gera um campo que altera a posição dos combatentes próximos."
    },
    "frame": "support",
-   "apCost": 4,
+   "apCost": 3,
    "range": {
     "min": 1,
     "max": 5
@@ -4046,18 +4046,19 @@
      "range": {
       "min": 1,
       "max": 6
-     }
+     },
+     "effects": [
+      {
+       "type": "pull",
+       "cells": 2
+      }
+     ]
     },
     {
      "effects": [
       {
        "type": "pull",
-       "cells": 1
-      },
-      {
-       "type": "reduce",
-       "resource": "mp",
-       "amount": 1
+       "cells": 3
       }
      ]
     },
@@ -4065,23 +4066,29 @@
      "range": {
       "min": 1,
       "max": 7
-     }
+     },
+     "effects": [
+      {
+       "type": "pull",
+       "cells": 4
+      }
+     ]
     },
     {
      "effects": [
       {
        "type": "pull",
-       "cells": 2
-      },
-      {
-       "type": "reduce",
-       "resource": "mp",
-       "amount": 1
+       "cells": 5
       }
      ]
     },
     {
-     "apCost": 3
+     "effects": [
+      {
+       "type": "pull",
+       "cells": 6
+      }
+     ]
     }
    ]
   },
@@ -4174,9 +4181,9 @@
    "classId": "ikusus",
    "level": 60,
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    },
    "description": {
     "es": "Lanza un vehículo cargado de explosivos que persigue al enemigo más cercano y estalla a su lado con el mejor elemento del Ikusus.",
@@ -4259,9 +4266,9 @@
     "pt": "Reconfiguração"
    },
    "description": {
-    "es": "Reorganiza los circuitos para una ronda más eficiente.",
-    "en": "Rewires its circuits for a more efficient round.",
-    "pt": "Reorganiza os circuitos para uma rodada mais eficiente."
+    "es": "Reorganiza los circuitos: ahora corre, luego golpea.",
+    "en": "Rewires its circuits: run now, strike later.",
+    "pt": "Reorganiza os circuitos: agora corre, depois golpeia."
    },
    "frame": "support",
    "apCost": 2,
@@ -4276,14 +4283,34 @@
     "size": 0
    },
    "affects": "all",
-   "cooldown": 5,
+   "cooldown": 0,
    "perTurn": 1,
    "effects": [
     {
      "type": "buff",
-     "stat": "ap",
+     "stat": "mp",
      "amount": 2,
-     "turns": 2
+     "turns": 1
+    },
+    {
+     "type": "buff",
+     "stat": "ap",
+     "amount": -1,
+     "turns": 1
+    },
+    {
+     "type": "buff",
+     "stat": "ap",
+     "amount": 1,
+     "turns": 1,
+     "delay": 1
+    },
+    {
+     "type": "buff",
+     "stat": "mp",
+     "amount": -2,
+     "turns": 1,
+     "delay": 1
     }
    ],
    "casterEffects": [],
@@ -4292,73 +4319,149 @@
      "effects": [
       {
        "type": "buff",
-       "stat": "ap",
+       "stat": "mp",
        "amount": 3,
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
+       "turns": 1
+      },
       {
        "type": "buff",
        "stat": "ap",
-       "amount": 3,
-       "turns": 2
+       "amount": -2,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": 2,
+       "turns": 1,
+       "delay": 1
       },
       {
        "type": "buff",
        "stat": "mp",
-       "amount": 1,
-       "turns": 2
+       "amount": -3,
+       "turns": 1,
+       "delay": 1
       }
      ]
     },
     {
      "effects": [
+      {
+       "type": "buff",
+       "stat": "mp",
+       "amount": 4,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": -3,
+       "turns": 1
+      },
       {
        "type": "buff",
        "stat": "ap",
        "amount": 3,
-       "turns": 3
+       "turns": 1,
+       "delay": 1
       },
       {
        "type": "buff",
        "stat": "mp",
-       "amount": 1,
-       "turns": 3
+       "amount": -4,
+       "turns": 1,
+       "delay": 1
       }
      ]
     },
     {
      "effects": [
+      {
+       "type": "buff",
+       "stat": "mp",
+       "amount": 5,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": -3,
+       "turns": 1
+      },
       {
        "type": "buff",
        "stat": "ap",
        "amount": 3,
-       "turns": 4
+       "turns": 1,
+       "delay": 1
       },
       {
        "type": "buff",
        "stat": "mp",
-       "amount": 1,
-       "turns": 4
+       "amount": -5,
+       "turns": 1,
+       "delay": 1
       }
      ]
     },
     {
      "effects": [
+      {
+       "type": "buff",
+       "stat": "mp",
+       "amount": 5,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": -4,
+       "turns": 1
+      },
       {
        "type": "buff",
        "stat": "ap",
        "amount": 4,
-       "turns": 4
+       "turns": 1,
+       "delay": 1
       },
       {
        "type": "buff",
        "stat": "mp",
-       "amount": 2,
-       "turns": 4
+       "amount": -5,
+       "turns": 1,
+       "delay": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "buff",
+       "stat": "mp",
+       "amount": 6,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": -4,
+       "turns": 1
+      },
+      {
+       "type": "buff",
+       "stat": "ap",
+       "amount": 4,
+       "turns": 1,
+       "delay": 1
+      },
+      {
+       "type": "buff",
+       "stat": "mp",
+       "amount": -6,
+       "turns": 1,
+       "delay": 1
       }
      ]
     }
@@ -4379,7 +4482,7 @@
     "pt": "Golpeia com um punho mecânico capaz de arremessar o inimigo pelos ares."
    },
    "frame": "water",
-   "apCost": 5,
+   "apCost": 4,
    "range": {
     "min": 1,
     "max": 1
@@ -4397,8 +4500,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 29,
-     "max": 36
+     "min": 23,
+     "max": 29
     },
     {
      "type": "push",
@@ -4412,8 +4515,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 31,
-       "max": 39
+       "min": 25,
+       "max": 31
       },
       {
        "type": "push",
@@ -4426,17 +4529,40 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 31,
-       "max": 39
+       "min": 26,
+       "max": 32
       },
       {
        "type": "push",
        "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 28,
+       "max": 34
       },
       {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
+       "type": "push",
+       "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 29,
+       "max": 34
+      },
+      {
+       "type": "push",
+       "cells": 2
       }
      ]
     },
@@ -4446,55 +4572,11 @@
        "type": "damage",
        "element": "water",
        "min": 32,
-       "max": 42
+       "max": 36
       },
       {
        "type": "push",
        "cells": 2
-      },
-      {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 35,
-       "max": 44
-      },
-      {
-       "type": "push",
-       "cells": 2
-      },
-      {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
-      }
-     ]
-    },
-    {
-     "apCost": 4,
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 38,
-       "max": 47
-      },
-      {
-       "type": "push",
-       "cells": 2
-      },
-      {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
       }
      ]
     }
@@ -4532,15 +4614,15 @@
    "effects": [
     {
      "type": "shield",
-     "amount": 35,
+     "amount": 40,
      "percentOf": "caster",
-     "turns": 3
+     "turns": 2
     },
     {
      "type": "buff",
      "stat": "resistance",
      "amount": 15,
-     "turns": 3
+     "turns": 2
     },
     {
      "type": "buff",
@@ -4555,15 +4637,15 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 45,
+       "amount": 55,
        "percentOf": "caster",
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
        "stat": "resistance",
        "amount": 15,
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
@@ -4577,15 +4659,15 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 55,
+       "amount": 70,
        "percentOf": "caster",
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
        "stat": "resistance",
        "amount": 20,
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
@@ -4599,15 +4681,15 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 61,
+       "amount": 85,
        "percentOf": "caster",
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
        "stat": "resistance",
        "amount": 22,
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
@@ -4621,15 +4703,15 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 67,
+       "amount": 100,
        "percentOf": "caster",
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
        "stat": "resistance",
-       "amount": 24,
-       "turns": 3
+       "amount": 25,
+       "turns": 2
       },
       {
        "type": "buff",
@@ -4644,15 +4726,15 @@
      "effects": [
       {
        "type": "shield",
-       "amount": 77,
+       "amount": 100,
        "percentOf": "caster",
-       "turns": 3
+       "turns": 2
       },
       {
        "type": "buff",
        "stat": "resistance",
-       "amount": 28,
-       "turns": 3
+       "amount": 29,
+       "turns": 2
       },
       {
        "type": "buff",
@@ -4697,8 +4779,15 @@
     {
      "type": "buff",
      "stat": "damage",
-     "amount": 10,
+     "amount": 20,
      "turns": 2
+    },
+    {
+     "type": "shield",
+     "amount": 10,
+     "percentOf": "caster",
+     "turns": 2,
+     "decay": 50
     }
    ],
    "casterEffects": [],
@@ -4708,22 +4797,12 @@
       {
        "type": "buff",
        "stat": "damage",
-       "amount": 15,
-       "turns": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": 15,
+       "amount": 40,
        "turns": 2
       },
       {
        "type": "shield",
-       "amount": 25,
+       "amount": 20,
        "percentOf": "caster",
        "turns": 2,
        "decay": 50
@@ -4735,12 +4814,12 @@
       {
        "type": "buff",
        "stat": "damage",
-       "amount": 16,
+       "amount": 60,
        "turns": 2
       },
       {
        "type": "shield",
-       "amount": 28,
+       "amount": 30,
        "percentOf": "caster",
        "turns": 2,
        "decay": 50
@@ -4752,12 +4831,29 @@
       {
        "type": "buff",
        "stat": "damage",
-       "amount": 18,
+       "amount": 80,
        "turns": 2
       },
       {
        "type": "shield",
-       "amount": 31,
+       "amount": 40,
+       "percentOf": "caster",
+       "turns": 2,
+       "decay": 50
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": 100,
+       "turns": 2
+      },
+      {
+       "type": "shield",
+       "amount": 50,
        "percentOf": "caster",
        "turns": 2,
        "decay": 50
@@ -4770,12 +4866,12 @@
       {
        "type": "buff",
        "stat": "damage",
-       "amount": 21,
+       "amount": 100,
        "turns": 2
       },
       {
        "type": "shield",
-       "amount": 36,
+       "amount": 57,
        "percentOf": "caster",
        "turns": 2,
        "decay": 50
@@ -12617,44 +12713,44 @@
   },
   "ikusus_vehicle": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "ikusus_vehicle_2": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "ikusus_vehicle_3": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "ikusus_vehicle_4": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "ikusus_vehicle_5": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "ikusus_vehicle_6": {
    "name": {
-    "es": "Vehículo autodirigido",
-    "en": "Guided Vehicle",
-    "pt": "Veículo Autoguiado"
+    "es": "Autómata explosivo",
+    "en": "Explosive Automaton",
+    "pt": "Autômato explosivo"
    }
   },
   "rodarit_decoy": {

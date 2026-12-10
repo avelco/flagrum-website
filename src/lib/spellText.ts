@@ -59,7 +59,9 @@ function effectLinesOf(effects: readonly Effect[], caster: readonly Effect[], la
       case 'charge':
         return fx.charge;
       case 'buff':
-        return fx.buff(statAmount(e.stat ?? '', e.amount ?? 0, lang), turns(e.turns));
+        return e.delay === undefined
+          ? fx.buff(statAmount(e.stat ?? '', e.amount ?? 0, lang), turns(e.turns))
+          : fx.buffLater(statAmount(e.stat ?? '', e.amount ?? 0, lang), turns(e.turns), e.delay);
       case 'reduce':
         return fx.reduce(e.steal === true, e.amount ?? 0, d[e.resource ?? 'ap']);
       case 'poison':

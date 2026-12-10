@@ -200,7 +200,7 @@
     align-items: center;
     padding: 3px 14px;
     border: 2px solid var(--row-edge);
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--row);
     color: var(--ink-soft);
     font-family: var(--font-ui);
