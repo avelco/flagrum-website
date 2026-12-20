@@ -1,14 +1,13 @@
 // Spell text in es/en/pt. Port of effectLines()/spellSummary() from the game client
 // (apps/web/src/features/combat/combatText.ts), driven by the phrase tables in i18n/ui.ts.
 import type { Area, Effect, Spell } from './game';
-import { summons } from './game';
+import { combat, summons } from './game';
 import { t, type Element, type Lang } from '../i18n/ui';
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
-/** Critical hits do ×1.5 (COMBAT_RULES.critMultiplierPct) and the base critical chance is 5 %. */
-export const CRIT_MULTIPLIER_PCT = 150;
-export const CRIT_BASE_PCT = 5;
+export const CRIT_MULTIPLIER_PCT = combat.critMultiplierPct;
+export const CRIT_BASE_PCT = combat.critBase;
 export const criticalAmount = (amount: number) => Math.floor((amount * CRIT_MULTIPLIER_PCT) / 100);
 
 export function areaShapeLabel(area: Area, lang: Lang): string {
@@ -43,7 +42,7 @@ function effectLinesOf(effects: readonly Effect[], caster: readonly Effect[], la
   const lines = effects.map((e): string => {
     switch (e.type) {
       case 'damage':
-        return fx.damage(el(e.element), e.min ?? 0, e.max ?? 0);
+        return (e.lifeSteal ? fx.lifeSteal : fx.damage)(el(e.element), e.min ?? 0, e.max ?? 0);
       case 'heal':
         return fx.heal(e.min ?? 0, e.max ?? 0);
       case 'gainMp':
@@ -73,7 +72,7 @@ function effectLinesOf(effects: readonly Effect[], caster: readonly Effect[], la
           : `${fx.shieldPercent(e.amount ?? 0, e.percentOf === 'target', turns(e.turns))}${decay}`;
       }
       case 'condition':
-        return e.condition === 'rooted' ? fx.rooted(turns(e.turns)) : fx.stabilized(turns(e.turns));
+        return e.condition ? fx[e.condition](turns(e.turns)) : '';
       case 'summon':
         return fx.summon(summons[e.summon ?? '']?.name[lang] ?? e.summon ?? '');
       case 'glyph':
@@ -103,35 +102,18 @@ export function affectsText(spell: Pick<Spell, 'affects' | 'area'>, lang: Lang):
   return spell.area.shape !== 'point' ? s.alliesToo : '';
 }
 
-/** «Daño tierra 9–13» and its critical twin «Daño tierra 13–19», one pair per damage effect. */
-export function damageLines(
-  spell: Pick<Spell, 'effects'>,
-  lang: Lang,
-): { normal: string[]; critical: string[] } {
-  const d = t(lang);
-  const normal: string[] = [];
-  const critical: string[] = [];
-  for (const e of spell.effects) {
-    if (e.type !== 'damage') continue;
-    const el = d.elementsLower[e.element as Element] ?? e.element ?? '';
-    const min = e.min ?? 0;
-    const max = e.max ?? 0;
-    normal.push(d.fx.damage(el, min, max));
-    critical.push(d.fx.damage(el, criticalAmount(min), criticalAmount(max)));
-  }
-  return { normal, critical };
+// A critical hit boosts damage, shields and positive percentage buffs. AP, MP and range
+// never scale (game-core buffCrits). Include support effects applied to the caster too.
+export function criticalLines(spell: Pick<Spell, 'effects' | 'casterEffects'>, lang: Lang): string[] {
+  const effects = [...spell.effects, ...spell.casterEffects].flatMap((e): Effect[] => {
+    if (e.type === 'damage') {
+      return [{ ...e, min: criticalAmount(e.min ?? 0), max: criticalAmount(e.max ?? 0) }];
+    }
+    const buff = e.type === 'buff' && !['ap', 'mp', 'range'].includes(e.stat ?? '');
+    if ((e.type === 'shield' || buff) && e.amount && e.amount > 0) {
+      return [{ ...e, amount: criticalAmount(e.amount) }];
+    }
+    return [];
+  });
+  return effectLinesOf(effects, [], lang);
 }
-
-/** Effect lines that are not plain damage (those are shown apart, with their critical twin). */
-export function otherLines(spell: Pick<Spell, 'effects' | 'casterEffects'>, lang: Lang): string[] {
-  const rest = effectLines(spell, lang);
-  for (const line of damageLines(spell, lang).normal) {
-    const i = rest.indexOf(line);
-    if (i >= 0) rest.splice(i, 1);
-  }
-  return rest;
-}
-
-/** Can the spell crit? (damage, shields and positive buffs, as in the game) */
-export const canCrit = (spell: Pick<Spell, 'effects'>) =>
-  spell.effects.some((e) => e.type === 'damage' || e.type === 'shield' || (e.type === 'buff' && (e.amount ?? 0) > 0));

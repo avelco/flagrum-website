@@ -9,7 +9,7 @@ export const REDDIT_URL = 'https://www.reddit.com/r/Flagrum_RPG/';
 
 type Element = 'earth' | 'fire' | 'water' | 'air';
 type Frame = Element | 'heal' | 'support' | 'summon';
-type Stat = 'ap' | 'mp' | 'range' | 'damage' | 'resistance';
+type Stat = 'ap' | 'mp' | 'range' | 'damage' | 'resistance' | 'rebound';
 
 const plural = (lang: Lang, n: number, one: string, many: string) =>
   `${n} ${new Intl.PluralRules(lang).select(n) === 'one' ? one : many}`;
@@ -22,27 +22,22 @@ interface Dict {
   nav: { home: string; classes: string; spells: string; gear: string; mounts: string; community: string; play: string; menu: string; language: string };
   meta: { home: string; homeDesc: string; classes: string; classesDesc: string; spells: string; spellsDesc: string; gear: string; gearDesc: string; mounts: string; mountsDesc: string; community: string; communityDesc: string };
   home: {
-    kicker: string;
     heroTitle: string;
     heroLead: string;
-    quote: string;
     cta: string;
     ctaSecondary: string;
-    stats: { characters: string; classes: string; spells: string };
+    stats: { party: string; characters: string; classes: string; spells: string };
     chooseTitle: string;
     chooseLead: string;
-    features: { title: string; text: string; img: string }[];
     communityTitle: string;
     communityText: string;
     communityCta: string;
-    discover: string;
   };
   classes: {
     title: string;
     lead: string;
     players: string;
     viewClass: string;
-    passive: string;
     pickNote: string;
     bookTitle: (name: string) => string;
     bookText: string;
@@ -68,6 +63,8 @@ interface Dict {
     range: string;
     cooldown: string;
     perTurn: (n: number) => string;
+    perTarget: (n: number) => string;
+    cast: { line: string; diagonal: string };
     rank: string;
     rankN: (n: number, max: number) => string;
     effects: string;
@@ -108,11 +105,12 @@ interface Dict {
   cells: (n: number) => string;
   ap: string;
   mp: string;
-  areaShape: Record<'cross' | 'circle' | 'square' | 'ring' | 'line', string>;
+  areaShape: Record<'cross' | 'circle' | 'square' | 'ring' | 'line' | 'sweep', string>;
   area: (shape: string) => string;
   spell: { rivalsOnly: string; alliesOnly: string; alliesToo: string; self: string; range: (r: string) => string; noLineOfSight: string; cooldown: (n: number) => string };
   stat: Record<Stat, (signed: string) => string>;
   fx: {
+    lifeSteal: (el: string, min: number, max: number) => string;
     damage: (el: string, min: number, max: number) => string;
     heal: (min: number, max: number) => string;
     gainMp: (n: number) => string;
@@ -131,6 +129,7 @@ interface Dict {
     sacrifice: (pct: number) => string;
     onCaster: (lines: readonly string[]) => string;
     rooted: (turns: string) => string;
+    sworn: (turns: string) => string;
     stabilized: (turns: string) => string;
     summon: (name: string) => string;
     inner: (lines: readonly string[]) => string;
@@ -145,9 +144,9 @@ const es: Dict = {
   nav: { home: 'Inicio', classes: 'Clases', spells: 'Hechizos', gear: 'Panoplias', mounts: 'Monturas', community: 'Comunidad', play: 'Jugar gratis', menu: 'Menú', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG táctico por turnos en tu navegador',
-    homeDesc: 'Flagrum es un RPG isométrico 2D por turnos para navegador. Elige entre 6 clases, domina 120 hechizos y explora un mundo por descubrir.',
+    homeDesc: 'Elige una de seis clases y desciende desde Nilledem a la Profundidad incolora. Un RPG táctico por turnos para jugar gratis en tu navegador.',
     classes: 'Clases – Flagrum',
-    classesDesc: 'Las 6 clases de Flagrum: su aspecto, su pasiva única y los 20 hechizos que cada una aprende.',
+    classesDesc: 'Conoce las seis clases de Flagrum y compara sus hechizos, efectos y niveles de aprendizaje.',
     spells: 'Hechizos – Flagrum',
     spellsDesc: 'Enciclopedia de los 120 hechizos de Flagrum: costes, alcance, efectos y rangos.',
     gear: 'Panoplias – Flagrum',
@@ -158,33 +157,23 @@ const es: Dict = {
     communityDesc: 'Únete a la comunidad de Flagrum en Reddit: r/Flagrum_RPG.',
   },
   home: {
-    kicker: 'RPG táctico por turnos · gratis en el navegador',
-    heroTitle: 'Un mundo por descubrir, un nuevo inicio por vivir',
-    heroLead: 'Elige tu clase, domina el combate por turnos y descubre qué pasó con los siete que se marcharon.',
-    quote: 'Siete salieron; debes averiguar dónde están.',
+    heroTitle: 'Desciende a la Profundidad incolora',
+    heroLead: 'Un RPG táctico por turnos para jugar en tu navegador, a solas o con amigos. ¿Hasta dónde llegarás?',
     cta: 'Jugar gratis',
-    ctaSecondary: 'Descubre las clases',
-    stats: { characters: 'personajes creados', classes: 'clases', spells: 'hechizos' },
+    ctaSecondary: 'Ver clases',
+    stats: { party: 'jugadores por grupo', characters: 'personajes creados', classes: 'clases', spells: 'hechizos' },
     chooseTitle: 'Elige tu clase',
-    chooseLead: 'Seis clases, cada una con su aspecto, su pasiva y sus propios hechizos, que aprende al subir de nivel.',
-    features: [
-      { title: 'Combate táctico por turnos', text: 'Mueve, apunta y lanza hechizos sobre un tablero isométrico. Cada punto de acción y de movimiento cuenta.', img: '/game/world/island.webp' },
-      { title: '120 hechizos que dominar', text: 'Cada clase aprende los suyos al subir de nivel y los mejora con puntos de hechizo. Empujes, glifos, trampas, invocaciones y mucho más.', img: '/game/shop/leyenda.webp' },
-      { title: 'Un mundo por explorar', text: 'De la isla de los primeros pasos al continente: costas, desiertos, roquedales y bosques.', img: '/game/world/continent.webp' },
-      { title: 'Gratis y en tu navegador', text: 'Sin descargas ni instalaciones. Abre la página y juega en cualquier equipo.', img: '/game/shop/viajero.webp' },
-    ],
+    chooseLead: 'Recibe equipamiento y entrenamiento del capitán Roble en Nilledem y ponte a prueba en la Profundidad incolora.',
     communityTitle: 'Únete a la comunidad',
     communityText: 'Comparte builds, pide ayuda y sigue las novedades en r/Flagrum_RPG.',
     communityCta: 'Ver la comunidad',
-    discover: 'Descubrir',
   },
   classes: {
     title: 'Las seis clases',
-    lead: 'Cada clase aporta su aspecto, una pasiva única que premia cómo juegas y sus 20 hechizos, que aprende al subir de nivel.',
+    lead: 'Elige según tu estilo de combate. Cada clase tiene 20 hechizos propios, desde trampas e invocaciones hasta escudos y ataques a distancia.',
     players: 'de los personajes',
     viewClass: 'Ver clase',
-    passive: 'Pasiva',
-    pickNote: 'Todos los personajes empiezan con las mismas características: al elegir clase cambian tu aspecto, tu pasiva y tus hechizos.',
+    pickNote: 'Todos empiezan con las mismas características. Lo que distingue a cada clase son sus hechizos.',
     bookTitle: (name) => `Los hechizos de ${name}`,
     bookText: 'Los aprende al subir de nivel: tres desde el nivel 1 y el último al llegar al 100. Cada nivel da 2 puntos de hechizo para mejorarlos.',
     learnedAt: (lvl) => `Nivel ${lvl}`,
@@ -197,7 +186,7 @@ const es: Dict = {
   },
   spells: {
     title: 'Enciclopedia de hechizos',
-    lead: 'Los 120 hechizos del juego. Filtra por tipo o coste y busca por nombre.',
+    lead: 'Busca entre 120 hechizos por nombre, clase, tipo o coste.',
     search: 'Buscar hechizo…',
     element: 'Tipo',
     all: 'Todos',
@@ -208,6 +197,8 @@ const es: Dict = {
     ap: 'PA',
     range: 'Alcance',
     cooldown: 'Recarga',
+    perTarget: (n) => `${n} por objetivo y turno`,
+    cast: { line: 'Solo en línea', diagonal: 'Solo en diagonal' },
     perTurn: (n) => `${n} por turno`,
     rank: 'Rango',
     rankN: (n, max) => `Rango ${n} de ${max}`,
@@ -231,7 +222,7 @@ const es: Dict = {
     sortOptions: [{ value: 'level', label: 'Nivel' }, { value: 'name', label: 'Nombre' }, { value: 'ap', label: 'Coste en PA' }],
     rankLegend: 'Mejora respecto al rango anterior',
     damage: 'Daños',
-    critical: 'Daños críticos',
+    critical: 'Efectos críticos',
     otherEffects: 'Otros efectos',
     critBase: (pct) => `Probabilidad base de crítico: ${pct} %`,
     rangeDiagram: 'Alcance',
@@ -253,14 +244,14 @@ const es: Dict = {
     rules: ['Respeta a los demás jugadores.', 'Busca antes de preguntar: quizá ya está respondido.', 'Marca los spoilers de la historia.', 'Nada de ofertas de cuentas ni de trampas.'],
     note: 'Se abre en Reddit, en una pestaña nueva.',
   },
-  footer: { tagline: 'RPG isométrico 2D por turnos para navegador.', explore: 'Explorar', follow: 'Síguenos', legal: 'Flagrum es un proyecto independiente. Todos los derechos reservados.' },
+  footer: { tagline: 'RPG táctico por turnos. Gratis en tu navegador.', explore: 'Explorar', follow: 'Síguenos', legal: 'Flagrum es un proyecto independiente. Todos los derechos reservados.' },
   elements: { earth: 'Tierra', fire: 'Fuego', water: 'Agua', air: 'Aire' },
   elementsLower: { earth: 'tierra', fire: 'fuego', water: 'agua', air: 'aire' },
   turns: (n) => plural('es', n, 'turno', 'turnos'),
   cells: (n) => plural('es', n, 'casilla', 'casillas'),
   ap: 'PA',
   mp: 'PM',
-  areaShape: { cross: 'cruz', circle: 'círculo', square: 'cuadrado', ring: 'anillo', line: 'línea' },
+  areaShape: { cross: 'cruz', circle: 'círculo', square: 'cuadrado', ring: 'anillo', line: 'línea', sweep: 'barrido' },
   area: (shape) => `área: ${shape}`,
   spell: {
     rivalsOnly: 'solo rivales',
@@ -276,9 +267,11 @@ const es: Dict = {
     mp: (s) => `${s} PM`,
     range: (s) => `${s} de alcance`,
     damage: (s) => `${s}% de daño`,
+    rebound: (s) => `${s}% de rebote del daño recibido`,
     resistance: (s) => `${s}% de resistencias`,
   },
   fx: {
+    lifeSteal: (el, min, max) => `Robo de vida ${el} ${min}–${max}`,
     damage: (el, min, max) => `Daño ${el} ${min}–${max}`,
     heal: (min, max) => `Cura ${min}–${max}`,
     gainMp: (n) => `+${n} PM`,
@@ -298,6 +291,7 @@ const es: Dict = {
     sacrifice: (pct) => `Paga el ${pct} % de su vida actual`,
     onCaster: (lines) => `Al lanzador: ${lines.map(lowerFirst).join(', ')}`,
     rooted: (turns) => `Inmoviliza ${turns}`,
+    sworn: (turns) => `Comparte su daño con el Velarios durante ${turns}`,
     stabilized: (turns) => `Inamovible ${turns}`,
     summon: (name) => `Invoca: ${name}`,
     inner: (lines) => lines.map(lowerFirst).join(', '),
@@ -312,9 +306,9 @@ const en: Dict = {
   nav: { home: 'Home', classes: 'Classes', spells: 'Spells', gear: 'Sets', mounts: 'Mounts', community: 'Community', play: 'Play for free', menu: 'Menu', language: 'Language' },
   meta: {
     home: 'Flagrum – Turn-based tactical RPG in your browser',
-    homeDesc: 'Flagrum is a 2D isometric turn-based browser RPG. Pick one of 6 classes, master 120 spells and explore a world to discover.',
+    homeDesc: 'Choose one of six classes and descend from Nilledem into the Colorless Depth. Play this turn-based tactical RPG for free in your browser.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'The 6 classes of Flagrum: their look, their unique passive and the 20 spells each one learns.',
+    classesDesc: 'Meet the six classes of Flagrum and compare their spells, effects and unlock levels.',
     spells: 'Spells – Flagrum',
     spellsDesc: 'Encyclopedia of the 120 spells of Flagrum: costs, range, effects and ranks.',
     gear: 'Sets – Flagrum',
@@ -325,33 +319,23 @@ const en: Dict = {
     communityDesc: 'Join the Flagrum community on Reddit: r/Flagrum_RPG.',
   },
   home: {
-    kicker: 'Turn-based tactical RPG · free in your browser',
-    heroTitle: 'A world to discover, a new beginning to live',
-    heroLead: 'Pick your class, master turn-based combat and find out what happened to the seven who left.',
-    quote: 'Seven set out; you must find out where they are.',
+    heroTitle: 'Descend into the Colorless Depth',
+    heroLead: 'Play this turn-based tactical RPG solo or with friends in your browser. How far will you go?',
     cta: 'Play for free',
-    ctaSecondary: 'Discover the classes',
-    stats: { characters: 'characters created', classes: 'classes', spells: 'spells' },
+    ctaSecondary: 'View classes',
+    stats: { party: 'players per party', characters: 'characters created', classes: 'classes', spells: 'spells' },
     chooseTitle: 'Choose your class',
-    chooseLead: 'Six classes, each with its own look, passive and spells, learned as you level up.',
-    features: [
-      { title: 'Turn-based tactical combat', text: 'Move, aim and cast on an isometric board. Every action point and movement point counts.', img: '/game/world/island.webp' },
-      { title: '120 spells to master', text: 'Each class learns its own as it levels up and upgrades them with spell points. Pushes, glyphs, traps, summons and much more.', img: '/game/shop/leyenda.webp' },
-      { title: 'A world to explore', text: 'From the starting island to the continent: coasts, deserts, badlands and forests.', img: '/game/world/continent.webp' },
-      { title: 'Free, in your browser', text: 'No downloads or installs. Open the page and play on any device.', img: '/game/shop/viajero.webp' },
-    ],
+    chooseLead: 'Get your gear and training from Captain Roble in Nilledem, then put your skills to the test in the Colorless Depth.',
     communityTitle: 'Join the community',
     communityText: 'Share builds, ask for help and follow the news on r/Flagrum_RPG.',
     communityCta: 'Visit the community',
-    discover: 'Discover',
   },
   classes: {
     title: 'The six classes',
-    lead: 'Each class brings its own look, a unique passive that rewards how you play and its 20 spells, learned as you level up.',
+    lead: 'Choose your fighting style. Each class has 20 spells of its own, from traps and summons to shields and ranged attacks.',
     players: 'of all characters',
     viewClass: 'View class',
-    passive: 'Passive',
-    pickNote: 'Every character starts with the same stats: choosing a class changes your look, your passive and your spells.',
+    pickNote: 'All characters start with the same stats. Their spells set the classes apart.',
     bookTitle: (name) => `${name} spells`,
     bookText: 'Learned by levelling up: three from level 1 and the last one at level 100. Each level gives 2 spell points to upgrade them.',
     learnedAt: (lvl) => `Level ${lvl}`,
@@ -375,6 +359,8 @@ const en: Dict = {
     ap: 'AP',
     range: 'Range',
     cooldown: 'Cooldown',
+    perTarget: (n) => `${n} per target each turn`,
+    cast: { line: 'Line only', diagonal: 'Diagonal only' },
     perTurn: (n) => `${n} per turn`,
     rank: 'Rank',
     rankN: (n, max) => `Rank ${n} of ${max}`,
@@ -398,7 +384,7 @@ const en: Dict = {
     sortOptions: [{ value: 'level', label: 'Level' }, { value: 'name', label: 'Name' }, { value: 'ap', label: 'AP cost' }],
     rankLegend: 'Upgrade over the previous rank',
     damage: 'Damage',
-    critical: 'Critical damage',
+    critical: 'Critical effects',
     otherEffects: 'Other effects',
     critBase: (pct) => `Base critical chance: ${pct}%`,
     rangeDiagram: 'Range',
@@ -420,14 +406,14 @@ const en: Dict = {
     rules: ['Respect other players.', 'Search before asking: it may already be answered.', 'Tag story spoilers.', 'No account trading or cheating.'],
     note: 'Opens on Reddit, in a new tab.',
   },
-  footer: { tagline: '2D isometric turn-based RPG for the browser.', explore: 'Explore', follow: 'Follow us', legal: 'Flagrum is an independent project. All rights reserved.' },
+  footer: { tagline: 'Turn-based tactical RPG. Free in your browser.', explore: 'Explore', follow: 'Follow us', legal: 'Flagrum is an independent project. All rights reserved.' },
   elements: { earth: 'Earth', fire: 'Fire', water: 'Water', air: 'Air' },
   elementsLower: { earth: 'earth', fire: 'fire', water: 'water', air: 'air' },
   turns: (n) => plural('en', n, 'turn', 'turns'),
   cells: (n) => plural('en', n, 'cell', 'cells'),
   ap: 'AP',
   mp: 'MP',
-  areaShape: { cross: 'cross', circle: 'circle', square: 'square', ring: 'ring', line: 'line' },
+  areaShape: { cross: 'cross', circle: 'circle', square: 'square', ring: 'ring', line: 'line', sweep: 'sweep' },
   area: (shape) => `area: ${shape}`,
   spell: {
     rivalsOnly: 'rivals only',
@@ -443,9 +429,11 @@ const en: Dict = {
     mp: (s) => `${s} MP`,
     range: (s) => `${s} range`,
     damage: (s) => `${s}% damage`,
+    rebound: (s) => `${s}% of damage taken returned`,
     resistance: (s) => `${s}% resistances`,
   },
   fx: {
+    lifeSteal: (el, min, max) => `${min}–${max} ${el} life steal`,
     damage: (el, min, max) => `${min}–${max} ${el} damage`,
     heal: (min, max) => `Heals ${min}–${max}`,
     gainMp: (n) => `+${n} MP`,
@@ -465,6 +453,7 @@ const en: Dict = {
     sacrifice: (pct) => `Pays ${pct}% of their current HP`,
     onCaster: (lines) => `On the caster: ${lines.map(lowerFirst).join(', ')}`,
     rooted: (turns) => `Roots for ${turns}`,
+    sworn: (turns) => `Shares damage with the Velarios for ${turns}`,
     stabilized: (turns) => `Stabilized for ${turns}`,
     summon: (name) => `Summons: ${name}`,
     inner: (lines) => lines.map(lowerFirst).join(', '),
@@ -479,9 +468,9 @@ const pt: Dict = {
   nav: { home: 'Início', classes: 'Classes', spells: 'Feitiços', gear: 'Conjuntos', mounts: 'Montarias', community: 'Comunidade', play: 'Jogar grátis', menu: 'Menu', language: 'Idioma' },
   meta: {
     home: 'Flagrum – RPG tático por turnos no seu navegador',
-    homeDesc: 'Flagrum é um RPG isométrico 2D por turnos para navegador. Escolha entre 6 classes, domine 120 feitiços e explore um mundo para descobrir.',
+    homeDesc: 'Escolha uma das seis classes e desça de Nilledem à Profundidade Incolor. Jogue este RPG tático por turnos grátis no navegador.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'As 6 classes de Flagrum: seu visual, sua passiva única e os 20 feitiços que cada uma aprende.',
+    classesDesc: 'Conheça as seis classes de Flagrum e compare seus feitiços, efeitos e níveis de aprendizado.',
     spells: 'Feitiços – Flagrum',
     spellsDesc: 'Enciclopédia dos 120 feitiços de Flagrum: custos, alcance, efeitos e ranks.',
     gear: 'Conjuntos – Flagrum',
@@ -492,33 +481,23 @@ const pt: Dict = {
     communityDesc: 'Junte-se à comunidade de Flagrum no Reddit: r/Flagrum_RPG.',
   },
   home: {
-    kicker: 'RPG tático por turnos · grátis no navegador',
-    heroTitle: 'Um mundo para descobrir, um novo começo para viver',
-    heroLead: 'Escolha sua classe, domine o combate por turnos e descubra o que aconteceu com os sete que partiram.',
-    quote: 'Sete partiram; você deve descobrir onde estão.',
+    heroTitle: 'Desça à Profundidade Incolor',
+    heroLead: 'Um RPG tático por turnos para jogar no navegador, a sós ou com amigos. Até onde você vai chegar?',
     cta: 'Jogar grátis',
-    ctaSecondary: 'Descubra as classes',
-    stats: { characters: 'personagens criados', classes: 'classes', spells: 'feitiços' },
+    ctaSecondary: 'Ver classes',
+    stats: { party: 'jogadores por grupo', characters: 'personagens criados', classes: 'classes', spells: 'feitiços' },
     chooseTitle: 'Escolha sua classe',
-    chooseLead: 'Seis classes, cada uma com seu visual, sua passiva e seus próprios feitiços, aprendidos ao subir de nível.',
-    features: [
-      { title: 'Combate tático por turnos', text: 'Mova-se, mire e lance feitiços num tabuleiro isométrico. Cada ponto de ação e de movimento conta.', img: '/game/world/island.webp' },
-      { title: '120 feitiços para dominar', text: 'Cada classe aprende os seus ao subir de nível e os melhora com pontos de feitiço. Empurrões, glifos, armadilhas, invocações e muito mais.', img: '/game/shop/leyenda.webp' },
-      { title: 'Um mundo para explorar', text: 'Da ilha dos primeiros passos ao continente: costas, desertos, pedreiras e florestas.', img: '/game/world/continent.webp' },
-      { title: 'Grátis, no seu navegador', text: 'Sem downloads nem instalações. Abra a página e jogue em qualquer dispositivo.', img: '/game/shop/viajero.webp' },
-    ],
+    chooseLead: 'Receba equipamento e treinamento do capitão Roble em Nilledem e coloque suas habilidades à prova na Profundidade Incolor.',
     communityTitle: 'Junte-se à comunidade',
     communityText: 'Compartilhe builds, peça ajuda e acompanhe as novidades em r/Flagrum_RPG.',
     communityCta: 'Ver a comunidade',
-    discover: 'Descobrir',
   },
   classes: {
     title: 'As seis classes',
-    lead: 'Cada classe traz seu visual, uma passiva única que premia como você joga e seus 20 feitiços, aprendidos ao subir de nível.',
+    lead: 'Escolha seu estilo de combate. Cada classe tem 20 feitiços próprios, de armadilhas e invocações a escudos e ataques à distância.',
     players: 'dos personagens',
     viewClass: 'Ver classe',
-    passive: 'Passiva',
-    pickNote: 'Todos os personagens começam com os mesmos atributos: ao escolher a classe mudam seu visual, sua passiva e seus feitiços.',
+    pickNote: 'Todos começam com os mesmos atributos. Os feitiços de cada classe fazem a diferença.',
     bookTitle: (name) => `Os feitiços de ${name}`,
     bookText: 'Ela os aprende ao subir de nível: três desde o nível 1 e o último ao chegar ao 100. Cada nível dá 2 pontos de feitiço para melhorá-los.',
     learnedAt: (lvl) => `Nível ${lvl}`,
@@ -542,6 +521,8 @@ const pt: Dict = {
     ap: 'PA',
     range: 'Alcance',
     cooldown: 'Recarga',
+    perTarget: (n) => `${n} por alvo e turno`,
+    cast: { line: 'Só em linha', diagonal: 'Só na diagonal' },
     perTurn: (n) => `${n} por turno`,
     rank: 'Rank',
     rankN: (n, max) => `Rank ${n} de ${max}`,
@@ -565,7 +546,7 @@ const pt: Dict = {
     sortOptions: [{ value: 'level', label: 'Nível' }, { value: 'name', label: 'Nome' }, { value: 'ap', label: 'Custo em PA' }],
     rankLegend: 'Melhoria em relação ao rank anterior',
     damage: 'Danos',
-    critical: 'Danos críticos',
+    critical: 'Efeitos críticos',
     otherEffects: 'Outros efeitos',
     critBase: (pct) => `Chance base de crítico: ${pct}%`,
     rangeDiagram: 'Alcance',
@@ -587,14 +568,14 @@ const pt: Dict = {
     rules: ['Respeite os outros jogadores.', 'Pesquise antes de perguntar: talvez já tenha resposta.', 'Marque os spoilers da história.', 'Nada de venda de contas nem trapaças.'],
     note: 'Abre no Reddit, em uma nova aba.',
   },
-  footer: { tagline: 'RPG isométrico 2D por turnos para navegador.', explore: 'Explorar', follow: 'Siga-nos', legal: 'Flagrum é um projeto independente. Todos os direitos reservados.' },
+  footer: { tagline: 'RPG tático por turnos. Grátis no navegador.', explore: 'Explorar', follow: 'Siga-nos', legal: 'Flagrum é um projeto independente. Todos os direitos reservados.' },
   elements: { earth: 'Terra', fire: 'Fogo', water: 'Água', air: 'Ar' },
   elementsLower: { earth: 'terra', fire: 'fogo', water: 'água', air: 'ar' },
   turns: (n) => plural('pt', n, 'turno', 'turnos'),
   cells: (n) => plural('pt', n, 'casa', 'casas'),
   ap: 'PA',
   mp: 'PM',
-  areaShape: { cross: 'cruz', circle: 'círculo', square: 'quadrado', ring: 'anel', line: 'linha' },
+  areaShape: { cross: 'cruz', circle: 'círculo', square: 'quadrado', ring: 'anel', line: 'linha', sweep: 'varredura' },
   area: (shape) => `área: ${shape}`,
   spell: {
     rivalsOnly: 'apenas rivais',
@@ -610,9 +591,11 @@ const pt: Dict = {
     mp: (s) => `${s} PM`,
     range: (s) => `${s} de alcance`,
     damage: (s) => `${s}% de dano`,
+    rebound: (s) => `${s}% do dano recebido devolvido`,
     resistance: (s) => `${s}% de resistências`,
   },
   fx: {
+    lifeSteal: (el, min, max) => `${min}–${max} de roubo de vida de ${el}`,
     damage: (el, min, max) => `${min}–${max} de dano de ${el}`,
     heal: (min, max) => `Cura ${min}–${max}`,
     gainMp: (n) => `+${n} PM`,
@@ -632,6 +615,7 @@ const pt: Dict = {
     sacrifice: (pct) => `Paga ${pct}% da sua vida atual`,
     onCaster: (lines) => `No lançador: ${lines.map(lowerFirst).join(', ')}`,
     rooted: (turns) => `Enraíza por ${turns}`,
+    sworn: (turns) => `Divide o dano com o Velarios por ${turns}`,
     stabilized: (turns) => `Estabiliza por ${turns}`,
     summon: (name) => `Invoca: ${name}`,
     inner: (lines) => lines.map(lowerFirst).join(', '),

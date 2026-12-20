@@ -5,10 +5,11 @@ export const RARITIES: Rarity[] = ['common', 'rare', 'epic', 'legendary'];
 
 /** Stats shown as a percentage (as in the game's equipmentText.ts). */
 export const isPercent = (stat: string) =>
-  stat === 'damage' || stat === 'critical' || stat === 'heals' || stat === 'drop' || stat.startsWith('res_');
+  stat === 'damage' || stat === 'critical' || stat === 'heals' || stat === 'drop' || stat.startsWith('damage_') || stat.startsWith('res_');
 
 /** A rarity multiplies positive values and rounds them (game-core rarity.ts `scaled`). */
-export const scale = (v: number, m: number) => (v > 0 ? Math.round(v * m) : v);
+export const scale = (stat: string, v: number, m: number) =>
+  v > 0 && stat !== 'ap' && stat !== 'mp' ? Math.round(v * m) : v;
 
 const num = (n: number) => (n < 0 ? `−${-n}` : `${n}`);
 export const unit = (stat: string) => (isPercent(stat) ? ' %' : '');
@@ -39,13 +40,20 @@ const CHARACTERISTIC_ELEMENT: Record<string, string> = {
 export function statSymbol(stat: string): StatSymbol | null {
   if (stat === 'vitality' || stat === 'heals') return { kind: 'icon', name: 'hp' };
   if (stat === 'drop') return { kind: 'icon', name: 'coins' };
-  const element = CHARACTERISTIC_ELEMENT[stat];
+  const element = CHARACTERISTIC_ELEMENT[stat] ?? /^damage_(earth|fire|water|air)$/.exec(stat)?.[1];
   if (element) return { kind: 'glyph', element, resistance: false };
   const res = /^res(?:fix)?_(earth|fire|water|air)$/.exec(stat);
   if (res) return { kind: 'glyph', element: res[1]!, resistance: true };
   switch (stat) {
+    case 'ap_removal':
+    case 'mp_removal':
+      return { kind: 'icon', name: stat.slice(0, 2) };
+    case 'ap_dodge':
+    case 'mp_dodge':
+      return { kind: 'icon', name: stat.replace('_', '-') };
     case 'ap':
     case 'mp':
+    case 'initiative':
     case 'critical':
       return { kind: 'icon', name: stat };
     case 'range':
@@ -63,6 +71,8 @@ export function statSymbol(stat: string): StatSymbol | null {
 export const STAT_ORDER = [
   'vitality', 'strength', 'intelligence', 'chance', 'agility', 'ap', 'mp', 'range', 'damage', 'critical',
   'heals', 'drop', 'summons', 'traps', 'push_damage', 'push_resistance',
+  'initiative', 'ap_removal', 'mp_removal', 'ap_dodge', 'mp_dodge',
+  'damage_earth', 'damage_fire', 'damage_water', 'damage_air',
   'res_earth', 'res_fire', 'res_water', 'res_air', 'resfix_earth', 'resfix_fire', 'resfix_water', 'resfix_air',
 ];
 
@@ -99,8 +109,8 @@ export function setTotals(pieces: PieceStats[], bonuses: BonusStep[], mult: numb
   for (const p of pieces) {
     for (const s of p.stats) {
       const l = line(s.stat);
-      l.pieces[0] += scale(s.min, mult);
-      l.pieces[1] += scale(s.max, mult);
+      l.pieces[0] += scale(s.stat, s.min, mult);
+      l.pieces[1] += scale(s.stat, s.max, mult);
     }
   }
   for (const s of activeBonus(bonuses, pieces.length)?.stats ?? []) line(s.stat).bonus = s.value;

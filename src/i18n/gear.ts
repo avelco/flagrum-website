@@ -30,13 +30,14 @@ export interface GearText {
   bonusTitle: string;
   bonusNote: string;
   dropsTitle: string;
-  dropKinds: Record<'monster' | 'chest' | 'quest' | 'npc', string>;
+  dropKinds: Record<'monster' | 'chest' | 'quest' | 'npc' | 'craft', string>;
   dropGuaranteed: string;
-  dropLevel: string;
+  unavailable: string;
+  superior: string;
+  jobs: Record<'tailor' | 'smith' | 'jeweler', string>;
   dropBoss: string;
   dropMinLevel: string;
   dropChance: string;
-  weaponsNote: string;
   bonusActive: string;
   noBonusYet: string;
   equipped: string;
@@ -65,7 +66,7 @@ export interface GearText {
 
 const es: GearText = {
   title: 'Panoplias y objetos',
-  lead: 'Todos los sets y piezas de equipo del juego, con sus características y los bonus que se activan al juntar piezas.',
+  lead: 'Compara las piezas y sus bonus para encontrar el equipo que mejor va con tu clase.',
   tabSets: 'Panoplias',
   tabItems: 'Objetos',
   search: 'Buscar por nombre o monstruo…',
@@ -76,12 +77,13 @@ const es: GearText = {
   slot: 'Tipo de pieza',
   stat: 'Característica',
   rarity: 'Rareza',
-  rarityNote: 'Los valores son los de rareza común; cada rareza multiplica las líneas de la pieza (el bonus de la panoplia no cambia).',
+  rarityNote: 'La rareza mejora las características positivas, salvo los PA y PM. El bonus de la panoplia se mantiene.',
   origin: 'Origen',
   originOptions: [
     { value: '', label: 'Todos' },
     { value: 'set', label: 'Piezas de panoplia' },
     { value: 'loose', label: 'Objetos sueltos' },
+    { value: 'superior', label: 'Panoplias superiores' },
   ],
   sort: 'Ordenar',
   sortOptions: [
@@ -98,13 +100,14 @@ const es: GearText = {
   bonusTitle: 'Bonus de la panoplia',
   bonusNote: 'Bonus por piezas equipadas: se suma a las características de las piezas. Cada umbral reemplaza al anterior, no se acumulan.',
   dropsTitle: 'Dónde se consigue',
-  dropKinds: { monster: 'Monstruo', chest: 'Cofre', quest: 'Misión', npc: 'NPC' },
+  dropKinds: { monster: 'Monstruo', chest: 'Cofre', quest: 'Misión', npc: 'NPC', craft: 'Oficio' },
   dropGuaranteed: 'Seguro',
-  dropLevel: 'Nivel {n}',
+  superior: 'Superior',
+  unavailable: 'Sin fuente actual de obtención',
+  jobs: { tailor: 'Sastre', smith: 'Herrero', jeweler: 'Joyero' },
   dropBoss: 'Jefe',
   dropMinLevel: 'solo si el monstruo es de nivel {n} o más',
   dropChance: 'Prob. de drop',
-  weaponsNote: 'Ninguna panoplia incluye armas: estas son las armas del juego, objetos sueltos que se combinan con cualquier panoplia.',
   bonusActive: 'Bonus activo',
   noBonusYet: 'Aún no llegas al primer umbral de piezas.',
   equipped: 'Equipada',
@@ -125,9 +128,11 @@ const es: GearText = {
   weapon: 'Arma',
   apRange: (ap, min, max) => `${ap} PA · alcance ${min === max ? max : `${min}–${max}`}`,
   statsTitle: 'Características',
-  slots: { hat: 'Sombrero', cloak: 'Capa', shoulders: 'Hombreras', amulet: 'Amuleto', ring: 'Anillo', belt: 'Cinturón', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
+  slots: { hat: 'Sombrero', cloak: 'Capa', shoulders: 'Pendientes', amulet: 'Amuleto', ring: 'Anillo', belt: 'Cinturón', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
   rarities: { common: 'Común', rare: 'Raro', epic: 'Épico', legendary: 'Legendario' },
   stats: {
+    initiative: 'Iniciativa', ap_removal: 'Retiro PA', mp_removal: 'Retiro PM', ap_dodge: 'Esquiva PA', mp_dodge: 'Esquiva PM',
+    damage_earth: 'Daño tierra', damage_fire: 'Daño fuego', damage_water: 'Daño agua', damage_air: 'Daño aire',
     vitality: 'Vitalidad', strength: 'Fuerza', intelligence: 'Inteligencia', chance: 'Suerte', agility: 'Agilidad',
     ap: 'PA', mp: 'PM', range: 'Alcance', damage: 'Daño', critical: 'Crítico', heals: 'Curas', drop: 'Botín',
     traps: 'Trampas', summons: 'Invocaciones', push_damage: 'Daño de empuje', push_resistance: 'Res. empuje',
@@ -139,7 +144,7 @@ const es: GearText = {
 
 const en: GearText = {
   title: 'Sets and items',
-  lead: 'Every set and piece of equipment in the game, with their stats and the bonuses that unlock as you gather pieces.',
+  lead: 'Compare items and set bonuses to find the right gear for your class.',
   tabSets: 'Sets',
   tabItems: 'Items',
   search: 'Search by name or monster…',
@@ -150,12 +155,13 @@ const en: GearText = {
   slot: 'Piece type',
   stat: 'Stat',
   rarity: 'Rarity',
-  rarityNote: 'Values are for common rarity; each rarity multiplies the piece lines (the set bonus does not change).',
+  rarityNote: 'Rarity increases positive stats except AP and MP. The set bonus stays the same.',
   origin: 'Origin',
   originOptions: [
     { value: '', label: 'All' },
     { value: 'set', label: 'Set pieces' },
     { value: 'loose', label: 'Loose items' },
+    { value: 'superior', label: 'Superior sets' },
   ],
   sort: 'Sort',
   sortOptions: [
@@ -172,13 +178,14 @@ const en: GearText = {
   bonusTitle: 'Set bonus',
   bonusNote: 'Bonus for equipped pieces: it is added on top of the pieces\' own stats. Each threshold replaces the previous one; they do not stack.',
   dropsTitle: 'Where to get it',
-  dropKinds: { monster: 'Monster', chest: 'Chest', quest: 'Quest', npc: 'NPC' },
+  dropKinds: { monster: 'Monster', chest: 'Chest', quest: 'Quest', npc: 'NPC', craft: 'Craft' },
   dropGuaranteed: 'Guaranteed',
-  dropLevel: 'Level {n}',
+  superior: 'Superior',
+  unavailable: 'No current source',
+  jobs: { tailor: 'Tailor', smith: 'Blacksmith', jeweler: 'Jeweler' },
   dropBoss: 'Boss',
   dropMinLevel: 'only from a monster of level {n} or higher',
   dropChance: 'Drop chance',
-  weaponsNote: 'No set includes weapons: these are the weapons of the game, loose items you can combine with any set.',
   bonusActive: 'Active bonus',
   noBonusYet: 'You have not reached the first piece threshold yet.',
   equipped: 'Equipped',
@@ -199,9 +206,11 @@ const en: GearText = {
   weapon: 'Weapon',
   apRange: (ap, min, max) => `${ap} AP · range ${min === max ? max : `${min}–${max}`}`,
   statsTitle: 'Stats',
-  slots: { hat: 'Hat', cloak: 'Cloak', shoulders: 'Shoulders', amulet: 'Amulet', ring: 'Ring', belt: 'Belt', boots: 'Boots', weapon: 'Weapon', shield: 'Shield' },
+  slots: { hat: 'Hat', cloak: 'Cloak', shoulders: 'Earrings', amulet: 'Amulet', ring: 'Ring', belt: 'Belt', boots: 'Boots', weapon: 'Weapon', shield: 'Shield' },
   rarities: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
   stats: {
+    initiative: 'Initiative', ap_removal: 'AP removal', mp_removal: 'MP removal', ap_dodge: 'AP dodge', mp_dodge: 'MP dodge',
+    damage_earth: 'Earth damage', damage_fire: 'Fire damage', damage_water: 'Water damage', damage_air: 'Air damage',
     vitality: 'Vitality', strength: 'Strength', intelligence: 'Intelligence', chance: 'Chance', agility: 'Agility',
     ap: 'AP', mp: 'MP', range: 'Range', damage: 'Damage', critical: 'Critical', heals: 'Heals', drop: 'Loot',
     traps: 'Traps', summons: 'Summons', push_damage: 'Push damage', push_resistance: 'Push resistance',
@@ -213,7 +222,7 @@ const en: GearText = {
 
 const pt: GearText = {
   title: 'Conjuntos e itens',
-  lead: 'Todos os conjuntos e peças de equipamento do jogo, com seus atributos e os bônus que se ativam ao juntar peças.',
+  lead: 'Compare as peças e seus bônus para encontrar o equipamento ideal para sua classe.',
   tabSets: 'Conjuntos',
   tabItems: 'Itens',
   search: 'Buscar por nome ou monstro…',
@@ -224,12 +233,13 @@ const pt: GearText = {
   slot: 'Tipo de peça',
   stat: 'Atributo',
   rarity: 'Raridade',
-  rarityNote: 'Os valores são os da raridade comum; cada raridade multiplica as linhas da peça (o bônus do conjunto não muda).',
+  rarityNote: 'A raridade aumenta os atributos positivos, exceto PA e PM. O bônus do conjunto permanece igual.',
   origin: 'Origem',
   originOptions: [
     { value: '', label: 'Todos' },
     { value: 'set', label: 'Peças de conjunto' },
     { value: 'loose', label: 'Itens avulsos' },
+    { value: 'superior', label: 'Conjuntos superiores' },
   ],
   sort: 'Ordenar',
   sortOptions: [
@@ -246,13 +256,14 @@ const pt: GearText = {
   bonusTitle: 'Bônus do conjunto',
   bonusNote: 'Bônus por peças equipadas: soma-se aos atributos das peças. Cada marco substitui o anterior, não se acumulam.',
   dropsTitle: 'Onde conseguir',
-  dropKinds: { monster: 'Monstro', chest: 'Baú', quest: 'Missão', npc: 'NPC' },
+  dropKinds: { monster: 'Monstro', chest: 'Baú', quest: 'Missão', npc: 'NPC', craft: 'Ofício' },
   dropGuaranteed: 'Garantido',
-  dropLevel: 'Nível {n}',
+  superior: 'Superior',
+  unavailable: 'Sem fonte de obtenção atual',
+  jobs: { tailor: 'Alfaiate', smith: 'Ferreiro', jeweler: 'Joalheiro' },
   dropBoss: 'Chefe',
   dropMinLevel: 'só se o monstro for de nível {n} ou mais',
   dropChance: 'Chance de drop',
-  weaponsNote: 'Nenhum conjunto inclui armas: estas são as armas do jogo, itens avulsos que se combinam com qualquer conjunto.',
   bonusActive: 'Bônus ativo',
   noBonusYet: 'Você ainda não chegou ao primeiro marco de peças.',
   equipped: 'Equipada',
@@ -273,9 +284,11 @@ const pt: GearText = {
   weapon: 'Arma',
   apRange: (ap, min, max) => `${ap} PA · alcance ${min === max ? max : `${min}–${max}`}`,
   statsTitle: 'Atributos',
-  slots: { hat: 'Chapéu', cloak: 'Capa', shoulders: 'Ombreiras', amulet: 'Amuleto', ring: 'Anel', belt: 'Cinto', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
+  slots: { hat: 'Chapéu', cloak: 'Capa', shoulders: 'Brincos', amulet: 'Amuleto', ring: 'Anel', belt: 'Cinto', boots: 'Botas', weapon: 'Arma', shield: 'Escudo' },
   rarities: { common: 'Comum', rare: 'Raro', epic: 'Épico', legendary: 'Lendário' },
   stats: {
+    initiative: 'Iniciativa', ap_removal: 'Retirada de PA', mp_removal: 'Retirada de PM', ap_dodge: 'Esquiva de PA', mp_dodge: 'Esquiva de PM',
+    damage_earth: 'Dano terra', damage_fire: 'Dano fogo', damage_water: 'Dano água', damage_air: 'Dano ar',
     vitality: 'Vitalidade', strength: 'Força', intelligence: 'Inteligência', chance: 'Sorte', agility: 'Agilidade',
     ap: 'PA', mp: 'PM', range: 'Alcance', damage: 'Dano', critical: 'Crítico', heals: 'Curas', drop: 'Espólio',
     traps: 'Armadilhas', summons: 'Invocações', push_damage: 'Dano de empurrão', push_resistance: 'Res. empurrão',

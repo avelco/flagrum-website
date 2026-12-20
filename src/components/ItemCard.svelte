@@ -37,6 +37,7 @@
     <header>
       <h3>{item.name}</h3>
       <p class="item__meta">
+        {#if item.superior}<strong>{labels.superior}</strong> · {/if}
         <span>{labels.slots[item.slot] ?? item.slot}</span> · <span>{fill(labels.levelN, item.level)}</span>
       </p>
     </header>
@@ -45,7 +46,7 @@
         <li class:hl={highlight.includes(s.stat)}>
           <StatIcon stat={s.stat} />
           <span>{labels.stats[s.stat] ?? s.stat}</span>
-          <b>{rangeText(scale(s.min, mult), scale(s.max, mult))}{unit(s.stat)}</b>
+          <b>{rangeText(scale(s.stat, s.min, mult), scale(s.stat, s.max, mult))}{unit(s.stat)}</b>
         </li>
       {/each}
     </ul>
@@ -65,13 +66,17 @@
               <span class="item__src">
                 {d.name}{#if d.detail}<small>{d.detail}</small>{/if}
               </span>
-              <b class="item__chance" class:sure={d.chance === null} title={labels.dropChance}>
-                {d.chance === null ? labels.dropGuaranteed : `${d.chance} %`}
-              </b>
+              {#if d.kind !== 'craft'}
+                <b class="item__chance" class:sure={d.chance === null} title={labels.dropChance}>
+                  {d.chance === null ? labels.dropGuaranteed : `${d.chance} %`}
+                </b>
+              {/if}
             </li>
           {/each}
         </ul>
       </details>
+    {:else}
+      <small>{labels.unavailable}</small>
     {/if}
     {#if selected !== null}
       <label class="item__equip">
@@ -96,7 +101,9 @@
 <style>
   .item {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-content: start;
+    overflow-wrap: anywhere;
     gap: 14px;
     padding: 14px;
     border: 2px solid var(--row-edge);
@@ -105,16 +112,16 @@
   }
   .item__icon {
     display: grid;
-    width: 72px;
-    height: 72px;
+    width: 64px;
+    height: 64px;
     place-items: center;
     border: 3px solid var(--rarity, var(--row-edge));
     border-radius: 12px;
     background: rgb(0 0 0 / 35%);
   }
   .item__icon img {
-    width: 62px;
-    height: 62px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
   }
   h3 {
@@ -150,7 +157,6 @@
     color: var(--gold-hi);
   }
   .item__weapon {
-    margin-top: 8px;
     padding: 6px 10px;
     border-radius: 8px;
     background: rgb(0 0 0 / 28%);
@@ -160,10 +166,13 @@
     margin: 0;
   }
   .item__set {
-    margin: 8px 0 0;
     color: var(--ink-soft);
     font-size: 0.9rem;
   }
+  .item__body { display: contents; }
+  header { align-self: center; }
+  .item__stats, .item__weapon, details, .item__set, .item__equip, .item__body > small { grid-column: 1 / -1; margin: 0; }
+  .item__meta strong { color: var(--gold-hi); }
   .item__drops ul {
     display: grid;
     gap: 4px;
@@ -173,7 +182,7 @@
   }
   .item__drops li {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     align-items: baseline;
     padding: 5px 8px;
@@ -181,7 +190,9 @@
     background: rgb(0 0 0 / 28%);
     font-size: 0.9rem;
   }
+  .item__src { grid-row: 2; grid-column: 1 / -1; }
   .item__kind {
+    justify-self: start;
     padding: 0 8px;
     border-radius: 999px;
     background: rgb(255 255 255 / 10%);
@@ -223,7 +234,6 @@
     display: inline-flex;
     gap: 8px;
     align-items: center;
-    margin-top: 8px;
     color: var(--ink);
     font-family: var(--font-ui);
     font-size: 0.92rem;
@@ -235,9 +245,7 @@
     height: 18px;
     accent-color: var(--accent);
   }
-  details {
-    margin-top: 6px;
-  }
+
   summary {
     cursor: pointer;
     color: var(--gold-hi);

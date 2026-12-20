@@ -42,6 +42,7 @@
 
 <style>
   .tot {
+    container-type: inline-size;
     overflow: hidden;
     border-radius: var(--radius-m);
     background: rgb(0 0 0 / 28%);
@@ -92,12 +93,17 @@
     margin: 0;
     color: var(--ink-faint);
   }
-  @media (max-width: 520px) {
-    .tot__row {
-      grid-template-columns: minmax(0, 1.5fr) 1fr 0.7fr 1fr;
+  @container (max-width: 510px) {
+    .tot__row, .tot--compact .tot__row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
-      padding-inline: 8px;
-      font-size: 0.85rem;
+      padding: 8px 6px;
+      font-size: .84rem;
+      text-align: center;
     }
+    .tot__stat { grid-column: 1 / -1; justify-content: center; font-weight: 600; }
+    .tot__row--head > :first-child { position: absolute; clip-path: inset(50%); }
+    .tot__row--head, .tot--compact .tot__row--head { font-size: .7rem; letter-spacing: .03em; }
+    .tot__row > span { overflow-wrap: anywhere; }
   }
 </style>

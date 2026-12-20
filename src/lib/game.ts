@@ -4,7 +4,7 @@ import type { Frame, Lang } from '../i18n/ui';
 export type L10n = Record<Lang, string>;
 
 export interface Area {
-  shape: 'point' | 'cross' | 'circle' | 'square' | 'ring' | 'line';
+  shape: 'point' | 'cross' | 'circle' | 'square' | 'ring' | 'line' | 'sweep';
   size: number;
 }
 
@@ -22,9 +22,10 @@ export interface Effect {
   delay?: number;
   resource?: 'ap' | 'mp';
   steal?: boolean;
+  lifeSteal?: boolean;
   percentOf?: string;
   decay?: number;
-  condition?: 'rooted' | 'stabilized';
+  condition?: 'rooted' | 'stabilized' | 'sworn';
   summon?: string;
   percent?: number;
   area?: Area;
@@ -52,6 +53,8 @@ export interface Spell {
   apCost: number;
   range: { min: number; max: number };
   lineOfSight: boolean;
+  cast: 'any' | 'line' | 'diagonal';
+  perTarget: number | null;
   target: 'fighter' | 'cell' | 'self';
   area: Area;
   affects: 'all' | 'rivals' | 'allies';
@@ -66,11 +69,11 @@ export interface GameClass {
   id: string;
   name: L10n;
   description: L10n;
-  trait: string;
   kit: { spell: string; level: number }[];
 }
 
 const data = raw as unknown as {
+  combat: { critBase: number; critMultiplierPct: number };
   classes: GameClass[];
   spells: Record<string, Spell>;
   summons: Record<string, { name: L10n }>;
@@ -78,6 +81,7 @@ const data = raw as unknown as {
 
 export const classes: readonly GameClass[] = data.classes;
 export const spellsById: Readonly<Record<string, Spell>> = data.spells;
+export const combat = data.combat;
 export const summons = data.summons;
 
 export const getClass = (id: string) => classes.find((c) => c.id === id);

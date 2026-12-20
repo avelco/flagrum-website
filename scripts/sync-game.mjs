@@ -90,6 +90,8 @@ for (const file of classFiles) {
       apCost: s.apCost,
       range: s.range ?? { min: 1, max: 1 },
       lineOfSight: s.lineOfSight ?? true,
+      cast: s.cast ?? 'any',
+      perTarget: s.perTarget ?? null,
       target: s.target ?? 'fighter',
       area: s.area ?? { shape: 'point', size: 0 },
       affects: s.affects ?? 'all',
@@ -107,7 +109,6 @@ for (const file of classFiles) {
     id,
     name: tr(c, locales.classes, id, 'name'),
     description: tr(c, locales.classes, id, 'description'),
-    trait: c.trait,
     kit,
   });
 }
@@ -123,7 +124,7 @@ const itemLocales = { en: await readLocale('en', 'items'), pt: await readLocale(
 const setLocales = { en: await readLocale('en', 'sets'), pt: await readLocale('pt', 'sets') };
 
 // ---- where each item comes from: monster drops (chance %, minLevel), portal chests, quest rewards
-// and the items two NPCs hand out in dialogue. `names.json` maps a Spanish name to en/pt.
+// and the items NPCs hand out in dialogue. `names.json` maps a Spanish name to en/pt.
 const nameMap = { en: await readLocale('en', 'names'), pt: await readLocale('pt', 'names') };
 const trName = (es) => ({ es, en: nameMap.en[es] ?? es, pt: nameMap.pt[es] ?? es });
 const monsterLocales = { en: await readLocale('en', 'monsters'), pt: await readLocale('pt', 'monsters') };
@@ -136,67 +137,81 @@ const addDrop = (itemId, source) => {
 };
 const jsonFiles = async (dir) => (await readdir(path.join(repo, dir))).filter((f) => f.endsWith('.json')).sort();
 
-for (const file of await jsonFiles('assets/monsters')) {
-  const id = file.replace(/\.json$/, '');
-  const m = await readJson('assets/monsters', file);
-  for (const it of m.rewards?.items ?? []) {
-    addDrop(it.item, {
-      kind: 'monster',
-      id,
-      name: tr(m, monsterLocales, id, 'name'),
-      level: m.level,
-      boss: m.boss === true,
-      chance: it.chance,
-      quantity: it.quantity ?? 1,
-      minLevel: it.minLevel ?? null,
-    });
+// Use live encounters to determine eligibility, but keep the dungeon route, maps and boss
+// identities in the game. The website only needs the resulting loot sources.
+const { floors } = await readJson('assets/depth/floors.json');
+for (const floor of floors) {
+  const species = new Set();
+  for (const map of [floor.antechamber, ...floor.rooms]) {
+    const { layers } = await readJson('assets/maps', `${map}.tmj`);
+    for (const layer of layers) {
+      for (const obj of layer.objects ?? []) {
+        for (const prop of obj.properties ?? []) {
+          if (prop.name === 'monster') species.add(prop.value);
+          if (prop.name === 'group') {
+            const group = await readJson('assets/groups', `${prop.value}.json`);
+            for (const follower of group.followers) species.add(follower.monster);
+          }
+        }
+      }
+    }
+  }
+  if (!species.has(floor.boss)) throw new Error(`Missing boss on floor ${floor.id}`);
+  for (const id of species) {
+    const m = await readJson('assets/monsters', `${id}.json`);
+    for (const it of m.rewards?.items ?? []) {
+      if (it.minLevel > floor.level) continue;
+      if (m.boss || id === floor.boss) {
+        if (!dropsOf.get(it.item)?.some((d) => d.kind === 'boss' && d.chance === it.chance)) {
+          addDrop(it.item, { kind: 'boss', chance: it.chance });
+        }
+      } else {
+        addDrop(it.item, {
+          kind: 'monster', name: tr(m, monsterLocales, id, 'name'), chance: it.chance,
+          minLevel: it.minLevel > floor.roomLevels[0] ? it.minLevel : null,
+        });
+      }
+    }
   }
 }
-// Portal chests: every zone has its own chest per portal colour (tier). Group the equal ones by
-// colour, and name the zones only when the item is not in all of them.
-const chestRows = []; // { itemId, tier, tierName, zone, chance, quantity }
-const zonesPerTier = new Map();
+
+// portalGearLevels + portalChest in packages/game-content/src/dungeons/portalFloors.ts.
+// Each eligible piece has its own roll. Only maps listed for this colour can spawn a portal.
+const portals = [];
 for (const file of await jsonFiles('assets/dungeons')) {
-  const id = file.replace(/\.json$/, '');
   const d = await readJson('assets/dungeons', file);
-  const zone = d.zone ? trName((await readJson('assets/portals', `${d.zone}.json`)).name) : null;
-  zonesPerTier.set(d.tier, (zonesPerTier.get(d.tier) ?? 0) + 1);
-  for (const it of d.chest?.items ?? []) {
-    chestRows.push({ itemId: it.item, tier: d.tier, tierName: tr(d, dungeonLocales, id, 'name'), zone, chance: it.chance, quantity: it.quantity ?? 1 });
-  }
-}
-const chestGroups = new Map();
-for (const r of chestRows) {
-  const key = `${r.itemId}|${r.tier}|${r.chance}`;
-  if (!chestGroups.has(key)) chestGroups.set(key, { ...r, zones: [], count: 0 });
-  const g = chestGroups.get(key);
-  g.count += 1;
-  if (r.zone) g.zones.push(r.zone);
-}
-for (const g of chestGroups.values()) {
-  addDrop(g.itemId, {
-    kind: 'chest',
-    tier: g.tier,
-    name: g.tierName,
-    // null: the item is in the chest of that colour in every zone
-    zones: g.count === zonesPerTier.get(g.tier) ? null : g.zones.length ? g.zones : null,
-    chance: g.chance,
-    quantity: g.quantity,
+  if (!d.chest.gearChance) continue;
+  portals.push({
+    name: tr(d, dungeonLocales, file.replace(/\.json$/, ''), 'name'),
+    chance: d.chest.gearChance,
+    floors: floors.filter((f) => d.portalMaps.includes(f.antechamber)),
   });
 }
+const setData = new Map();
+for (const file of await jsonFiles('assets/sets')) {
+  setData.set(file.replace(/\.json$/, ''), await readJson('assets/sets', file));
+}
+const recipes = new Map();
+for (const job of ['smith', 'jeweler', 'tailor']) {
+  for (const [id, recipe] of Object.entries(await readJson('assets/recipes', `${job}.json`))) {
+    recipes.set(id, { job, level: recipe.level });
+  }
+}
+
 for (const file of await jsonFiles('assets/quests')) {
   const id = file.replace(/\.json$/, '');
   const q = await readJson('assets/quests', file);
   for (const it of q.rewards?.items ?? []) {
-    addDrop(it.item, { kind: 'quest', id, name: tr(q, questLocales, id, 'name'), chance: null, quantity: it.quantity ?? 1 });
+    addDrop(it.item, { kind: 'quest', id, name: tr(q, questLocales, id, 'name'), chance: null, rarity: it.rarity ?? 'common' });
   }
 }
-// Items given by an NPC in dialogue (the NPC's name is set on the map; two NPCs do it today).
-const equipmentIds = new Set();
+// Rewards given directly in dialogue. The NPC name is set on the map.
+const equipment = new Map();
 for (const file of await jsonFiles('assets/items')) {
-  if ((await readJson('assets/items', file)).type === 'equipment') equipmentIds.add(file.replace(/\.json$/, ''));
+  const item = await readJson('assets/items', file);
+  if (item.type === 'equipment') equipment.set(file.replace(/\.json$/, ''), item);
 }
-const DIALOGUE_NPC = { militia_captain: 'Capitán Roble', elder_brisa: 'Anciana Brisa' };
+const DIALOGUE_NPC = { depth_captain: 'Capitán Roble', depth_ibarro: 'Sargento Ibarro', elder_brisa: 'Anciana Brisa' };
 const giveItems = (node, out = []) => {
   if (Array.isArray(node)) node.forEach((n) => giveItems(n, out));
   else if (node && typeof node === 'object') {
@@ -210,11 +225,15 @@ for (const file of await jsonFiles('assets/dialogues')) {
   const given = [...new Set(giveItems(await readJson('assets/dialogues', file)))];
   if (given.length === 0) continue;
   if (!DIALOGUE_NPC[id]) {
-    if (!given.some((g) => equipmentIds.has(g))) continue;
+    if (!given.some((g) => equipment.has(g))) continue;
     console.warn(`dialogue ${id} gives items but has no NPC name in DIALOGUE_NPC: ${given.join(', ')}`);
     continue;
   }
-  for (const item of given) addDrop(item, { kind: 'npc', id, name: trName(DIALOGUE_NPC[id]), chance: null, quantity: 1 });
+  for (const item of given) {
+    // The captain also hands out the quest ring through a fallback dialogue.
+    if (dropsOf.get(item)?.some((d) => d.kind === 'quest')) continue;
+    addDrop(item, { kind: 'npc', id, name: trName(DIALOGUE_NPC[id]), chance: null });
+  }
 }
 
 // Mounts (ADR-088) are equipment in the `mount` slot, but the site gives them their own section.
@@ -225,10 +244,22 @@ const grab = async (file, re, what) => {
   if (!m) throw new Error(`${what} not found in ${file}: update scripts/sync-game.mjs`);
   return m;
 };
-const offers = (await grab('packages/game-core/src/plans/catalog.ts', /ITEM_OFFERS[^=]*=\s*\[([\s\S]*?)\]\.map/, 'ITEM_OFFERS'))[1];
+const levelCap = +(await grab('packages/game-core/src/entities/Character.ts', /PLAYER_LEVEL_CAP = (\d+)/, 'PLAYER_LEVEL_CAP'))[1];
+const combatFile = 'packages/game-core/src/combat/CombatRules.ts';
+const combat = {
+  critBase: +(await grab(combatFile, /critBase:\s*(\d+)/, 'critBase'))[1],
+  critMultiplierPct: +(await grab(combatFile, /critMultiplierPct:\s*(\d+)/, 'critMultiplierPct'))[1],
+};
+const offers = (await grab('packages/game-core/src/plans/catalog.ts', /MOUNT_OFFERS[^=]*=\s*\[([\s\S]*?)\]\.map/, 'MOUNT_OFFERS'))[1];
+const equipmentFile = 'packages/game-core/src/inventory/Equipment.ts';
+const [, vitality, element, initiative] = await grab(
+  equipmentFile, /MOUNT_RULES\s*=\s*\{[\s\S]*?bonus:\s*\{\s*vitality:\s*(\d+),\s*element:\s*(\d+),\s*initiative:\s*(\d+)/, 'MOUNT_RULES.bonus',
+);
+const hpPerVitality = +(await grab('packages/game-core/src/entities/Character.ts', /hpPerVitality:\s*(\d+)/, 'hpPerVitality'))[1];
 const mountRules = {
-  speedPct: +(await grab('packages/game-core/src/inventory/Equipment.ts', /MOUNT_RULES\s*=\s*\{[\s\S]*?speedPct:\s*(\d+)/, 'MOUNT_RULES.speedPct'))[1],
-  bagSlots: +(await grab('packages/game-core/src/inventory/Equipment.ts', /MOUNT_RULES\s*=\s*\{[\s\S]*?bagSlots:\s*(\d+)/, 'MOUNT_RULES.bagSlots'))[1],
+  speedPct: +(await grab(equipmentFile, /MOUNT_RULES\s*=\s*\{[\s\S]*?speedPct:\s*(\d+)/, 'MOUNT_RULES.speedPct'))[1],
+  bagSlots: +(await grab(equipmentFile, /MOUNT_RULES\s*=\s*\{[\s\S]*?bagSlots:\s*(\d+)/, 'MOUNT_RULES.bagSlots'))[1],
+  vitality: +vitality, hp: vitality * hpPerVitality, element: +element, initiative: +initiative,
 };
 const mountShop = {
   usdCents: +(await grab('packages/game-core/src/plans/catalog.ts', /MOUNT_USD_CENTS\s*=\s*(\d+)/, 'MOUNT_USD_CENTS'))[1],
@@ -237,40 +268,45 @@ const mountShop = {
 
 const items = [];
 const mounts = [];
-for (const file of (await readdir(path.join(repo, 'assets/items'))).filter((f) => f.endsWith('.json')).sort()) {
-  const id = file.replace(/\.json$/, '');
-  const it = await readJson('assets/items', file);
-  if (it.type !== 'equipment') continue;
+for (const [id, it] of equipment) {
+  const level = it.requirements?.level ?? 1;
+  if (it.set && !setData.has(it.set)) throw new Error(`Unknown set ${it.set} for ${id}`);
+  if (it.slot !== 'mount' && !setData.get(it.set)?.superior) {
+    for (const portal of portals) {
+      const eligible = portal.floors.some((f) => f.level >= levelCap
+        ? level === levelCap
+        : level > f.level && level <= Math.max(f.level + 1, Math.min(f.level + 10, levelCap - 1))
+      );
+      if (eligible) addDrop(id, { kind: 'chest', name: portal.name, chance: portal.chance });
+    }
+  }
   (it.slot === 'mount' ? mounts : items).push({
     id,
     name: tr(it, itemLocales, id, 'name'),
-    description: tr(it, itemLocales, id, 'description'),
     slot: it.slot,
-    level: it.requirements?.level ?? 1,
+    level,
+    recipe: recipes.get(id) ?? null,
     set: it.set ?? null,
     stats: it.stats ?? [],
     weapon: it.weapon ?? null,
     drops: dropsOf.get(id) ?? [],
   });
 }
-for (const it of items) {
-  if (it.drops.length === 0) console.warn(`item ${it.id}: no drop, quest or NPC source (unobtainable, or a test item)`);
-}
 for (const id of mountShop.ids) {
   if (!mounts.some((m) => m.id === id)) throw new Error(`shop sells ${id}, which is not a mount item`);
 }
 for (const m of mounts) {
-  if (m.drops.length === 0 && !mountShop.ids.includes(m.id)) console.warn(`mount ${m.id}: no drop and not in the shop (quest reward?)`);
+  if (m.drops.length === 0 && !mountShop.ids.includes(m.id)) throw new Error(`mount ${m.id} has no known source`);
 }
 const sets = [];
-for (const file of (await readdir(path.join(repo, 'assets/sets'))).filter((f) => f.endsWith('.json')).sort()) {
-  const id = file.replace(/\.json$/, '');
-  const st = await readJson('assets/sets', file);
+for (const [id, st] of setData) {
   const pieces = items.filter((i) => i.set === id);
+  if (!pieces.length) throw new Error(`No pieces found for set ${id}`);
   sets.push({
     id,
     name: tr(st, setLocales, id, 'name'),
     level: Math.max(...pieces.map((p) => p.level)),
+    superior: st.superior === true,
     bonuses: st.bonuses,
     pieces: pieces.map((p) => p.id),
   });
@@ -281,20 +317,26 @@ await writeFile(path.join(root, 'src/data/gear.json'), `${JSON.stringify({ items
 console.log(`gear.json: ${items.length} items, ${sets.length} sets, ${mounts.length} mounts`);
 await writeFile(
   path.join(root, 'src/data/game.json'),
-  `${JSON.stringify({ classes, spells, summons }, null, 1)}\n`,
+  `${JSON.stringify({ combat, classes, spells, summons }, null, 1)}\n`,
 );
 console.log(`game.json: ${classes.length} classes, ${Object.keys(spells).length} spells, ${Object.keys(summons).length} summons`);
 
 // ---------------------------------------------------------------- art
 
-const out = (...p) => path.join(root, 'public', ...p);
-await rm(out('game'), { recursive: true, force: true });
+// Keep the directories watched by the dev server alive throughout a sync.
+const generated = new Set();
+const out = (...p) => {
+  const file = path.join(root, 'public', ...p);
+  generated.add(file);
+  return file;
+};
 
 const webp = async (src, dest, { width, quality = 82, lossless = false } = {}) => {
   await mkdir(path.dirname(dest), { recursive: true });
   let img = sharp(src);
   if (width) img = img.resize({ width, withoutEnlargement: true });
-  await img.webp({ quality, lossless, alphaQuality: 90 }).toFile(dest);
+  const data = await img.webp({ quality, lossless, alphaQuality: 90 }).toBuffer();
+  if (!existsSync(dest) || !(await readFile(dest)).equals(data)) await writeFile(dest, data);
 };
 
 const a = (...p) => path.join(repo, 'assets', ...p);
@@ -302,11 +344,7 @@ const w = (...p) => path.join(repo, 'apps/web', ...p);
 
 await webp(w('src/assets/brand/logo.png'), out('game/brand/logo.webp'), { quality: 90 });
 await webp(w('src/assets/brand/loading-color.png'), out('game/brand/logo-small.webp'), { quality: 90 });
-await webp(a('sources/continent-world-source.png'), out('game/world/continent.webp'), { width: 1536 });
-await copyFile(w('src/assets/login/background.webp'), await mk(out('game/world/island.webp')));
-for (const name of ['leyenda', 'viajero', 'cosmeticos']) {
-  await copyFile(w(`src/assets/shop/${name}.webp`), await mk(out(`game/shop/${name}.webp`)));
-}
+await copyFile(w('src/assets/shop/cosmeticos.webp'), await mk(out('game/shop/cosmeticos.webp')));
 for (const c of classes) {
   await webp(a('hd/characters/medallions', `${c.id}.png`), out('game/classes', `${c.id}.webp`), { quality: 88 });
 }
@@ -323,7 +361,7 @@ for (const el of ['air', 'earth', 'fire', 'water', 'heal']) {
   await webp(a('icons/elements', `${el}.png`), out('game/elements', `${el}.webp`), { quality: 90 });
 }
 // HUD icons the game draws next to equipment lines (apps/web/src/features/progress/equipmentText.ts)
-for (const name of ['hp', 'ap', 'mp', 'critical', 'coins', 'buff-range', 'buff-damage', 'shield']) {
+for (const name of ['hp', 'ap', 'mp', 'critical', 'initiative', 'ap-dodge', 'mp-dodge', 'coins', 'buff-range', 'buff-damage', 'shield']) {
   await webp(w('src/assets/icons/hud', `${name}.png`), out('game/stats', `${name}.webp`), { quality: 90 });
 }
 for (const f of ['frame-corner', 'title-flourish-left', 'title-flourish-right']) {
@@ -335,6 +373,13 @@ for (const f of await readdir(w('public/icons'))) {
   await copyFile(w('public/icons', f), await mk(out('icons', f)));
 }
 
+// Only prune obsolete game art once every conversion has succeeded.
+const art = await readdir(path.join(root, 'public/game'), { recursive: true, withFileTypes: true });
+for (const entry of art) {
+  if (!entry.isFile() || !entry.name.endsWith('.webp')) continue;
+  const file = path.join(entry.parentPath, entry.name);
+  if (!generated.has(file)) await rm(file);
+}
 console.log('art + favicons copied to public/');
 
 async function mk(file) {

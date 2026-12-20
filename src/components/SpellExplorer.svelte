@@ -286,7 +286,16 @@
   }
   @media (max-width: 760px) {
     .ex__row {
-      grid-template-columns: 60px minmax(0, 1fr) auto auto;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      gap: 3px 8px;
+      padding: 9px;
+    }
+    .ex__row > span:first-child, .ex__name { grid-row: span 2; }
+    .ex__name strong { font-size: 1rem; overflow-wrap: anywhere; }
+    .ex__num {
+      font-size: .82rem;
+      justify-self: end;
+      grid-column: 3;
     }
     .ex__hide {
       display: none;

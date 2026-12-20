@@ -1,7 +1,7 @@
 // Range / area diagrams, ported from the game client so they are drawn exactly the same:
 //   apps/web/src/features/progress/windows.ts (rangeDiagram, areaDiagram)
 //   packages/game-core/src/combat/area.ts (areaCells)
-import type { Area } from './game';
+import type { Area, Spell } from './game';
 
 export type DiagramCell = 'caster' | 'reach' | 'area' | 'center' | 'empty';
 export interface Diagram {
@@ -21,6 +21,10 @@ const MAX_RADIUS = 5;
 function areaCells(area: Area, from: Cell, center: Cell): Cell[] {
   const { shape, size } = area;
   if (shape === 'point') return [{ x: center.x, y: center.y }];
+  // The preview always faces up, so the two wings of a sweep are horizontal.
+  if (shape === 'sweep') {
+    return Array.from({ length: size * 2 + 1 }, (_, i) => ({ x: center.x + i - size, y: center.y }));
+  }
   if (shape === 'line') {
     const dx = center.x - from.x;
     const dy = center.y - from.y;
@@ -54,19 +58,19 @@ function areaCells(area: Area, from: Cell, center: Cell): Cell[] {
   return cells;
 }
 
-/** Square of cells with the caster in the middle and the cells within [min, max] (Manhattan) marked. */
-export function rangeDiagram(spell: {
-  target: string;
-  range: { min: number; max: number };
-}): Diagram {
+// Same distance rules as castDistance in game-core, including diagonal steps.
+export function rangeDiagram(spell: Pick<Spell, 'target' | 'range' | 'cast'>): Diagram {
   const self = spell.target === 'self';
   const radius = self ? 1 : Math.min(MAX_RADIUS, Math.max(1, spell.range.max));
   const cells: DiagramCell[] = [];
   for (let y = -radius; y <= radius; y++) {
     for (let x = -radius; x <= radius; x++) {
-      const d = Math.abs(x) + Math.abs(y);
-      if (d === 0) cells.push('caster');
-      else if (!self && d >= spell.range.min && d <= spell.range.max) cells.push('reach');
+      const dx = Math.abs(x);
+      const dy = Math.abs(y);
+      const aligned = spell.cast === 'line' ? !dx || !dy : spell.cast === 'diagonal' ? dx === dy : true;
+      const d = spell.cast === 'diagonal' ? dx : dx + dy;
+      if (!dx && !dy) cells.push('caster');
+      else if (!self && aligned && d >= spell.range.min && d <= spell.range.max) cells.push('reach');
       else cells.push('empty');
     }
   }

@@ -13,7 +13,7 @@ interface Props {
   id?: string;
   image?: string;
 }
-const { lang, title, description, page, id, image = '/game/world/island.webp' } = Astro.props;
+const { lang, title, description, page, id, image = '/depth.webp' } = Astro.props;
 const alts = alternates(page, id);
 const canonical = new URL(alts[lang], Astro.site);
 const og = new URL(image, Astro.site);
@@ -52,23 +52,5 @@ const d = t(lang);
       <slot />
     </main>
     <Footer lang={lang} />
-    <script>
-      // Light parallax for the hero background.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let ticking = false;
-        addEventListener(
-          'scroll',
-          () => {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(() => {
-              document.documentElement.style.setProperty('--scroll', String(Math.min(scrollY, 900)));
-              ticking = false;
-            });
-          },
-          { passive: true },
-        );
-      }
-    </script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ACCENT, TRAITS } from '../data/classMeta';
+import { ACCENT } from '../data/classMeta';
 import { href } from '../i18n/routes';
 import { t, type Lang } from '../i18n/ui';
 import SpellIcon from '../components/SpellIcon.svelte';
@@ -15,7 +15,6 @@ const { lang, id } = Astro.props;
 const d = t(lang);
 const cls = getClass(id)!;
 const [c1, c2] = ACCENT[id]!;
-const trait = TRAITS[cls.trait]?.[lang];
 const i = classes.findIndex((c) => c.id === id);
 const prev = classes[(i + classes.length - 1) % classes.length]!;
 const next = classes[(i + 1) % classes.length]!;
@@ -39,12 +38,6 @@ const book = classSpells(id);
       <div>
         <h1>{name}</h1>
         <p class="class-hero__desc">{cls.description[lang]}</p>
-        {trait && (
-          <div class="passive">
-            <h3>{d.classes.passive}: {trait.name}</h3>
-            <p>{trait.description}</p>
-          </div>
-        )}
         <p class="class-note">{d.classes.pickNote}</p>
       </div>
     </div>

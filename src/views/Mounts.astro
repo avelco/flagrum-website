@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import MountExplorer from '../components/MountExplorer.svelte';
 import { mountLabels, mountText } from '../i18n/mounts';
 import { t, type Lang } from '../i18n/ui';
-import { gearMounts, mountRules, mountView } from '../lib/gear';
+import { gearMounts, mountView } from '../lib/gear';
 
 interface Props {
   lang: Lang;
@@ -26,7 +26,7 @@ const mounts = gearMounts.map((x) => mountView(x, lang));
       <div class="panel panel--pad mount-rules">
         <h2>{m.rulesTitle}</h2>
         <ul>
-          {m.rules(mountRules.speedPct, mountRules.bagSlots).map((r) => <li>{r}</li>)}
+          {m.rules.map((r) => <li>{r}</li>)}
         </ul>
       </div>
     </div>

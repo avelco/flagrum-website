@@ -28,39 +28,37 @@
   let sort = $state('level');
   let limit = $state(PAGE);
 
-  // The sets tab shows the weapons when "Weapon" is picked: no set has one, but they belong here too.
-  const view = $derived<'sets' | 'items'>(tab === 'sets' && slot !== 'weapon' ? 'sets' : 'items');
-  const levels = $derived(
-    [...new Set((view === 'sets' ? sets.map((s) => s.level) : items.filter((i) => tab === 'items' || i.slot === 'weapon').map((i) => i.level)))].sort((a, b) => a - b),
-  );
-  // Each tab only offers the slots and stats that exist in its own data (no set has a weapon).
-  const slotsOf = $derived(
-    slots.filter((sl) =>
-      tab === 'sets' ? sl === 'weapon' || sets.some((s) => s.pieces.some((p) => p.slot === sl)) : items.some((i) => i.slot === sl),
-    ),
-  );
-  const statsOf = $derived(
-    statKeys.filter((k) =>
-      view === 'sets'
-        ? sets.some((s) => s.stats.includes(k))
-        : items.some((i) => (tab === 'items' || i.slot === 'weapon') && i.stats.some((x) => x.stat === k)),
-    ),
-  );
+  const levels = $derived([...new Set((tab === 'sets' ? sets : items).map((entry) => entry.level))].sort((a, b) => a - b));
+  const slotsOf = $derived(slots.filter((sl) =>
+    tab === 'sets' ? sets.some((s) => s.pieces.some((p) => p.slot === sl)) : items.some((i) => i.slot === sl),
+  ));
+  const statsOf = $derived(statKeys.filter((k) =>
+    tab === 'sets' ? sets.some((s) => s.stats.includes(k)) : items.some((i) => i.stats.some((x) => x.stat === k)),
+  ));
   const setsById = $derived(new Map(sets.map((s) => [s.id, s])));
   const itemsById = $derived(new Map(items.map((i) => [i.id, i])));
   const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
   const inLevel = (lv: number) => (!from || lv >= Number(from)) && (!to || lv <= Number(to));
+
+  const byLevel = (a: { level: number; name: string; superior: boolean }, b: typeof a) =>
+    a.level - b.level || Number(b.superior) - Number(a.superior) || byName(a, b);
+  const matchesText = (i: ItemView, needle: string) => !needle || norm(i.name).includes(needle) ||
+    i.drops.some((d) => norm(d.name).includes(needle));
 
   const shownSets = $derived.by(() => {
     const needle = norm(q.trim());
     const list = sets.filter(
       (s) =>
         inLevel(s.level) &&
+        (origin !== 'superior' || s.superior) &&
         (!stat || s.stats.includes(stat)) &&
-        (!slot || s.pieces.some((p) => p.slot === slot)) &&
-        (!needle || norm(s.name).includes(needle) || s.pieces.some((p) => norm(p.name).includes(needle))),
+        s.pieces.some((p) => {
+          const i = itemsById.get(p.id)!;
+          return (!slot || p.slot === slot) && (norm(s.name).includes(needle) || matchesText(i, needle));
+        }),
     );
-    return [...list].sort(sort === 'name' ? byName : (a, b) => a.level - b.level || byName(a, b));
+    return list.sort(sort === 'name' ? byName : (a, b) =>
+      Number(b.available) - Number(a.available) || byLevel(a, b));
   });
   const shownItems = $derived.by(() => {
     const needle = norm(q.trim());
@@ -69,19 +67,20 @@
         inLevel(i.level) &&
         (!stat || i.stats.some((s) => s.stat === stat)) &&
         (!slot || i.slot === slot) &&
-        (origin === '' || (origin === 'set' ? i.setId !== null : i.setId === null)) &&
-        (!needle ||
-          norm(i.name).includes(needle) ||
-          (i.setName !== null && norm(i.setName).includes(needle)) ||
-          i.drops.some((d) => norm(d.name).includes(needle))),
+        (origin !== 'superior' || i.superior) &&
+        (origin !== 'set' || i.setId !== null) &&
+        (origin !== 'loose' || i.setId === null) &&
+        (matchesText(i, needle) || (i.setName !== null && norm(i.setName).includes(needle))),
     );
-    return [...list].sort(sort === 'name' ? byName : (a, b) => a.level - b.level || byName(a, b));
+    // Keep legacy gear available for lookup without putting retired starter items first.
+    return list.sort(sort === 'name' ? byName : (a, b) =>
+      Number(!a.drops.length) - Number(!b.drops.length) || byLevel(a, b));
   });
 
-  const total = $derived(view === 'sets' ? sets.length : tab === 'items' ? items.length : items.filter((i) => i.slot === 'weapon').length);
-  const count = $derived(view === 'sets' ? shownSets.length : shownItems.length);
+  const total = $derived(tab === 'sets' ? sets.length : items.length);
+  const count = $derived(tab === 'sets' ? shownSets.length : shownItems.length);
   const resultsText = $derived(
-    (view === 'sets' ? labels.resultsSets : labels.resultsItems)
+    (tab === 'sets' ? labels.resultsSets : labels.resultsItems)
       .replace('{n}', String(count))
       .replace('{total}', String(total)),
   );
@@ -97,11 +96,9 @@
     tab = t;
     from = to = '';
     // Keep a filter only if the other tab has that option too.
-    const sl = t === 'sets' ? slot === 'weapon' || sets.some((s) => s.pieces.some((p) => p.slot === slot)) : items.some((i) => i.slot === slot);
-    const st = t === 'sets' ? sets.some((s) => s.stats.includes(stat)) || (slot === 'weapon' && items.some((i) => i.slot === 'weapon' && i.stats.some((x) => x.stat === stat))) : items.some((i) => i.stats.some((x) => x.stat === stat));
-    if (!sl) slot = '';
-    if (!st) stat = '';
-    origin = '';
+    if (!slotsOf.includes(slot)) slot = '';
+    if (!statsOf.includes(stat)) stat = '';
+    if (origin !== 'superior') origin = '';
     limit = PAGE;
   }
   // Any filter change goes back to the first page.
@@ -154,14 +151,16 @@
         {#each slotsOf as s}<option value={s}>{labels.slots[s] ?? s}</option>{/each}
       </select>
     </label>
-    {#if tab === 'items'}
-      <label class="gx__field">
-        <span>{labels.origin}</span>
-        <select bind:value={origin} aria-label={labels.origin}>
-          {#each labels.originOptions as o}<option value={o.value}>{o.label}</option>{/each}
-        </select>
-      </label>
-    {/if}
+    <label class="gx__field">
+      <span>{labels.origin}</span>
+      <select bind:value={origin} aria-label={labels.origin}>
+        {#each labels.originOptions as o}
+          {#if tab === 'items' || !o.value || o.value === 'superior'}
+            <option value={o.value}>{o.label}</option>
+          {/if}
+        {/each}
+      </select>
+    </label>
     <label class="gx__field">
       <span>{labels.sort}</span>
       <select bind:value={sort} aria-label={labels.sort}>
@@ -183,20 +182,20 @@
     {#if filtered}<button type="button" class="gx__reset" onclick={reset}>{labels.reset}</button>{/if}
   </p>
   <p class="gx__note">{labels.rarityNote}</p>
-  {#if tab === 'sets' && slot === 'weapon'}<p class="gx__note gx__note--info">{labels.weaponsNote}</p>{/if}
 
   {#if count === 0}
     <div class="panel panel--pad gx__none">
       <p>{labels.none}</p>
       <button type="button" class="btn btn--ghost" onclick={reset}>{labels.reset}</button>
     </div>
-  {:else if view === 'sets'}
+  {:else if tab === 'sets'}
     <div class="gx__sets">
       {#each shownSets.slice(0, limit) as s (s.id)}
         <article class="set panel">
           <header>
             <h3><a href={s.href}>{s.name}</a></h3>
-            <p>{fill(labels.levelN, s.level)} · {fill(labels.pieces, s.pieces.length)}</p>
+            <p>{fill(labels.levelN, s.level)} · {fill(labels.pieces, s.pieces.length)}{s.superior ? ' · ' + labels.superior : ''}</p>
+            {#if !s.available}<small>{labels.unavailable}</small>{/if}
           </header>
           <ul class="set__icons">
             {#each s.pieces as p}
@@ -285,10 +284,11 @@
   .gx__field {
     display: grid;
     gap: 4px;
-    min-width: 140px;
+    min-width: 0;
+    flex: 1 1 136px;
   }
   .gx__field--grow {
-    flex: 1 1 240px;
+    flex: 2 1 280px;
   }
   .gx__field span,
   legend {
@@ -302,6 +302,8 @@
   input,
   select {
     width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
     padding: 9px 12px;
     border: 2px solid var(--row-edge);
     border-radius: var(--radius-m);
@@ -376,8 +378,16 @@
     color: var(--ink-faint);
     font-size: 0.88rem;
   }
-  .gx__note--info {
-    color: var(--gold-hi);
+  @media (max-width: 580px) {
+    .gx__tabs button { flex: 1; padding: 8px 4px; font-size: .94rem; }
+    .gx__filters { padding: 14px; gap: 12px 8px; }
+    .gx__field { flex-basis: 45%; }
+    .gx__field--grow { flex-basis: 100%; }
+    .gx__field span, legend { font-size: .69rem; letter-spacing: .03em; }
+    input, select { padding: 8px; font-size: .9rem; }
+    .gx__rarity { display: grid; grid-template-columns: 1fr 1fr; min-width: 0; }
+    .gx__chip { padding: 6px; font-size: .83rem; }
+    .gx__count { flex-wrap: wrap; }
   }
   .gx__none {
     display: grid;

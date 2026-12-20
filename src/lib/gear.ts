@@ -1,11 +1,11 @@
 // Equipment items and sets (panoplias), synced from the game by scripts/sync-game.mjs.
 import raw from '../data/gear.json';
-import { gearText } from '../i18n/gear';
+import { t, type Lang } from '../i18n/ui';
+import { fill, gearText } from '../i18n/gear';
 import { href } from '../i18n/routes';
-import type { Lang } from '../i18n/ui';
-import type { Effect, L10n } from './game';
-import { effectLines } from './spellText';
-import { fill } from '../i18n/gear';
+import type { Area, Effect, L10n, Spell } from './game';
+import { areaLabel, effectLines } from './spellText';
+import type { Rarity } from './gearFormat';
 
 export { RARITIES, RARITY_MULT, type Rarity } from './gearFormat';
 
@@ -15,19 +15,20 @@ export interface StatRange {
   max: number;
 }
 export type DropSource =
-  | { kind: 'monster'; id: string; name: L10n; level: number; boss: boolean; chance: number; quantity: number; minLevel: number | null }
-  | { kind: 'chest'; tier: number; name: L10n; zones: L10n[] | null; chance: number; quantity: number }
-  | { kind: 'quest' | 'npc'; id: string; name: L10n; chance: null; quantity: number };
+  | { kind: 'monster'; name: L10n; chance: number; minLevel: number | null }
+  | { kind: 'boss'; chance: number }
+  | { kind: 'chest'; name: L10n; chance: number }
+  | { kind: 'quest' | 'npc'; id: string; name: L10n; chance: null; rarity?: Rarity };
 
 export interface GearItem {
   id: string;
   name: L10n;
-  description: L10n;
   slot: string;
   level: number;
   set: string | null;
   stats: StatRange[];
-  weapon: { apCost: number; range: { min: number; max: number }; effects: Effect[] } | null;
+  recipe: { job: 'tailor' | 'smith' | 'jeweler'; level: number } | null;
+  weapon: { apCost: number; cast?: 'line' | 'diagonal'; area?: Area; affects?: Spell['affects']; range: { min: number; max: number }; effects: Effect[] } | null;
   drops: DropSource[];
 }
 export interface SetBonus {
@@ -38,6 +39,7 @@ export interface GearSet {
   id: string;
   name: L10n;
   level: number;
+  superior: boolean;
   bonuses: SetBonus[];
   pieces: string[];
 }
@@ -46,7 +48,9 @@ const data = raw as unknown as {
   items: GearItem[];
   sets: GearSet[];
   mounts: GearItem[];
-  mountRules: { speedPct: number; bagSlots: number };
+  mountRules: {
+    speedPct: number; bagSlots: number; vitality: number; hp: number; element: number; initiative: number;
+  };
   mountShop: { usdCents: number; ids: string[] };
 };
 export const gearItems: readonly GearItem[] = data.items;
@@ -67,19 +71,19 @@ export { STAT_ORDER } from './gearFormat';
 export interface ItemView {
   id: string;
   name: string;
-  description: string;
   slot: string;
   level: number;
   stats: StatRange[];
   setId: string | null;
   setName: string | null;
   setHref: string | null;
+  superior: boolean;
   weapon: { meta: string; lines: string[] } | null;
-  /** Who drops it and the chance (%); `chance` null means guaranteed (quest reward or NPC gift). */
+  /** Acquisition sources. Only monster and portal drops have a percentage. */
   drops: DropView[];
 }
 export interface DropView {
-  kind: 'monster' | 'chest' | 'quest' | 'npc';
+  kind: 'monster' | 'chest' | 'quest' | 'npc' | 'craft';
   name: string;
   detail: string | null;
   chance: number | null;
@@ -87,68 +91,58 @@ export interface DropView {
 export interface SetView {
   id: string;
   name: string;
+  available: boolean;
   level: number;
   href: string;
+  superior: boolean;
   pieces: { id: string; name: string; slot: string; level: number }[];
   bonuses: SetBonus[];
   /** Every stat on the pieces or in the bonuses (for the stat filter). */
   stats: string[];
 }
 
-/** The sources of an item as rows: guaranteed ones first, then by drop chance, highest first. */
-function dropViews(sources: DropSource[], lang: Lang, brief = false): DropView[] {
+
+function dropViews(sources: DropSource[], lang: Lang): DropView[] {
   const g = gearText(lang);
-  const rows: DropView[] = [];
-  // Portal chests with the same chance and zones collapse into one row ("Blue, Yellow, Red portal").
-  const chests = new Map<string, { names: string[]; zones: string | null; chance: number }>();
-  for (const d of sources) {
-    if (d.kind === 'chest') {
-      const zones = d.zones ? d.zones.map((z) => z[lang]).join(', ') : null;
-      const key = `${d.chance}|${zones}`;
-      const row = chests.get(key) ?? { names: [], zones, chance: d.chance };
-      row.names.push(d.name[lang]);
-      chests.set(key, row);
-    } else if (d.kind === 'monster') {
-      // A monster lives in zones of different levels: with a `minLevel` only that condition is
-      // meaningful (the level in its file is just its base level).
-      // `brief` (mounts): they drop at any monster level, so only the boss flag is worth saying.
-      const detail = [
-        brief ? null : d.minLevel !== null ? g.dropMinLevel.replace('{n}', String(d.minLevel)) : fill(g.dropLevel, d.level),
-        d.boss ? g.dropBoss : null,
-      ].filter(Boolean).join(' · ');
-      rows.push({ kind: 'monster', name: d.name[lang], detail, chance: d.chance });
-    } else {
-      rows.push({ kind: d.kind, name: d.name[lang], detail: null, chance: null });
-    }
-  }
-  for (const c of chests.values()) {
-    rows.push({ kind: 'chest', name: c.names.join(', '), detail: c.zones, chance: c.chance });
-  }
-  return rows.sort(
-    (a, b) => (b.chance ?? 101) - (a.chance ?? 101) || a.name.localeCompare(b.name),
-  );
+  return sources.map((d): DropView => {
+    if (d.kind === 'boss') return { kind: 'monster', name: g.dropBoss, detail: null, chance: d.chance };
+    let detail: string | null = null;
+    if (d.kind === 'monster' && d.minLevel) detail = fill(g.dropMinLevel, d.minLevel);
+    if ('rarity' in d && d.rarity) detail = g.rarities[d.rarity];
+    return { kind: d.kind, name: d.name[lang], detail, chance: d.chance };
+  }).sort((a, b) => (b.chance ?? 101) - (a.chance ?? 101) || a.name.localeCompare(b.name));
 }
 
 export function itemView(i: GearItem, lang: Lang): ItemView {
   const g = gearText(lang);
   const set = i.set ? getSet(i.set) : undefined;
+  const drops = dropViews(i.drops, lang);
+  if (i.recipe) {
+    drops.push({ kind: 'craft', name: g.jobs[i.recipe.job], detail: fill(g.levelN, i.recipe.level), chance: null });
+  }
   return {
     id: i.id,
     name: i.name[lang],
-    description: i.description[lang],
     slot: i.slot,
     level: i.level,
     stats: i.stats,
+    superior: set?.superior ?? false,
     setId: set?.id ?? null,
     setName: set?.name[lang] ?? null,
     setHref: set ? href(lang, 'set', set.id) : null,
     weapon: i.weapon
       ? {
-          meta: g.apRange(i.weapon.apCost, i.weapon.range.min, i.weapon.range.max),
+          meta: [
+            g.apRange(i.weapon.apCost, i.weapon.range.min, i.weapon.range.max),
+            i.weapon.cast && t(lang).spells.cast[i.weapon.cast],
+            i.weapon.area && areaLabel(i.weapon.area, lang),
+            i.weapon.affects === 'rivals' && t(lang).spell.rivalsOnly,
+            i.weapon.affects === 'allies' && t(lang).spell.alliesOnly,
+          ].filter(Boolean).join(' · '),
           lines: effectLines({ effects: i.weapon.effects, casterEffects: [] }, lang),
         }
       : null,
-    drops: dropViews(i.drops, lang),
+    drops,
   };
 }
 
@@ -160,43 +154,42 @@ export function setView(s: GearSet, lang: Lang): SetView {
   const stats = new Set<string>();
   for (const id of s.pieces) for (const st of getItem(id)!.stats) stats.add(st.stat);
   for (const b of s.bonuses) for (const st of b.stats) stats.add(st.stat);
-  return { id: s.id, name: s.name[lang], level: s.level, href: href(lang, 'set', s.id), pieces, bonuses: s.bonuses, stats: [...stats] };
+  const available = s.pieces.some((id) => {
+    const item = getItem(id)!;
+    return item.recipe || item.drops.length;
+  });
+  return { id: s.id, available, superior: s.superior, name: s.name[lang], level: s.level, href: href(lang, 'set', s.id), pieces, bonuses: s.bonuses, stats: [...stats] };
 }
 
 // ---- mounts (their own section)
 
-export type MountSource = 'drop' | 'shop' | 'quest';
+export type MountSource = 'drop' | 'shop' | 'gift';
 export interface MountView {
   id: string;
   name: string;
-  description: string;
   source: MountSource;
-  /** Monsters that drop it, with their chance (empty unless `source` is `drop`). */
-  drops: DropView[];
-  /** The quest that rewards it (only when `source` is `quest`; null if it has no source yet). */
-  questName: string | null;
+  chances: number[];
+  giver: string | null;
   /** Shop price in USD, formatted for the language (only when `source` is `shop`). */
   price: string | null;
-  /** Everything a search should match: name and the bosses that drop it. */
   search: string;
 }
 
 export function mountView(m: GearItem, lang: Lang): MountView {
   const shop = data.mountShop.ids.includes(m.id);
-  const rows = dropViews(m.drops, lang, true);
-  const drops = rows.filter((r) => r.kind === 'monster' || r.kind === 'chest');
-  const questName = rows.find((r) => r.kind === 'quest' || r.kind === 'npc')?.name ?? null;
-  const source: MountSource = shop ? 'shop' : drops.length > 0 ? 'drop' : 'quest';
+  const chances = m.drops.flatMap((d) => d.chance === null ? [] : [d.chance]);
+  const gift = m.drops.find((d) => d.chance === null);
+  const giver = gift?.name[lang] ?? null;
+  const source: MountSource = shop ? 'shop' : chances.length > 0 ? 'drop' : 'gift';
   return {
     id: m.id,
     name: m.name[lang],
-    description: m.description[lang],
     source,
-    drops: source === 'drop' ? drops : [],
-    questName: source === 'quest' ? questName : null,
+    chances,
+    giver: source === 'gift' ? giver : null,
     price: shop
       ? new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD' }).format(data.mountShop.usdCents / 100)
       : null,
-    search: [m.name[lang], ...drops.map((d) => d.name), questName ?? ''].join(' '),
+    search: [m.name[lang], giver].join(' '),
   };
 }

@@ -1,4 +1,8 @@
 {
+ "combat": {
+  "critBase": 5,
+  "critMultiplierPct": 120
+ },
  "classes": [
   {
    "id": "etnarre",
@@ -12,7 +16,6 @@
     "en": "Children of the desert, masters of daggers and traps.",
     "pt": "Filhos do deserto, mestres de adagas e armadilhas."
    },
-   "trait": "backstab",
    "kit": [
     {
      "spell": "dagger_throw",
@@ -108,7 +111,6 @@
     "en": "Technomage engineers who build turrets and automatons.",
     "pt": "Tecnomagos engenheiros que constroem torretas e autômatos."
    },
-   "trait": "reserve",
    "kit": [
     {
      "spell": "helper_turret",
@@ -204,7 +206,6 @@
     "en": "Bearers of curses that twist their enemies' fate.",
     "pt": "Portadores de maldições que alteram o destino de seus inimigos."
    },
-   "trait": "evil_eye",
    "kit": [
     {
      "spell": "ominous_whisper",
@@ -215,11 +216,11 @@
      "level": 1
     },
     {
-     "spell": "cursed_ember",
+     "spell": "earth_thorns",
      "level": 1
     },
     {
-     "spell": "earth_thorns",
+     "spell": "cursed_ember",
      "level": 3
     },
     {
@@ -300,7 +301,6 @@
     "en": "Proud technomages of precision.",
     "pt": "Orgulhosos tecnomagos de precisão."
    },
-   "trait": "aimed_shot",
    "kit": [
     {
      "spell": "aether_dart",
@@ -396,7 +396,6 @@
     "en": "Born tamers bound to their creatures.",
     "pt": "Domadores natos unidos às suas criaturas."
    },
-   "trait": "bond",
    "kit": [
     {
      "spell": "call_of_the_cub",
@@ -492,7 +491,6 @@
     "en": "Knights sworn to protect the weak.",
     "pt": "Cavaleiros consagrados a proteger os fracos."
    },
-   "trait": "guard",
    "kit": [
     {
      "spell": "shield_bash",
@@ -599,6 +597,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -612,7 +612,7 @@
      "type": "damage",
      "element": "earth",
      "min": 13,
-     "max": 19
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -622,8 +622,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 20
+       "min": 15,
+       "max": 19
       }
      ]
     },
@@ -638,8 +638,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 22
+       "min": 15,
+       "max": 20
       }
      ]
     },
@@ -654,8 +654,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 19,
-       "max": 23
+       "min": 18,
+       "max": 22
       }
      ]
     }
@@ -682,6 +682,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -697,7 +699,7 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
+       "min": 8,
        "max": 10
       },
       {
@@ -718,8 +720,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 9,
-         "max": 13
+         "min": 8,
+         "max": 12
         },
         {
          "type": "reduce",
@@ -745,7 +747,7 @@
          "type": "damage",
          "element": "earth",
          "min": 10,
-         "max": 13
+         "max": 12
         },
         {
          "type": "reduce",
@@ -771,7 +773,7 @@
          "type": "damage",
          "element": "earth",
          "min": 10,
-         "max": 15
+         "max": 14
         },
         {
          "type": "reduce",
@@ -805,6 +807,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -817,8 +821,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 12,
-     "max": 16
+     "min": 11,
+     "max": 15
     },
     {
      "type": "push",
@@ -832,12 +836,26 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 16
+       "min": 11,
+       "max": 15
       },
       {
        "type": "push",
        "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 11,
+       "max": 15
+      },
+      {
+       "type": "push",
+       "cells": 3
       }
      ]
     },
@@ -860,7 +878,7 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
+       "min": 14,
        "max": 18
       },
       {
@@ -875,21 +893,7 @@
        "type": "damage",
        "element": "air",
        "min": 15,
-       "max": 19
-      },
-      {
-       "type": "push",
-       "cells": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 15,
-       "max": 22
+       "max": 20
       },
       {
        "type": "push",
@@ -920,6 +924,8 @@
     "max": 6
    },
    "lineOfSight": false,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -950,7 +956,7 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 6,
+       "min": 5,
        "max": 10
       },
       {
@@ -967,8 +973,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 15
+       "min": 8,
+       "max": 13
       },
       {
        "type": "poison",
@@ -984,8 +990,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 16
+       "min": 9,
+       "max": 14
       },
       {
        "type": "poison",
@@ -1008,13 +1014,13 @@
        "type": "damage",
        "element": "air",
        "min": 9,
-       "max": 15
+       "max": 14
       },
       {
        "type": "poison",
        "element": "air",
        "min": 1,
-       "max": 6,
+       "max": 5,
        "turns": 3
       }
      ]
@@ -1042,6 +1048,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -1098,8 +1106,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 9,
-         "max": 12
+         "min": 8,
+         "max": 11
         },
         {
          "type": "reduce",
@@ -1125,7 +1133,7 @@
          "type": "damage",
          "element": "earth",
          "min": 10,
-         "max": 13
+         "max": 12
         },
         {
          "type": "reduce",
@@ -1159,6 +1167,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -1172,13 +1182,13 @@
      "type": "damage",
      "element": "earth",
      "min": 9,
-     "max": 15
+     "max": 14
     },
     {
      "type": "damage",
      "element": "earth",
      "min": 9,
-     "max": 15
+     "max": 14
     }
    ],
    "casterEffects": [],
@@ -1189,13 +1199,13 @@
        "type": "damage",
        "element": "earth",
        "min": 10,
-       "max": 15
+       "max": 14
       },
       {
        "type": "damage",
        "element": "earth",
        "min": 10,
-       "max": 15
+       "max": 14
       }
      ]
     },
@@ -1205,29 +1215,29 @@
        "type": "damage",
        "element": "earth",
        "min": 10,
-       "max": 13
+       "max": 12
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 18
+       "min": 12,
+       "max": 16
       }
      ]
     },
     {
      "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 11,
+       "max": 14
+      },
       {
        "type": "damage",
        "element": "earth",
        "min": 12,
        "max": 15
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 13,
-       "max": 16
       }
      ]
     },
@@ -1242,14 +1252,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 16
+       "min": 11,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 18
+       "min": 15,
+       "max": 16
       }
      ]
     }
@@ -1276,6 +1286,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -1363,6 +1375,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -1375,12 +1389,22 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
    "ranks": [
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 17,
+       "max": 22
+      }
+     ]
+    },
     {
      "effects": [
       {
@@ -1397,17 +1421,7 @@
        "type": "damage",
        "element": "air",
        "min": 19,
-       "max": 25
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 20,
-       "max": 25
+       "max": 23
       }
      ]
     },
@@ -1422,8 +1436,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       }
      ]
     }
@@ -1450,6 +1464,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -1533,6 +1549,8 @@
     "max": 7
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -1545,8 +1563,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -1556,8 +1574,18 @@
       {
        "type": "damage",
        "element": "earth",
+       "min": 17,
+       "max": 22
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
        "min": 18,
-       "max": 25
+       "max": 23
       }
      ]
     },
@@ -1567,17 +1595,7 @@
        "type": "damage",
        "element": "earth",
        "min": 19,
-       "max": 25
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 19,
-       "max": 26
+       "max": 24
       }
      ]
     },
@@ -1592,8 +1610,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 20,
-       "max": 29
+       "min": 21,
+       "max": 26
       }
      ]
     }
@@ -1620,6 +1638,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -1707,6 +1727,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -1727,8 +1749,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
-       "max": 23
+       "min": 16,
+       "max": 21
       }
      ]
     }
@@ -1748,8 +1770,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 18,
-         "max": 25
+         "min": 17,
+         "max": 22
         }
        ]
       }
@@ -1768,8 +1790,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 18,
-         "max": 25
+         "min": 17,
+         "max": 22
         }
        ]
       }
@@ -1789,7 +1811,7 @@
          "type": "damage",
          "element": "air",
          "min": 19,
-         "max": 26
+         "max": 24
         }
        ]
       }
@@ -1814,8 +1836,8 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 20,
-         "max": 29
+         "min": 21,
+         "max": 26
         }
        ]
       }
@@ -1844,6 +1866,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -1935,6 +1959,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "circle",
@@ -1948,13 +1974,13 @@
      "type": "damage",
      "element": "earth",
      "min": 11,
-     "max": 17
+     "max": 16
     },
     {
      "type": "damage",
      "element": "earth",
-     "min": 5,
-     "max": 8,
+     "min": 4,
+     "max": 7,
      "lifeSteal": true
     }
    ],
@@ -1966,12 +1992,12 @@
        "type": "damage",
        "element": "earth",
        "min": 13,
-       "max": 20
+       "max": 18
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 6,
+       "min": 5,
        "max": 8,
        "lifeSteal": true
       }
@@ -1986,7 +2012,41 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
+       "min": 14,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 8,
+       "lifeSteal": true
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 15,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 8,
+       "lifeSteal": true
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 15,
        "max": 20
       },
       {
@@ -2003,42 +2063,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
+       "min": 15,
        "max": 20
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 6,
-       "max": 9,
-       "lifeSteal": true
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 14,
-       "max": 20
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 6,
-       "max": 9,
-       "lifeSteal": true
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 16,
-       "max": 22
       },
       {
        "type": "damage",
@@ -2072,6 +2098,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -2163,6 +2191,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -2187,7 +2217,7 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 6,
+       "min": 5,
        "max": 10,
        "turns": 4
       }
@@ -2199,7 +2229,7 @@
        "type": "poison",
        "element": "air",
        "min": 6,
-       "max": 12,
+       "max": 11,
        "turns": 4
       }
      ]
@@ -2209,8 +2239,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 6,
-       "max": 13,
+       "min": 7,
+       "max": 12,
        "turns": 4
       }
      ]
@@ -2226,7 +2256,7 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 7,
+       "min": 8,
        "max": 13,
        "turns": 4
       }
@@ -2255,6 +2285,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -2274,8 +2306,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 18,
-       "max": 25
+       "min": 17,
+       "max": 22
       }
      ]
     }
@@ -2294,46 +2326,46 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 23,
-         "max": 29
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "trap",
-       "area": {
-        "shape": "cross",
-        "size": 2
-       },
-       "effects": [
-        {
-         "type": "damage",
-         "element": "earth",
-         "min": 18,
-         "max": 29
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "trap",
-       "area": {
-        "shape": "cross",
-        "size": 2
-       },
-       "effects": [
-        {
-         "type": "damage",
-         "element": "earth",
          "min": 22,
-         "max": 29
+         "max": 27
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "trap",
+       "area": {
+        "shape": "cross",
+        "size": 2
+       },
+       "effects": [
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 19,
+         "max": 24
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "trap",
+       "area": {
+        "shape": "cross",
+        "size": 2
+       },
+       "effects": [
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 21,
+         "max": 26
         }
        ]
       }
@@ -2357,8 +2389,8 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 23,
-         "max": 32
+         "min": 24,
+         "max": 29
         }
        ]
       }
@@ -2387,6 +2419,8 @@
     "max": 2
    },
    "lineOfSight": false,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -2454,6 +2488,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -2516,6 +2552,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -2528,8 +2566,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 9,
-     "max": 13
+     "min": 8,
+     "max": 11
     },
     {
      "type": "damage",
@@ -2541,8 +2579,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 13,
-     "max": 18
+     "min": 12,
+     "max": 16
     }
    ],
    "casterEffects": [],
@@ -2552,30 +2590,7 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 13
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 4,
-       "max": 6,
-       "lifeSteal": true
-      },
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 15,
-       "max": 19
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 9,
+       "min": 10,
        "max": 13
       },
       {
@@ -2588,8 +2603,31 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
+       "min": 14,
        "max": 18
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 8,
+       "max": 11
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 5,
+       "lifeSteal": true
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 12,
+       "max": 16
       },
       {
        "type": "damage",
@@ -2604,14 +2642,43 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
-       "max": 13
+       "min": 8,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "earth",
        "min": 4,
        "max": 5,
+       "lifeSteal": true
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 12,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 3,
+       "max": 5
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 8,
+       "max": 13
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 4,
+       "max": 6,
        "lifeSteal": true
       },
       {
@@ -2624,7 +2691,7 @@
        "type": "damage",
        "element": "air",
        "min": 3,
-       "max": 6
+       "max": 5
       }
      ]
     },
@@ -2633,8 +2700,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 9,
-       "max": 14
+       "min": 10,
+       "max": 13
       },
       {
        "type": "damage",
@@ -2646,43 +2713,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 13,
-       "max": 20
-      },
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 3,
-       "max": 6
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 11,
-       "max": 14
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 4,
-       "max": 6,
-       "lifeSteal": true
-      },
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 15,
-       "max": 20
+       "min": 14,
+       "max": 19
       },
       {
        "type": "damage",
        "element": "air",
        "min": 1,
-       "max": 6
+       "max": 5
       }
      ]
     }
@@ -2709,6 +2747,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -2788,6 +2828,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -2801,7 +2843,7 @@
      "type": "damage",
      "element": "fire",
      "min": 13,
-     "max": 19
+     "max": 18
     },
     {
      "type": "buff",
@@ -2817,40 +2859,40 @@
       {
        "type": "damage",
        "element": "fire",
+       "min": 14,
+       "max": 19
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 15,
+       "max": 19
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
        "min": 15,
        "max": 20
-      },
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 20
-      },
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 22
       },
       {
        "type": "buff",
@@ -2865,8 +2907,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 22
+       "min": 16,
+       "max": 20
       },
       {
        "type": "buff",
@@ -2881,8 +2923,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 19,
-       "max": 22
+       "min": 18,
+       "max": 20
       },
       {
        "type": "buff",
@@ -2915,6 +2957,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -2928,7 +2972,7 @@
      "type": "damage",
      "element": "water",
      "min": 15,
-     "max": 22
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -2938,8 +2982,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 23
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -2954,8 +2998,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 25
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -2970,8 +3014,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       }
      ]
     }
@@ -2998,6 +3042,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -3089,6 +3135,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -3168,6 +3216,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -3180,8 +3230,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 12,
-     "max": 16
+     "min": 11,
+     "max": 15
     },
     {
      "type": "reduce",
@@ -3196,8 +3246,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 16
+       "min": 11,
+       "max": 15
       },
       {
        "type": "reduce",
@@ -3211,8 +3261,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 12,
-       "max": 16
+       "min": 11,
+       "max": 15
       },
       {
        "type": "reduce",
@@ -3231,8 +3281,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 19
+       "min": 14,
+       "max": 18
       },
       {
        "type": "reduce",
@@ -3257,8 +3307,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 20
+       "min": 14,
+       "max": 19
       },
       {
        "type": "reduce",
@@ -3295,6 +3345,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -3427,6 +3479,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -3440,7 +3494,7 @@
      "type": "damage",
      "element": "water",
      "min": 13,
-     "max": 20
+     "max": 18
     },
     {
      "type": "pull",
@@ -3455,6 +3509,20 @@
        "type": "damage",
        "element": "water",
        "min": 13,
+       "max": 18
+      },
+      {
+       "type": "pull",
+       "cells": 3
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 16,
        "max": 20
       },
       {
@@ -3468,22 +3536,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
+       "min": 17,
        "max": 22
-      },
-      {
-       "type": "pull",
-       "cells": 3
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 18,
-       "max": 23
       },
       {
        "type": "pull",
@@ -3502,8 +3556,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 25
+       "min": 18,
+       "max": 23
       },
       {
        "type": "pull",
@@ -3534,6 +3588,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -3546,7 +3602,7 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 6,
+     "min": 5,
      "max": 10
     },
     {
@@ -3564,14 +3620,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 6,
+       "min": 5,
        "max": 10
       },
       {
        "type": "poison",
        "element": "fire",
        "min": 4,
-       "max": 6,
+       "max": 5,
        "turns": 2
       }
      ]
@@ -3594,7 +3650,7 @@
        "type": "poison",
        "element": "fire",
        "min": 4,
-       "max": 6,
+       "max": 5,
        "turns": 2
       }
      ]
@@ -3611,13 +3667,13 @@
        "type": "damage",
        "element": "fire",
        "min": 7,
-       "max": 12
+       "max": 11
       },
       {
        "type": "poison",
        "element": "fire",
        "min": 4,
-       "max": 6,
+       "max": 5,
        "turns": 2
       }
      ]
@@ -3645,6 +3701,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -3748,6 +3806,8 @@
     "max": 5
    },
    "lineOfSight": false,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "cross",
@@ -3760,8 +3820,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 15,
-     "max": 20
+     "min": 14,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -3772,7 +3832,7 @@
        "type": "damage",
        "element": "fire",
        "min": 16,
-       "max": 23
+       "max": 21
       }
      ]
     },
@@ -3787,8 +3847,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 25
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -3803,8 +3863,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 20,
-       "max": 25
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -3831,6 +3891,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -3911,6 +3973,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -3923,8 +3987,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 20,
-     "max": 26
+     "min": 19,
+     "max": 24
     },
     {
      "type": "push",
@@ -3938,8 +4002,22 @@
       {
        "type": "damage",
        "element": "water",
+       "min": 21,
+       "max": 26
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
        "min": 22,
-       "max": 28
+       "max": 26
       },
       {
        "type": "push",
@@ -3966,36 +4044,22 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 23,
+       "min": 24,
+       "max": 29
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 26,
        "max": 31
-      },
-      {
-       "type": "push",
-       "cells": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 25,
-       "max": 32
-      },
-      {
-       "type": "push",
-       "cells": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 28,
-       "max": 34
       },
       {
        "type": "push",
@@ -4015,9 +4079,9 @@
     "pt": "Campo Magnético"
    },
    "description": {
-    "es": "Genera un campo que altera la posición de los combatientes cercanos.",
-    "en": "Generates a field that shifts the position of nearby fighters.",
-    "pt": "Gera um campo que altera a posição dos combatentes próximos."
+    "es": "Atrae a un enemigo en línea recta hacia el Ikusus.",
+    "en": "Pulls an enemy in a straight line towards the Ikusus.",
+    "pt": "Atrai um inimigo em linha reta até o Ikusus."
    },
    "frame": "support",
    "apCost": 3,
@@ -4026,14 +4090,16 @@
     "max": 5
    },
    "lineOfSight": true,
-   "target": "cell",
+   "cast": "line",
+   "perTarget": 1,
+   "target": "fighter",
    "area": {
-    "shape": "circle",
-    "size": 2
+    "shape": "point",
+    "size": 0
    },
    "affects": "rivals",
-   "cooldown": 5,
-   "perTurn": 1,
+   "cooldown": 0,
+   "perTurn": null,
    "effects": [
     {
      "type": "pull",
@@ -4113,6 +4179,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "circle",
@@ -4125,8 +4193,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 22,
-     "max": 28
+     "min": 21,
+     "max": 26
     }
    ],
    "casterEffects": [],
@@ -4136,8 +4204,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 31
+       "min": 24,
+       "max": 29
       }
      ]
     },
@@ -4152,8 +4220,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 26,
-       "max": 34
+       "min": 25,
+       "max": 30
       }
      ]
     },
@@ -4170,7 +4238,7 @@
        "type": "damage",
        "element": "fire",
        "min": 28,
-       "max": 36
+       "max": 33
       }
      ]
     }
@@ -4197,6 +4265,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -4277,6 +4347,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -4488,6 +4560,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -4500,8 +4574,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 23,
-     "max": 29
+     "min": 22,
+     "max": 27
     },
     {
      "type": "push",
@@ -4515,8 +4589,22 @@
       {
        "type": "damage",
        "element": "water",
+       "min": 24,
+       "max": 29
+      },
+      {
+       "type": "push",
+       "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
        "min": 25,
-       "max": 31
+       "max": 30
       },
       {
        "type": "push",
@@ -4530,7 +4618,7 @@
        "type": "damage",
        "element": "water",
        "min": 26,
-       "max": 32
+       "max": 31
       },
       {
        "type": "push",
@@ -4543,36 +4631,22 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 28,
+       "min": 27,
+       "max": 31
+      },
+      {
+       "type": "push",
+       "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 30,
        "max": 34
-      },
-      {
-       "type": "push",
-       "cells": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 29,
-       "max": 34
-      },
-      {
-       "type": "push",
-       "cells": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 32,
-       "max": 36
       },
       {
        "type": "push",
@@ -4603,6 +4677,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -4767,6 +4843,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "circle",
@@ -4901,6 +4979,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -4914,7 +4994,7 @@
      "type": "damage",
      "element": "fire",
      "min": 10,
-     "max": 16
+     "max": 15
     },
     {
      "type": "reduce",
@@ -4929,8 +5009,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 18
+       "min": 12,
+       "max": 16
       },
       {
        "type": "reduce",
@@ -4944,8 +5024,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 18
+       "min": 12,
+       "max": 16
       },
       {
        "type": "reduce",
@@ -4960,7 +5040,7 @@
        "type": "damage",
        "element": "fire",
        "min": 13,
-       "max": 19
+       "max": 18
       },
       {
        "type": "reduce",
@@ -4980,8 +5060,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 20
+       "min": 14,
+       "max": 19
       },
       {
        "type": "reduce",
@@ -5013,6 +5093,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5079,93 +5161,10 @@
     }
    ]
   },
-  "cursed_ember": {
-   "id": "cursed_ember",
-   "classId": "nixir",
-   "level": 1,
-   "name": {
-    "es": "Brasa maldita",
-    "en": "Cursed Ember",
-    "pt": "Brasa Maldita"
-   },
-   "description": {
-    "es": "Arroja una brasa maldita contra un enemigo.",
-    "en": "Hurls a cursed ember at an enemy.",
-    "pt": "Lança uma brasa maldita contra um inimigo."
-   },
-   "frame": "fire",
-   "apCost": 3,
-   "range": {
-    "min": 2,
-    "max": 6
-   },
-   "lineOfSight": true,
-   "target": "fighter",
-   "area": {
-    "shape": "point",
-    "size": 0
-   },
-   "affects": "rivals",
-   "cooldown": 0,
-   "perTurn": 3,
-   "effects": [
-    {
-     "type": "damage",
-     "element": "fire",
-     "min": 13,
-     "max": 19
-    }
-   ],
-   "casterEffects": [],
-   "ranks": [
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 20
-      }
-     ]
-    },
-    {
-     "range": {
-      "min": 2,
-      "max": 7
-     }
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 16,
-       "max": 22
-      }
-     ]
-    },
-    {
-     "range": {
-      "min": 2,
-      "max": 8
-     }
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 19,
-       "max": 23
-      }
-     ]
-    }
-   ]
-  },
   "earth_thorns": {
    "id": "earth_thorns",
    "classId": "nixir",
-   "level": 3,
+   "level": 1,
    "name": {
     "es": "Espinas de la tierra",
     "en": "Earth Thorns",
@@ -5183,6 +5182,8 @@
     "max": 5
    },
    "lineOfSight": false,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5195,8 +5196,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 12,
-     "max": 18
+     "min": 11,
+     "max": 16
     }
    ],
    "casterEffects": [],
@@ -5206,8 +5207,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 19
+       "min": 14,
+       "max": 18
       }
      ]
     },
@@ -5222,8 +5223,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 19
+       "min": 15,
+       "max": 18
       }
      ]
     },
@@ -5238,8 +5239,93 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 18,
+       "min": 16,
+       "max": 19
+      }
+     ]
+    }
+   ]
+  },
+  "cursed_ember": {
+   "id": "cursed_ember",
+   "classId": "nixir",
+   "level": 3,
+   "name": {
+    "es": "Brasa maldita",
+    "en": "Cursed Ember",
+    "pt": "Brasa Maldita"
+   },
+   "description": {
+    "es": "Arroja una brasa maldita contra un enemigo.",
+    "en": "Hurls a cursed ember at an enemy.",
+    "pt": "Lança uma brasa maldita contra um inimigo."
+   },
+   "frame": "fire",
+   "apCost": 3,
+   "range": {
+    "min": 2,
+    "max": 6
+   },
+   "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
+   "target": "fighter",
+   "area": {
+    "shape": "point",
+    "size": 0
+   },
+   "affects": "rivals",
+   "cooldown": 0,
+   "perTurn": 3,
+   "effects": [
+    {
+     "type": "damage",
+     "element": "fire",
+     "min": 13,
+     "max": 18
+    }
+   ],
+   "casterEffects": [],
+   "ranks": [
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 15,
+       "max": 19
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 2,
+      "max": 7
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 15,
        "max": 20
+      }
+     ]
+    },
+    {
+     "range": {
+      "min": 2,
+      "max": 8
+     }
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 18,
+       "max": 22
       }
      ]
     }
@@ -5266,6 +5352,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5353,6 +5441,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5436,6 +5526,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5461,7 +5553,7 @@
        "type": "poison",
        "element": "fire",
        "min": 4,
-       "max": 9,
+       "max": 8,
        "turns": 3
       }
      ]
@@ -5472,7 +5564,7 @@
        "type": "poison",
        "element": "fire",
        "min": 4,
-       "max": 9,
+       "max": 8,
        "turns": 4
       }
      ]
@@ -5482,7 +5574,7 @@
       {
        "type": "poison",
        "element": "fire",
-       "min": 4,
+       "min": 5,
        "max": 10,
        "turns": 4
       }
@@ -5500,7 +5592,7 @@
        "type": "poison",
        "element": "fire",
        "min": 6,
-       "max": 10,
+       "max": 11,
        "turns": 4
       }
      ]
@@ -5528,6 +5620,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5540,8 +5634,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     },
     {
      "type": "condition",
@@ -5551,6 +5645,21 @@
    ],
    "casterEffects": [],
    "ranks": [
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 17,
+       "max": 22
+      },
+      {
+       "type": "condition",
+       "condition": "rooted",
+       "turns": 1
+      }
+     ]
+    },
     {
      "effects": [
       {
@@ -5572,22 +5681,7 @@
        "type": "damage",
        "element": "earth",
        "min": 19,
-       "max": 25
-      },
-      {
-       "type": "condition",
-       "condition": "rooted",
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 20,
-       "max": 25
+       "max": 23
       },
       {
        "type": "condition",
@@ -5607,8 +5701,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       },
       {
        "type": "condition",
@@ -5640,6 +5734,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5652,8 +5748,8 @@
     {
      "type": "poison",
      "element": "earth",
-     "min": 12,
-     "max": 18,
+     "min": 11,
+     "max": 16,
      "turns": 2
     },
     {
@@ -5671,7 +5767,7 @@
        "type": "poison",
        "element": "earth",
        "min": 12,
-       "max": 19,
+       "max": 17,
        "turns": 2
       },
       {
@@ -5687,8 +5783,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 15,
-       "max": 19,
+       "min": 14,
+       "max": 18,
        "turns": 2
       },
       {
@@ -5704,8 +5800,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 15,
-       "max": 20,
+       "min": 14,
+       "max": 19,
        "turns": 2
       },
       {
@@ -5727,8 +5823,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 16,
-       "max": 22,
+       "min": 15,
+       "max": 20,
        "turns": 2
       },
       {
@@ -5762,6 +5858,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5849,6 +5947,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -5861,8 +5961,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 18,
-     "max": 23
+     "min": 17,
+     "max": 22
     }
    ],
    "casterEffects": [],
@@ -5872,8 +5972,18 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 20,
-       "max": 25
+       "min": 19,
+       "max": 23
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 19,
+       "max": 24
       }
      ]
     },
@@ -5883,17 +5993,7 @@
        "type": "damage",
        "element": "fire",
        "min": 20,
-       "max": 26
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 22,
-       "max": 26
+       "max": 24
       }
      ]
     },
@@ -5908,8 +6008,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 29
+       "min": 23,
+       "max": 27
       }
      ]
     }
@@ -5936,6 +6036,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "cross",
@@ -5948,8 +6050,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     },
     {
      "type": "push",
@@ -5963,8 +6065,22 @@
       {
        "type": "damage",
        "element": "earth",
+       "min": 17,
+       "max": 22
+      },
+      {
+       "type": "push",
+       "cells": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
        "min": 18,
-       "max": 25
+       "max": 23
       },
       {
        "type": "push",
@@ -5978,21 +6094,7 @@
        "type": "damage",
        "element": "earth",
        "min": 19,
-       "max": 25
-      },
-      {
-       "type": "push",
-       "cells": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 19,
-       "max": 26
+       "max": 24
       },
       {
        "type": "push",
@@ -6011,8 +6113,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 20,
-       "max": 29
+       "min": 21,
+       "max": 26
       },
       {
        "type": "push",
@@ -6043,6 +6145,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6130,6 +6234,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6143,7 +6249,7 @@
      "type": "poison",
      "element": "earth",
      "min": 10,
-     "max": 15,
+     "max": 14,
      "turns": 3
     }
    ],
@@ -6154,8 +6260,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 7,
-       "max": 15,
+       "min": 8,
+       "max": 13,
        "turns": 4
       }
      ]
@@ -6166,7 +6272,7 @@
        "type": "poison",
        "element": "earth",
        "min": 9,
-       "max": 15,
+       "max": 14,
        "turns": 4
       }
      ]
@@ -6176,8 +6282,8 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 9,
-       "max": 16,
+       "min": 10,
+       "max": 15,
        "turns": 4
       }
      ]
@@ -6193,7 +6299,7 @@
       {
        "type": "poison",
        "element": "earth",
-       "min": 10,
+       "min": 11,
        "max": 16,
        "turns": 4
       }
@@ -6222,6 +6328,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6293,6 +6401,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6305,8 +6415,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 22,
-     "max": 29
+     "min": 21,
+     "max": 26
     }
    ],
    "casterEffects": [],
@@ -6316,8 +6426,18 @@
       {
        "type": "damage",
        "element": "fire",
+       "min": 24,
+       "max": 29
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
        "min": 25,
-       "max": 31
+       "max": 30
       }
      ]
     },
@@ -6327,17 +6447,7 @@
        "type": "damage",
        "element": "fire",
        "min": 26,
-       "max": 32
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 28,
-       "max": 34
+       "max": 31
       }
      ]
     },
@@ -6352,8 +6462,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 31,
-       "max": 35
+       "min": 29,
+       "max": 33
       }
      ]
     }
@@ -6380,6 +6490,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6470,6 +6582,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6482,8 +6596,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 25,
-     "max": 35
+     "min": 26,
+     "max": 31
     },
     {
      "type": "condition",
@@ -6499,7 +6613,7 @@
        "type": "damage",
        "element": "earth",
        "min": 28,
-       "max": 38
+       "max": 33
       },
       {
        "type": "condition",
@@ -6514,7 +6628,7 @@
        "type": "damage",
        "element": "earth",
        "min": 28,
-       "max": 38
+       "max": 33
       },
       {
        "type": "condition",
@@ -6534,7 +6648,7 @@
        "type": "damage",
        "element": "earth",
        "min": 31,
-       "max": 41
+       "max": 36
       },
       {
        "type": "condition",
@@ -6561,7 +6675,7 @@
        "type": "damage",
        "element": "earth",
        "min": 34,
-       "max": 44
+       "max": 39
       },
       {
        "type": "condition",
@@ -6598,6 +6712,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -6766,6 +6882,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6779,13 +6897,13 @@
      "type": "damage",
      "element": "fire",
      "min": 19,
-     "max": 26
+     "max": 24
     },
     {
      "type": "damage",
      "element": "fire",
      "min": 16,
-     "max": 23
+     "max": 21
     }
    ],
    "casterEffects": [],
@@ -6795,14 +6913,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 18,
-       "max": 25
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -6811,14 +6929,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       }
      ]
     },
@@ -6827,14 +6945,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 29
+       "min": 21,
+       "max": 26
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 29
+       "min": 21,
+       "max": 26
       }
      ]
     },
@@ -6850,14 +6968,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 23,
-       "max": 32
+       "min": 24,
+       "max": 29
       },
       {
        "type": "damage",
        "element": "fire",
-       "min": 23,
-       "max": 32
+       "min": 24,
+       "max": 29
       }
      ]
     }
@@ -6884,6 +7002,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6897,7 +7017,7 @@
      "type": "damage",
      "element": "air",
      "min": 13,
-     "max": 19
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -6907,8 +7027,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 16,
-       "max": 20
+       "min": 15,
+       "max": 19
       }
      ]
     },
@@ -6923,8 +7043,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 16,
-       "max": 22
+       "min": 15,
+       "max": 20
       }
      ]
     },
@@ -6939,8 +7059,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 19,
-       "max": 23
+       "min": 18,
+       "max": 22
       }
      ]
     }
@@ -6967,6 +7087,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -6980,7 +7102,7 @@
      "type": "damage",
      "element": "water",
      "min": 13,
-     "max": 19
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -6990,8 +7112,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 16,
-       "max": 20
+       "min": 15,
+       "max": 19
       }
      ]
     },
@@ -7006,8 +7128,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 16,
-       "max": 22
+       "min": 15,
+       "max": 20
       }
      ]
     },
@@ -7022,8 +7144,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 23
+       "min": 18,
+       "max": 22
       }
      ]
     }
@@ -7050,6 +7172,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -7062,8 +7186,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 13,
-     "max": 18
+     "min": 12,
+     "max": 16
     },
     {
      "type": "push",
@@ -7077,8 +7201,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
-       "max": 19
+       "min": 14,
+       "max": 18
       },
       {
        "type": "push",
@@ -7091,7 +7215,21 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 15,
+       "min": 14,
+       "max": 18
+      },
+      {
+       "type": "push",
+       "cells": 2
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 14,
        "max": 19
       },
       {
@@ -7106,7 +7244,7 @@
        "type": "damage",
        "element": "water",
        "min": 15,
-       "max": 20
+       "max": 19
       },
       {
        "type": "push",
@@ -7121,20 +7259,6 @@
        "element": "water",
        "min": 16,
        "max": 20
-      },
-      {
-       "type": "push",
-       "cells": 2
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 18,
-       "max": 22
       },
       {
        "type": "push",
@@ -7165,6 +7289,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -7280,6 +7406,8 @@
     "max": 2
    },
    "lineOfSight": false,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -7345,6 +7473,8 @@
     "max": 8
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -7358,7 +7488,7 @@
      "type": "damage",
      "element": "air",
      "min": 19,
-     "max": 26
+     "max": 24
     }
    ],
    "casterEffects": [],
@@ -7368,8 +7498,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 22,
-       "max": 29
+       "min": 21,
+       "max": 26
       }
      ]
     },
@@ -7379,7 +7509,7 @@
        "type": "damage",
        "element": "air",
        "min": 22,
-       "max": 29
+       "max": 27
       }
      ]
     },
@@ -7388,8 +7518,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 25,
-       "max": 29
+       "min": 23,
+       "max": 27
       }
      ]
     },
@@ -7404,8 +7534,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 26,
-       "max": 34
+       "min": 25,
+       "max": 30
       }
      ]
     }
@@ -7432,6 +7562,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -7445,7 +7577,7 @@
      "type": "damage",
      "element": "water",
      "min": 15,
-     "max": 22
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -7455,8 +7587,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 25
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -7465,8 +7597,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 25
+       "min": 17,
+       "max": 22
       },
       {
        "type": "reduce",
@@ -7480,8 +7612,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 25
+       "min": 18,
+       "max": 23
       },
       {
        "type": "reduce",
@@ -7501,8 +7633,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 20,
-       "max": 26
+       "min": 19,
+       "max": 24
       },
       {
        "type": "reduce",
@@ -7534,6 +7666,8 @@
     "max": 7
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -7621,6 +7755,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "diagonal",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -7634,19 +7770,19 @@
      "type": "damage",
      "element": "air",
      "min": 7,
-     "max": 12
+     "max": 11
     },
     {
      "type": "damage",
      "element": "air",
      "min": 7,
-     "max": 12
+     "max": 11
     },
     {
      "type": "damage",
      "element": "air",
      "min": 7,
-     "max": 12
+     "max": 11
     }
    ],
    "casterEffects": [],
@@ -7656,20 +7792,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 12
+       "min": 8,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 12
+       "min": 8,
+       "max": 11
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 12
+       "min": 8,
+       "max": 11
       }
      ]
     },
@@ -7678,20 +7814,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 15
+       "min": 8,
+       "max": 13
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 15
+       "min": 8,
+       "max": 13
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 15
+       "min": 8,
+       "max": 13
       }
      ]
     },
@@ -7700,20 +7836,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 16
+       "min": 9,
+       "max": 14
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 16
+       "min": 9,
+       "max": 14
       },
       {
        "type": "damage",
        "element": "air",
-       "min": 7,
-       "max": 16
+       "min": 9,
+       "max": 14
       }
      ]
     },
@@ -7728,20 +7864,20 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 16
+       "min": 10,
+       "max": 15
       },
       {
        "type": "damage",
        "element": "air",
        "min": 9,
-       "max": 16
+       "max": 14
       },
       {
        "type": "damage",
        "element": "air",
        "min": 9,
-       "max": 16
+       "max": 14
       }
      ]
     }
@@ -7768,6 +7904,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -7787,8 +7925,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 13,
-       "max": 18
+       "min": 12,
+       "max": 16
       }
      ]
     }
@@ -7807,8 +7945,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 18,
-         "max": 22
+         "min": 16,
+         "max": 20
         }
        ]
       }
@@ -7827,7 +7965,7 @@
          "type": "damage",
          "element": "water",
          "min": 15,
-         "max": 22
+         "max": 20
         }
        ]
       }
@@ -7846,7 +7984,7 @@
          "type": "damage",
          "element": "water",
          "min": 16,
-         "max": 22
+         "max": 21
         }
        ]
       }
@@ -7870,8 +8008,8 @@
         {
          "type": "damage",
          "element": "water",
-         "min": 18,
-         "max": 22
+         "min": 17,
+         "max": 21
         }
        ]
       }
@@ -7900,6 +8038,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -7913,7 +8053,7 @@
      "type": "damage",
      "element": "air",
      "min": 13,
-     "max": 19
+     "max": 18
     },
     {
      "type": "reduce",
@@ -7928,7 +8068,22 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 16,
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "reduce",
+       "resource": "ap",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
        "max": 19
       },
       {
@@ -7954,21 +8109,6 @@
      ]
     },
     {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 18,
-       "max": 22
-      },
-      {
-       "type": "reduce",
-       "resource": "ap",
-       "amount": 1
-      }
-     ]
-    },
-    {
      "range": {
       "min": 2,
       "max": 6
@@ -7979,8 +8119,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 19,
-       "max": 22
+       "min": 18,
+       "max": 20
       },
       {
        "type": "reduce",
@@ -8012,6 +8152,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -8115,6 +8257,8 @@
     "max": 7
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -8127,8 +8271,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -8138,8 +8282,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 18,
-       "max": 23
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -8154,8 +8298,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 20,
-       "max": 26
+       "min": 19,
+       "max": 24
       }
      ]
     },
@@ -8170,8 +8314,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       }
      ]
     }
@@ -8198,6 +8342,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -8277,6 +8423,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -8289,8 +8437,8 @@
     {
      "type": "poison",
      "element": "water",
-     "min": 22,
-     "max": 29,
+     "min": 21,
+     "max": 26,
      "turns": 1
     }
    ],
@@ -8301,30 +8449,30 @@
       {
        "type": "poison",
        "element": "water",
+       "min": 24,
+       "max": 29,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "poison",
+       "element": "water",
        "min": 25,
+       "max": 30,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "poison",
+       "element": "water",
+       "min": 26,
        "max": 31,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "poison",
-       "element": "water",
-       "min": 26,
-       "max": 32,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "poison",
-       "element": "water",
-       "min": 26,
-       "max": 35,
        "turns": 1
       }
      ]
@@ -8340,8 +8488,8 @@
       {
        "type": "poison",
        "element": "water",
-       "min": 29,
-       "max": 36,
+       "min": 28,
+       "max": 33,
        "turns": 1
       }
      ]
@@ -8369,6 +8517,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -8480,6 +8630,8 @@
     "max": 9
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -8492,8 +8644,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 29,
-     "max": 39
+     "min": 30,
+     "max": 35
     }
    ],
    "casterEffects": [],
@@ -8503,8 +8655,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 34,
-       "max": 42
+       "min": 33,
+       "max": 38
       }
      ]
     },
@@ -8519,8 +8671,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 35,
-       "max": 47
+       "min": 36,
+       "max": 41
       }
      ]
     },
@@ -8536,8 +8688,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 38,
-       "max": 51
+       "min": 39,
+       "max": 44
       }
      ]
     }
@@ -8564,6 +8716,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -8576,8 +8730,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 29,
-     "max": 41
+     "min": 30,
+     "max": 35
     }
    ],
    "casterEffects": [],
@@ -8587,18 +8741,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 31,
-       "max": 42
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
        "min": 32,
-       "max": 45
+       "max": 37
       }
      ]
     },
@@ -8607,8 +8751,18 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 35,
-       "max": 48
+       "min": 34,
+       "max": 39
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 37,
+       "max": 42
       }
      ]
     },
@@ -8624,8 +8778,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 38,
-       "max": 53
+       "min": 40,
+       "max": 45
       }
      ]
     }
@@ -8652,6 +8806,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -8664,8 +8820,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 25,
-     "max": 35
+     "min": 26,
+     "max": 31
     },
     {
      "type": "reduce",
@@ -8681,7 +8837,7 @@
        "type": "damage",
        "element": "water",
        "min": 28,
-       "max": 38
+       "max": 33
       },
       {
        "type": "reduce",
@@ -8696,7 +8852,7 @@
        "type": "damage",
        "element": "water",
        "min": 28,
-       "max": 38
+       "max": 33
       },
       {
        "type": "reduce",
@@ -8716,7 +8872,7 @@
        "type": "damage",
        "element": "water",
        "min": 31,
-       "max": 41
+       "max": 36
       },
       {
        "type": "reduce",
@@ -8743,7 +8899,7 @@
        "type": "damage",
        "element": "water",
        "min": 34,
-       "max": 44
+       "max": 39
       },
       {
        "type": "reduce",
@@ -8780,6 +8936,8 @@
     "max": 7
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "circle",
@@ -8792,8 +8950,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 32,
-     "max": 44
+     "min": 33,
+     "max": 38
     }
    ],
    "casterEffects": [],
@@ -8803,8 +8961,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 36,
-       "max": 48
+       "min": 37,
+       "max": 42
       }
      ]
     },
@@ -8814,7 +8972,7 @@
        "type": "damage",
        "element": "water",
        "min": 38,
-       "max": 50
+       "max": 43
       }
      ]
     },
@@ -8824,7 +8982,7 @@
        "type": "damage",
        "element": "water",
        "min": 41,
-       "max": 51
+       "max": 46
       }
      ]
     },
@@ -8841,7 +8999,7 @@
        "type": "damage",
        "element": "water",
        "min": 44,
-       "max": 55
+       "max": 49
       }
      ]
     }
@@ -8868,6 +9026,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -8947,6 +9107,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -9029,6 +9191,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9041,8 +9205,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 10,
-     "max": 18
+     "min": 11,
+     "max": 16
     },
     {
      "type": "pull",
@@ -9056,8 +9220,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 13,
-       "max": 18
+       "min": 12,
+       "max": 16
       },
       {
        "type": "pull",
@@ -9076,8 +9240,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 15,
-       "max": 19
+       "min": 14,
+       "max": 18
       },
       {
        "type": "pull",
@@ -9096,8 +9260,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 16,
-       "max": 20
+       "min": 15,
+       "max": 19
       },
       {
        "type": "pull",
@@ -9128,6 +9292,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9140,8 +9306,8 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 9,
-     "max": 13
+     "min": 8,
+     "max": 12
     },
     {
      "type": "buff",
@@ -9157,8 +9323,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 13
+       "min": 8,
+       "max": 12
       },
       {
        "type": "buff",
@@ -9173,8 +9339,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 9,
-       "max": 13
+       "min": 8,
+       "max": 12
       },
       {
        "type": "buff",
@@ -9190,7 +9356,7 @@
        "type": "damage",
        "element": "air",
        "min": 10,
-       "max": 16
+       "max": 15
       },
       {
        "type": "buff",
@@ -9211,8 +9377,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 12,
-       "max": 18
+       "min": 11,
+       "max": 16
       },
       {
        "type": "buff",
@@ -9245,6 +9411,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9325,6 +9493,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9338,7 +9508,7 @@
      "type": "damage",
      "element": "air",
      "min": 13,
-     "max": 20
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -9348,7 +9518,17 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 15,
+       "min": 14,
+       "max": 19
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 16,
        "max": 20
       }
      ]
@@ -9358,18 +9538,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 18,
+       "min": 17,
        "max": 22
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "air",
-       "min": 18,
-       "max": 23
       }
      ]
     },
@@ -9384,8 +9554,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 20,
-       "max": 23
+       "min": 19,
+       "max": 22
       }
      ]
     }
@@ -9412,6 +9582,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "cross",
@@ -9424,8 +9596,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -9435,7 +9607,17 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 19,
+       "min": 18,
+       "max": 22
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 18,
        "max": 23
       }
      ]
@@ -9446,17 +9628,7 @@
        "type": "damage",
        "element": "fire",
        "min": 19,
-       "max": 25
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 20,
-       "max": 25
+       "max": 23
       }
      ]
     },
@@ -9471,8 +9643,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       }
      ]
     }
@@ -9499,6 +9671,8 @@
     "max": 6
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9561,6 +9735,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -9641,6 +9817,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9758,6 +9936,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9783,7 +9963,7 @@
        "type": "poison",
        "element": "air",
        "min": 4,
-       "max": 9,
+       "max": 8,
        "turns": 3
       }
      ]
@@ -9794,7 +9974,7 @@
        "type": "poison",
        "element": "air",
        "min": 4,
-       "max": 9,
+       "max": 8,
        "turns": 4
       }
      ]
@@ -9804,7 +9984,7 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
+       "min": 5,
        "max": 10,
        "turns": 4
       }
@@ -9821,8 +10001,8 @@
       {
        "type": "poison",
        "element": "air",
-       "min": 4,
-       "max": 12,
+       "min": 6,
+       "max": 11,
        "turns": 4
       }
      ]
@@ -9850,6 +10030,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -9862,8 +10044,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 19,
-     "max": 25
+     "min": 18,
+     "max": 23
     }
    ],
    "casterEffects": [],
@@ -9873,7 +10055,17 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
+       "min": 20,
+       "max": 24
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 21,
        "max": 26
       }
      ]
@@ -9884,17 +10076,7 @@
        "type": "damage",
        "element": "fire",
        "min": 22,
-       "max": 28
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "fire",
-       "min": 23,
-       "max": 29
+       "max": 27
       }
      ]
     },
@@ -9909,8 +10091,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 26,
-       "max": 31
+       "min": 24,
+       "max": 29
       }
      ]
     }
@@ -9937,6 +10119,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -10043,6 +10227,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -10055,8 +10241,8 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 19,
-     "max": 25
+     "min": 18,
+     "max": 23
     },
     {
      "type": "reduce",
@@ -10072,7 +10258,7 @@
        "type": "damage",
        "element": "fire",
        "min": 20,
-       "max": 28
+       "max": 25
       },
       {
        "type": "reduce",
@@ -10093,7 +10279,7 @@
        "type": "damage",
        "element": "fire",
        "min": 22,
-       "max": 31
+       "max": 27
       },
       {
        "type": "reduce",
@@ -10114,8 +10300,8 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 32
+       "min": 24,
+       "max": 29
       },
       {
        "type": "reduce",
@@ -10131,14 +10317,14 @@
    "classId": "saksiw",
    "level": 50,
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Invocación de la dríade",
+    "en": "Summon Dryad",
+    "pt": "Invocação da Dríade"
    },
    "description": {
-    "es": "Libera una bestia veloz que corre hacia los enemigos y los hostiga.",
-    "en": "Releases a swift beast that runs at enemies and harasses them.",
-    "pt": "Liberta uma fera veloz que corre até os inimigos e os acossa."
+    "es": "Invoca una dríade inmóvil que cada turno cura a todos sus aliados a 1 o 2 casillas.",
+    "en": "Summons a stationary dryad that heals all allies 1 or 2 cells away each turn.",
+    "pt": "Invoca uma dríade imóvel que, a cada turno, cura todos os aliados a 1 ou 2 casas de distância."
    },
    "frame": "summon",
    "apCost": 4,
@@ -10147,6 +10333,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -10222,6 +10410,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -10235,7 +10425,7 @@
      "type": "damage",
      "element": "air",
      "min": 20,
-     "max": 28
+     "max": 25
     }
    ],
    "casterEffects": [],
@@ -10246,7 +10436,7 @@
        "type": "damage",
        "element": "air",
        "min": 22,
-       "max": 31
+       "max": 27
       }
      ]
     },
@@ -10256,7 +10446,7 @@
        "type": "damage",
        "element": "air",
        "min": 23,
-       "max": 31
+       "max": 28
       }
      ]
     },
@@ -10266,7 +10456,7 @@
        "type": "damage",
        "element": "air",
        "min": 25,
-       "max": 34
+       "max": 30
       }
      ]
     },
@@ -10281,8 +10471,8 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 26,
-       "max": 36
+       "min": 27,
+       "max": 32
       }
      ]
     }
@@ -10309,6 +10499,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -10389,6 +10581,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -10469,6 +10663,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -10482,7 +10678,7 @@
      "type": "damage",
      "element": "fire",
      "min": 31,
-     "max": 41
+     "max": 36
     }
    ],
    "casterEffects": [],
@@ -10493,7 +10689,7 @@
        "type": "damage",
        "element": "fire",
        "min": 34,
-       "max": 44
+       "max": 39
       }
      ]
     },
@@ -10503,7 +10699,7 @@
        "type": "damage",
        "element": "fire",
        "min": 36,
-       "max": 45
+       "max": 41
       }
      ]
     },
@@ -10513,7 +10709,7 @@
        "type": "damage",
        "element": "fire",
        "min": 38,
-       "max": 48
+       "max": 43
       }
      ]
     },
@@ -10530,7 +10726,7 @@
        "type": "damage",
        "element": "fire",
        "min": 41,
-       "max": 51
+       "max": 46
       }
      ]
     }
@@ -10557,6 +10753,8 @@
     "max": 3
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "point",
@@ -10637,6 +10835,8 @@
     "max": 2
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -10649,8 +10849,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 15,
-     "max": 18,
+     "min": 14,
+     "max": 16,
      "lifeSteal": true
     },
     {
@@ -10666,8 +10866,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 20,
+       "min": 15,
+       "max": 19,
        "lifeSteal": true
       },
       {
@@ -10698,8 +10898,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 22,
+       "min": 15,
+       "max": 20,
        "lifeSteal": true
       },
       {
@@ -10720,8 +10920,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 19,
-       "max": 23,
+       "min": 18,
+       "max": 22,
        "lifeSteal": true
       },
       {
@@ -10754,6 +10954,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -10845,6 +11047,8 @@
     "max": 2
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -10857,8 +11061,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 15,
-     "max": 20
+     "min": 14,
+     "max": 19
     }
    ],
    "casterEffects": [],
@@ -10868,28 +11072,28 @@
       {
        "type": "damage",
        "element": "water",
+       "min": 16,
+       "max": 20
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 18,
+       "max": 20
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "water",
        "min": 18,
        "max": 22
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 19,
-       "max": 22
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "water",
-       "min": 19,
-       "max": 23
       }
      ]
     },
@@ -10904,8 +11108,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 20,
-       "max": 25
+       "min": 19,
+       "max": 23
       }
      ]
     }
@@ -10932,6 +11136,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11032,6 +11238,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11045,7 +11253,7 @@
      "type": "damage",
      "element": "earth",
      "min": 13,
-     "max": 20
+     "max": 18
     }
    ],
    "casterEffects": [],
@@ -11056,7 +11264,7 @@
        "type": "damage",
        "element": "earth",
        "min": 16,
-       "max": 23
+       "max": 21
       }
      ]
     },
@@ -11071,8 +11279,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 16,
-       "max": 25
+       "min": 17,
+       "max": 22
       }
      ]
     },
@@ -11088,7 +11296,7 @@
        "type": "damage",
        "element": "earth",
        "min": 18,
-       "max": 26
+       "max": 23
       }
      ]
     }
@@ -11115,6 +11323,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11202,6 +11412,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "line",
@@ -11214,8 +11426,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -11225,8 +11437,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 23
+       "min": 17,
+       "max": 22
       }
      ],
      "range": {
@@ -11239,8 +11451,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 18,
-       "max": 23
+       "min": 17,
+       "max": 22
       },
       {
        "type": "push",
@@ -11261,8 +11473,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 20,
-       "max": 25
+       "min": 19,
+       "max": 23
       },
       {
        "type": "push",
@@ -11281,8 +11493,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       },
       {
        "type": "push",
@@ -11313,6 +11525,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11388,6 +11602,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11400,8 +11616,8 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 18,
-     "max": 23
+     "min": 17,
+     "max": 22
     },
     {
      "type": "charge"
@@ -11418,8 +11634,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 20,
-       "max": 26
+       "min": 19,
+       "max": 24
       },
       {
        "type": "charge"
@@ -11435,8 +11651,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 20,
-       "max": 26
+       "min": 19,
+       "max": 24
       },
       {
        "type": "charge"
@@ -11452,8 +11668,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       },
       {
        "type": "charge"
@@ -11473,8 +11689,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 22,
-       "max": 26
+       "min": 20,
+       "max": 24
       },
       {
        "type": "charge"
@@ -11490,8 +11706,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 23,
-       "max": 29
+       "min": 22,
+       "max": 27
       },
       {
        "type": "charge"
@@ -11525,6 +11741,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11587,6 +11805,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "line",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -11599,8 +11819,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 16,
-     "max": 22
+     "min": 15,
+     "max": 20
     }
    ],
    "casterEffects": [],
@@ -11610,8 +11830,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 19,
-       "max": 25
+       "min": 18,
+       "max": 23
       }
      ]
     },
@@ -11626,8 +11846,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 20,
-       "max": 25
+       "min": 19,
+       "max": 23
       }
      ]
     },
@@ -11642,8 +11862,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 22,
-       "max": 28
+       "min": 21,
+       "max": 26
       }
      ]
     }
@@ -11670,6 +11890,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -11761,6 +11983,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "cell",
    "area": {
     "shape": "circle",
@@ -11857,6 +12081,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "circle",
@@ -11870,13 +12096,13 @@
      "type": "damage",
      "element": "earth",
      "min": 11,
-     "max": 15
+     "max": 14
     },
     {
      "type": "damage",
      "element": "earth",
-     "min": 5,
-     "max": 7,
+     "min": 4,
+     "max": 6,
      "lifeSteal": true
     },
     {
@@ -11891,14 +12117,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 11,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "earth",
        "min": 5,
-       "max": 8,
+       "max": 7,
        "lifeSteal": true
       },
       {
@@ -11912,14 +12138,41 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 11,
+       "max": 16
       },
       {
        "type": "damage",
        "element": "earth",
        "min": 5,
-       "max": 8,
+       "max": 7,
+       "lifeSteal": true
+      },
+      {
+       "type": "push",
+       "cells": 1
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 7,
        "lifeSteal": true
       },
       {
@@ -11945,35 +12198,8 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 6,
-       "max": 8,
-       "lifeSteal": true
-      },
-      {
-       "type": "push",
-       "cells": 1
-      },
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 13,
-       "max": 18
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 6,
-       "max": 8,
+       "min": 5,
+       "max": 7,
        "lifeSteal": true
       },
       {
@@ -11994,13 +12220,13 @@
        "type": "damage",
        "element": "earth",
        "min": 14,
-       "max": 20
+       "max": 19
       },
       {
        "type": "damage",
        "element": "earth",
        "min": 6,
-       "max": 9,
+       "max": 8,
        "lifeSteal": true
       },
       {
@@ -12038,6 +12264,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "point",
@@ -12105,6 +12333,8 @@
     "max": 4
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -12117,8 +12347,8 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 22,
-     "max": 29
+     "min": 21,
+     "max": 26
     }
    ],
    "casterEffects": [],
@@ -12129,7 +12359,7 @@
        "type": "damage",
        "element": "water",
        "min": 23,
-       "max": 31
+       "max": 28
       }
      ]
     },
@@ -12139,7 +12369,7 @@
        "type": "damage",
        "element": "water",
        "min": 25,
-       "max": 34
+       "max": 30
       }
      ]
     },
@@ -12149,7 +12379,7 @@
        "type": "damage",
        "element": "water",
        "min": 26,
-       "max": 35
+       "max": 31
       }
      ]
     },
@@ -12164,8 +12394,8 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 29,
-       "max": 36
+       "min": 28,
+       "max": 33
       }
      ]
     }
@@ -12192,6 +12422,8 @@
     "max": 5
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -12256,6 +12488,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "circle",
@@ -12348,6 +12582,8 @@
     "max": 1
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "fighter",
    "area": {
     "shape": "point",
@@ -12361,13 +12597,13 @@
      "type": "damage",
      "element": "earth",
      "min": 22,
-     "max": 29
+     "max": 27
     },
     {
      "type": "damage",
      "element": "earth",
-     "min": 10,
-     "max": 13,
+     "min": 9,
+     "max": 12,
      "lifeSteal": true
     }
    ],
@@ -12378,8 +12614,42 @@
       {
        "type": "damage",
        "element": "earth",
+       "min": 24,
+       "max": 29
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 13,
+       "lifeSteal": true
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
        "min": 25,
-       "max": 31
+       "max": 30
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 13,
+       "lifeSteal": true
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 25,
+       "max": 30
       },
       {
        "type": "damage",
@@ -12395,48 +12665,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 25,
-       "max": 31
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 11,
-       "max": 14,
-       "lifeSteal": true
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 25,
-       "max": 34
-      },
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 11,
-       "max": 14,
-       "lifeSteal": true
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
        "min": 27,
-       "max": 35
+       "max": 32
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 12,
-       "max": 15,
+       "min": 11,
+       "max": 14,
        "lifeSteal": true
       }
      ]
@@ -12448,13 +12684,13 @@
        "type": "damage",
        "element": "earth",
        "min": 29,
-       "max": 38
+       "max": 34
       },
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 16,
+       "min": 12,
+       "max": 15,
        "lifeSteal": true
       }
      ]
@@ -12482,6 +12718,8 @@
     "max": 0
    },
    "lineOfSight": true,
+   "cast": "any",
+   "perTarget": null,
    "target": "self",
    "area": {
     "shape": "circle",
@@ -12839,37 +13077,37 @@
   },
   "saksiw_beast": {
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Dríade",
+    "en": "Dryad",
+    "pt": "Dríade"
    }
   },
   "saksiw_beast_2": {
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Dríade",
+    "en": "Dryad",
+    "pt": "Dríade"
    }
   },
   "saksiw_beast_4": {
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Dríade",
+    "en": "Dryad",
+    "pt": "Dríade"
    }
   },
   "saksiw_beast_5": {
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Dríade",
+    "en": "Dryad",
+    "pt": "Dríade"
    }
   },
   "saksiw_beast_6": {
    "name": {
-    "es": "Bestia acechante",
-    "en": "Stalking Beast",
-    "pt": "Fera Espreitadora"
+    "es": "Dríade",
+    "en": "Dryad",
+    "pt": "Dríade"
    }
   },
   "saksiw_cub": {

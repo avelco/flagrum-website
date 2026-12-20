@@ -5,7 +5,7 @@
   let { mounts, labels }: { mounts: MountView[]; labels: MountLabels } = $props();
 
   const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  const SOURCES: MountSource[] = ['drop', 'shop', 'quest'];
+  const SOURCES: MountSource[] = ['drop', 'shop', 'gift'];
 
   let q = $state('');
   let source = $state<MountSource | ''>('');
@@ -63,20 +63,12 @@
               <span class="mount__tag mount__tag--{m.source}">{labels.sources[m.source]}</span>
               {#if m.source === 'shop'}
                 <b>{labels.shopLine.replace('{price}', m.price ?? '')}</b>
-              {:else if m.source === 'quest'}
-                {#if m.questName}<b>{m.questName}</b>{:else}<small>{labels.questSoon}</small>{/if}
+              {:else if m.source === 'gift'}
+                <b>{m.giver}</b>
+              {:else}
+                {#each m.chances as chance}<b>{chance} %</b>{/each}
               {/if}
             </p>
-            {#if m.drops.length}
-              <ul class="mount__drops">
-                {#each m.drops as d}
-                  <li>
-                    <span>{d.name}{#if d.detail}<small>{d.detail}</small>{/if}</span>
-                    <b>{d.chance} %</b>
-                  </li>
-                {/each}
-              </ul>
-            {/if}
           </div>
         </li>
       {/each}
@@ -91,6 +83,7 @@
     gap: 14px 20px;
     align-items: end;
   }
+  .mx__field, .mx__field input, .mx__chips { min-width: 0; }
   .mx__field {
     display: grid;
     gap: 4px;
@@ -168,8 +161,9 @@
   }
   .mount__icon {
     flex: none;
-    width: 96px;
-    height: 96px;
+    width: clamp(62px, 19vw, 84px);
+    height: auto;
+    aspect-ratio: 1;
     border: 3px solid var(--rarity-common, #5cbf3f);
     border-radius: 14px;
     background: rgb(0 0 0 / 35%);
@@ -193,9 +187,6 @@
   .mount__how b {
     color: var(--gold-hi);
   }
-  .mount__how small {
-    color: var(--ink-soft);
-  }
   .mount__tag {
     padding: 0 10px;
     border-radius: 999px;
@@ -213,33 +204,7 @@
   .mount__tag--shop {
     background: rgb(159 204 42 / 22%);
   }
-  .mount__tag--quest {
+  .mount__tag--gift {
     background: rgb(95 155 235 / 25%);
-  }
-  .mount__drops {
-    display: grid;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .mount__drops li {
-    display: flex;
-    gap: 10px;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 5px 8px;
-    border-radius: 8px;
-    background: rgb(0 0 0 / 28%);
-    font-size: 0.92rem;
-  }
-  .mount__drops small {
-    display: block;
-    color: var(--ink-faint, var(--ink-soft));
-    font-size: 0.78rem;
-  }
-  .mount__drops b {
-    color: var(--gold-hi);
-    white-space: nowrap;
   }
 </style>

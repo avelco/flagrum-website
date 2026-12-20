@@ -9,8 +9,8 @@ const { lang } = Astro.props;
 const d = t(lang);
 ---
 
-<Base lang={lang} page="community" title={d.meta.community} description={d.meta.communityDesc} image="/game/world/continent.webp">
-  <section class="page-hero" style="--hero-img:url(/game/world/continent.webp)">
+<Base lang={lang} page="community" title={d.meta.community} description={d.meta.communityDesc} image="/depth.webp">
+  <section class="page-hero" style="--hero-img:url(/depth.webp)">
     <div class="wrap">
       <h1>{d.community.title}</h1>
       <p>{d.community.lead}</p>
@@ -45,7 +45,7 @@ const d = t(lang);
 
   <section class="section section--tight">
     <div class="wrap">
-      <div class="cta-band panel" style="--img:url(/game/world/island.webp)">
+      <div class="cta-band panel" style="--img:url(/depth.webp)">
         <h2>r/Flagrum_RPG</h2>
         <p>{d.community.lead}</p>
         <a class="btn btn--lg" href={REDDIT_URL} target="_blank" rel="noopener">{d.community.cta}</a>

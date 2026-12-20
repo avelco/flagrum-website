@@ -45,7 +45,7 @@
   .mnav {
     display: none;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1040px) {
     .mnav {
       display: block;
     }
@@ -97,6 +97,9 @@
   .mnav__panel {
     position: fixed;
     top: calc(var(--header-h) - 8px);
+    max-height: calc(100dvh - var(--header-h));
+    overflow: auto;
+    overscroll-behavior: contain;
     right: 16px;
     left: 16px;
     display: grid;

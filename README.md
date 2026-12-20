@@ -13,7 +13,7 @@ Public URL: https://flagrum.online/ (game: https://game.flagrum.online/)
 | Classes (6) | `/es/clases/` | `/en/classes/` | `/pt/classes/` |
 | Class | `/es/clases/<id>/` | `/en/classes/<id>/` | `/pt/classes/<id>/` |
 | Spells (120) | `/es/hechizos/` | `/en/spells/` | `/pt/feiticos/` |
-| Sets + items (48 / 396; opens on items) | `/es/panoplias/` | `/en/sets/` | `/pt/conjuntos/` |
+| Sets + items (71 / 555) | `/es/panoplias/` | `/en/sets/` | `/pt/conjuntos/` |
 | Set (bonuses + pieces) | `/es/panoplias/<id>/` | `/en/sets/<id>/` | `/pt/conjuntos/<id>/` |
 | Spell (ranks 1–6) | `/es/hechizos/<id>/` | `/en/spells/<id>/` | `/pt/feiticos/<id>/` |
 | Mounts (13; own section) | `/es/monturas/` | `/en/mounts/` | `/pt/montarias/` |
@@ -43,21 +43,26 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 ## Game content
 
-Classes, spells, equipment (`src/data/gear.json`: items, sets and bonuses), translations and art come from the game repo and are committed here
-(`src/data/game.json`, `public/game/`, `public/fonts/`, `public/icons/`), so building the site never
-needs the game repo. After the game's content changes, re-sync:
+The sync reads the current checkout of the game repository. The generated data and art are
+committed here so that builds can run independently. To refresh the site from a local checkout of
+the game's `dev` branch, run the following commands.
 
 ```bash
 FLAGRUM_REPO=/path/to/flagrum npm run sync:game   # default: ../../flagrum
+node --test scripts/game.test.mjs
+npm run build
 ```
 
 It runs `scripts/sync-game.mjs` in a throwaway `node:22-alpine` container (same `sharp` build as the
-dev container) and converts the art to WebP. Only the 120 player spells are published (not monster or
-summon spells). Since 2026-12-04 each class learns its own 20 spells by level (`spells` in the class
-file, same list as `kit`), so the class page shows its spell book and every spell page names the class
-that learns it. Ranks are bought with spell points (2 per level, rank N costs N − 1) and the game caps
-them at 5 for now: the site shows rank 6 but marks it closed (`RANK_CAP` in `src/lib/game.ts`). The passive
-texts and decorative accent colours live in `src/data/classMeta.ts`.
+dev container). The sync writes game art to `public/game/` and favicons to `public/icons/`.
+
+- `src/data/gear.json` includes items, sets, recipes, sources, mount bonuses and shop prices. The sync
+  reads the encounters on each floor and mirrors `portalGearLevels` from the game for portal chests.
+  Dungeon layouts, floor order and boss identities stay in the game. The public catalog only shows
+  generic boss drops. Items without a current source remain searchable.
+- `src/data/game.json` contains the combat constants, six classes, 120 player spells and summon names.
+  Each class learns 20 spells by level. Rank N costs N − 1 spell points. Rank 6 appears locked
+  (`RANK_CAP` in `src/lib/game.ts`). Class colours live in `src/data/classMeta.ts`.
 
 Spell text is built by `src/lib/spellText.ts`, a port of the game client's `effectLines()`
 (`apps/web/src/features/combat/combatText.ts`); rank upgrades use a port of `spellAtRank()`
@@ -73,5 +78,6 @@ Spell text is built by `src/lib/spellText.ts`, a port of the game client's `effe
 
 ## Notes
 
-- Art is the game's own (see the game repo's `assets/PROVENANCE.md`); nothing is taken from dofus.com.
+- Synced art comes from Flagrum (see the game repo's `assets/PROVENANCE.md`). The site illustration
+  `public/depth.webp` was generated with ImageGen using Flagrum artwork as a visual reference and is maintained separately.
 - The site never mentions the hidden meaning of the game's name (see the game's `docs/LORE.md`).

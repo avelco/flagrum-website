@@ -46,7 +46,13 @@
           aria-pressed={current === r.rank}
           onclick={() => (current = r.rank)}
         >
-          {r.rank}{#if r.locked}<span aria-hidden="true"> 🔒</span>{/if}
+          {r.rank}
+          {#if r.locked}
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+          {/if}
         </button>
       {/each}
     </div>
@@ -68,20 +74,14 @@
       {/each}
     </dl>
 
-    {#if view.crit}
+    {#if view.critical.length}
       <p class="ranks__crit">{labels.critBase}</p>
     {/if}
 
-    {#if view.damage.normal.length}
+    {#if view.damage.length}
       <h3>{labels.damage}</h3>
       <ul class="effects-list">
-        {#each view.damage.normal as e}
-          <li class:changed={e.changed}>{e.text}</li>
-        {/each}
-      </ul>
-      <h3>{labels.critical}</h3>
-      <ul class="effects-list">
-        {#each view.damage.critical as e}
+        {#each view.damage as e}
           <li class:changed={e.changed}>{e.text}</li>
         {/each}
       </ul>
@@ -90,6 +90,15 @@
       <h3>{labels.otherEffects}</h3>
       <ul class="effects-list">
         {#each view.others as e}
+          <li class:changed={e.changed}>{e.text}</li>
+        {/each}
+      </ul>
+    {/if}
+
+    {#if view.critical.length}
+      <h3>{labels.critical}</h3>
+      <ul class="effects-list">
+        {#each view.critical as e}
           <li class:changed={e.changed}>{e.text}</li>
         {/each}
       </ul>
@@ -112,14 +121,17 @@
 
 <style>
   .ranks__tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 46px));
+    gap: clamp(4px, 1.2vw, 8px);
+    padding-inline-end: 4px;
     margin-bottom: 16px;
   }
   .ranks__tabs button {
-    width: 46px;
-    height: 46px;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    aspect-ratio: 1;
     border: 2px solid var(--row-edge);
     border-radius: 50%;
     background: var(--row);
@@ -138,7 +150,19 @@
     color: #2a1d02;
   }
   .ranks__tabs button.locked {
-    opacity: 0.6;
+    color: var(--ink-faint);
+  }
+  .locked svg {
+    position: absolute;
+    width: 18px;
+    bottom: -4px;
+    right: -4px;
+    padding: 1px;
+    background: var(--bar);
+    border-radius: 50%;
+    stroke: var(--gold-hi);
+    stroke-width: 2;
+    fill: none;
   }
   .ranks__cost {
     margin: 0 0 10px;
