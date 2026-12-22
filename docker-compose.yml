@@ -32,6 +32,7 @@ services:
       HOME: /tmp
       CI: "true"
       TRAEFIK_DEV: "1"
+      SITE_HOST: website.flagrum.surfingbird.space
       ASTRO_TELEMETRY_DISABLED: "1"
       NPM_CONFIG_UPDATE_NOTIFIER: "false"
     # traefik-dev01 only reads containers labeled dev01.ingress; the edge terminates TLS.

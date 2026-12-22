@@ -1,0 +1,133 @@
+---
+import { requirements } from '../i18n/requirements';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const d = requirements[Astro.props.lang];
+---
+
+<section class="wrap requirements" id={d.id} aria-labelledby="requirements-title">
+  <div class="title">
+    <img src="/game/ui/title-flourish-left.webp" alt="" width="192" height="80" loading="lazy" />
+    <h2 id="requirements-title">{d.title}</h2>
+    <img src="/game/ui/title-flourish-right.webp" alt="" width="192" height="80" loading="lazy" />
+  </div>
+  <p class="lead">{d.lead}</p>
+
+  <fieldset class="panel">
+    <legend class="sr-only">{d.title}</legend>
+    {d.profiles.map(([name], i) => (
+      <>
+        <input class="sr-only" type="radio" id={`profile-${i}`} name="profile" value={i} checked={i === 0} />
+        <label for={`profile-${i}`}>{name}</label>
+      </>
+    ))}
+    <table aria-labelledby="requirements-title">
+      <thead>
+        <tr>
+          <th scope="col">{d.component}</th>
+          {d.profiles.map(([name, performance], i) => (
+            <th scope="col" data-profile={i}>
+              <span>{name}</span>
+              <small>{performance}</small>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {d.rows.map(([component, ...values]) => (
+          <tr>
+            <th scope="row">{component}</th>
+            {values.map((value, i) => <td data-profile={i}>{value}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </fieldset>
+</section>
+
+<style>
+  .requirements { margin-top: clamp(56px, 6vw, 84px); }
+  .lead { text-wrap: balance; }
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  input, label { display: none; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+  th, td { padding: 14px clamp(12px, 1.5vw, 22px); text-wrap: pretty; }
+  th:first-child { width: 16%; }
+  thead {
+    background: var(--bar);
+    border-bottom: 1px solid var(--frame);
+  }
+  thead th { padding-block: 20px; }
+  thead span {
+    display: block;
+    font-size: 1.12rem;
+    color: var(--gold-hi);
+  }
+  thead small {
+    font-size: .86rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  tbody tr + tr { border-top: 1px solid var(--row-edge); }
+  tbody tr:nth-child(even) { background: rgb(255 255 255 / 3%); }
+  tbody th { font-weight: 600; }
+  [data-profile] { border-left: 1px solid var(--row-edge); }
+  [data-profile="2"] { background: rgb(159 204 42 / 5%); }
+  [data-profile="2"] span { color: var(--accent-hi); }
+
+  /* Keep the same row and column headers when only one profile fits. */
+  @media screen and (max-width: 880px) {
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    input { display: block; }
+    label {
+      flex: 1 0 auto;
+      display: grid;
+      place-items: center;
+      min-height: 46px;
+      padding: 6px 4px;
+      background: var(--bar-lo);
+      font-size: clamp(.75rem, 3.5vw, .92rem);
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    input:checked + label {
+      background: var(--bar-hi);
+      color: var(--gold-hi);
+      box-shadow: inset 0 -3px var(--gold);
+    }
+    input:focus-visible + label { outline: 2px solid var(--gold-hi); outline-offset: -3px; }
+    input[value="0"]:checked ~ table [data-profile]:not([data-profile="0"]),
+    input[value="1"]:checked ~ table [data-profile]:not([data-profile="1"]),
+    input[value="2"]:checked ~ table [data-profile]:not([data-profile="2"]) { display: none; }
+    table { font-size: .88rem; }
+    th, td, thead th { padding: 12px; }
+    th:first-child { width: 30%; }
+    thead span { display: none; }
+    thead small { color: var(--gold-hi); font-weight: 600; }
+    [data-profile="2"] { background: transparent; }
+  }
+  @media screen and (max-width: 490px) {
+    th:first-child { width: 114px; padding-inline: 9px; font-size: .81rem; }
+    td, thead th { padding-inline: 10px; }
+  }
+</style>
