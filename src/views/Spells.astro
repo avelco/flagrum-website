@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import SpellExplorer from '../components/SpellExplorer.svelte';
 import { t, type Lang } from '../i18n/ui';
-import { allSpells } from '../lib/game';
+import { simulatorLabels } from '../i18n/simulator';
+import { allSpells, combat } from '../lib/game';
 import { spellCard } from '../lib/spellView';
 
 interface Props {
@@ -21,6 +22,27 @@ const spells = allSpells().map((s) => spellCard(s, lang));
     </div>
   </section>
   <section class="section section--tight">
+    <div class="catalog">
+      <SpellExplorer
+        client:load
+        spells={spells}
+        rules={combat}
+        labels={{
+          search: d.spells.search,
+          type: d.spells.element,
+          classLabel: d.spells.classLabel,
+          all: d.spells.all,
+          ap: d.spells.ap,
+          sort: d.spells.sort,
+          sortOptions: d.spells.sortOptions,
+          results: d.spells.results,
+          none: d.spells.none,
+          simulator: simulatorLabels(lang),
+        }}
+      />
+    </div>
+  </section>
+  <section class="section section--tight">
     <div class="wrap">
       <h2 class="how__title">{d.spells.how.title}</h2>
       <div class="three how">
@@ -34,25 +56,8 @@ const spells = allSpells().map((s) => spellCard(s, lang));
       </div>
     </div>
   </section>
-  <section class="section section--tight">
-    <div class="wrap">
-      <SpellExplorer
-        client:load
-        spells={spells}
-        labels={{
-          search: d.spells.search,
-          type: d.spells.element,
-          classLabel: d.spells.classLabel,
-          all: d.spells.all,
-          ap: d.spells.ap,
-          sort: d.spells.sort,
-          sortOptions: d.spells.sortOptions,
-          results: d.spells.results,
-          none: d.spells.none,
-          cols: d.spells.cols,
-          frames: d.spells.frames,
-        }}
-      />
-    </div>
-  </section>
 </Base>
+
+<style>
+  .catalog { width: min(100% - 28px, 892px); margin-inline: auto; }
+</style>

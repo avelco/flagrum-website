@@ -1,16 +1,11 @@
 <script lang="ts">
-  interface Item {
-    id: string;
-    href: string;
-    name: string;
-    description: string;
-    c1: string;
-    c2: string;
-  }
+  import type { ClassCardItem } from '../lib/classCards';
+  import ComingSoon from './ComingSoon.svelte';
+
   let {
     items,
     labels,
-  }: { items: Item[]; labels: { view: string; prev: string; next: string } } = $props();
+  }: { items: ClassCardItem[]; labels: { viewClass: string; comingSoon: string; prev: string; next: string } } = $props();
 
   let track: HTMLUListElement;
 
@@ -27,15 +22,19 @@
   <button type="button" class="car__arrow car__arrow--prev" aria-label={labels.prev} onclick={() => scroll(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
   <ul class="car__track" bind:this={track} role="list">
     {#each items as c (c.id)}
-      <li class="car__item panel" style:--c1={c.c1} style:--c2={c.c2}>
-        <a href={c.href} class="car__link">
-          <img src="/game/classes/{c.id}.webp" alt="" width="326" height="384" loading="lazy" />
+      <li class="car__item panel" style:--c1={c.colors[0]} style:--c2={c.colors[1]}>
+        <svelte:element this={c.href ? 'a' : 'div'} href={c.href} class="car__link">
+          <img class:class-preview={!c.href} src={c.image} alt="" width="326" height="384" loading="lazy" />
           <div class="car__body">
             <h3>{c.name}</h3>
-            <p>{c.description}</p>
-            <span class="btn btn--ghost car__btn">{labels.view}</span>
+            {#if c.href}
+              <p>{c.description}</p>
+              <span class="btn btn--ghost car__btn">{labels.viewClass}</span>
+            {:else}
+              <ComingSoon label={labels.comingSoon} />
+            {/if}
           </div>
-        </a>
+        </svelte:element>
       </li>
     {/each}
   </ul>
@@ -81,14 +80,15 @@
     text-decoration: none;
   }
   .car__link > img {
+    --preview-blur: 9px;
     width: 73%;
     aspect-ratio: 326/384;
     object-fit: contain;
     margin: 18px auto 0;
-    filter: drop-shadow(0 12px 14px rgb(0 0 0 / 55%));
+    filter: var(--preview-effect,) drop-shadow(0 12px 14px rgb(0 0 0 / 55%));
     transition: transform 0.2s ease;
   }
-  .car__link:hover > img {
+  .car__link[href]:hover > img {
     transform: scale(1.05) translateY(-4px);
   }
   .car__body {

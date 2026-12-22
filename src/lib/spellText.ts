@@ -2,7 +2,7 @@
 // (apps/web/src/features/combat/combatText.ts), driven by the phrase tables in i18n/ui.ts.
 import type { Area, Effect, Spell } from './game';
 import { combat, summons } from './game';
-import { t, type Element, type Lang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
 
@@ -35,7 +35,11 @@ export function effectLines(
 function effectLinesOf(effects: readonly Effect[], caster: readonly Effect[], lang: Lang): string[] {
   const d = t(lang);
   const fx = d.fx;
-  const el = (e?: string) => d.elementsLower[e as Element] ?? e ?? '';
+  const origins: string[] = [];
+  const el = (origin = '') => {
+    if (!origins.includes(origin)) origins.push(origin);
+    return d.damageElements[origins.indexOf(origin)] ?? '';
+  };
   const turns = (n = 1) => d.turns(n);
 
   const own = caster.map((e) => (e.type === 'sacrifice' ? fx.sacrifice(e.percent ?? 0) : (effectLinesOf([e], [], lang)[0] ?? '')));

@@ -8,7 +8,7 @@ export const PLAY_URL = 'https://game.flagrum.online';
 export const REDDIT_URL = 'https://www.reddit.com/r/Flagrum_RPG/';
 
 type Element = 'earth' | 'fire' | 'water' | 'air';
-type Frame = Element | 'heal' | 'support' | 'summon';
+type Frame = 'damage' | 'mixed' | 'heal' | 'support' | 'summon';
 type Stat = 'ap' | 'mp' | 'range' | 'damage' | 'resistance' | 'rebound';
 
 const plural = (lang: Lang, n: number, one: string, many: string) =>
@@ -38,6 +38,7 @@ interface Dict {
     lead: string;
     players: string;
     viewClass: string;
+    comingSoon: string;
     pickNote: string;
     bookTitle: (name: string) => string;
     bookText: string;
@@ -79,7 +80,6 @@ interface Dict {
     sort: string;
     sortOptions: { value: string; label: string }[];
     rankLegend: string;
-    damage: string;
     critical: string;
     otherEffects: string;
     critBase: (pct: number) => string;
@@ -100,7 +100,7 @@ interface Dict {
   };
   footer: { tagline: string; explore: string; follow: string; legal: string };
   elements: Record<Element, string>;
-  elementsLower: Record<Element, string>;
+  damageElements: [string, string];
   turns: (n: number) => string;
   cells: (n: number) => string;
   ap: string;
@@ -146,7 +146,7 @@ const es: Dict = {
     home: 'Flagrum – RPG táctico por turnos en tu navegador',
     homeDesc: 'Elige una de seis clases y desciende desde Nilledem a la Profundidad incolora. Un RPG táctico por turnos para jugar gratis en tu navegador.',
     classes: 'Clases – Flagrum',
-    classesDesc: 'Conoce las seis clases de Flagrum y compara sus hechizos, efectos y niveles de aprendizaje.',
+    classesDesc: 'Descubre las próximas clases de Flagrum y compara los hechizos, efectos y niveles de aprendizaje de las seis disponibles.',
     spells: 'Hechizos – Flagrum',
     spellsDesc: 'Enciclopedia de los 120 hechizos de Flagrum: costes, alcance, efectos y rangos.',
     gear: 'Panoplias – Flagrum',
@@ -169,10 +169,11 @@ const es: Dict = {
     communityCta: 'Ver la comunidad',
   },
   classes: {
-    title: 'Las seis clases',
-    lead: 'Elige según tu estilo de combate. Cada clase tiene 20 hechizos propios, desde trampas e invocaciones hasta escudos y ataques a distancia.',
+    title: 'Clases de Flagrum',
+    lead: 'Cada una de las seis clases disponibles tiene 20 hechizos propios, desde trampas e invocaciones hasta escudos y ataques a distancia.',
     players: 'de los personajes',
     viewClass: 'Ver clase',
+    comingSoon: 'Próximamente',
     pickNote: 'Todos empiezan con las mismas características. Lo que distingue a cada clase son sus hechizos.',
     bookTitle: (name) => `Los hechizos de ${name}`,
     bookText: 'Los aprende al subir de nivel: tres desde el nivel 1 y el último al llegar al 100. Cada nivel da 2 puntos de hechizo para mejorarlos.',
@@ -186,7 +187,7 @@ const es: Dict = {
   },
   spells: {
     title: 'Enciclopedia de hechizos',
-    lead: 'Busca entre 120 hechizos por nombre, clase, tipo o coste.',
+    lead: 'Busca entre 120 hechizos y calcula el daño con las características de tu personaje.',
     search: 'Buscar hechizo…',
     element: 'Tipo',
     all: 'Todos',
@@ -221,15 +222,14 @@ const es: Dict = {
     sort: 'Ordenar',
     sortOptions: [{ value: 'level', label: 'Nivel' }, { value: 'name', label: 'Nombre' }, { value: 'ap', label: 'Coste en PA' }],
     rankLegend: 'Mejora respecto al rango anterior',
-    damage: 'Daños',
-    critical: 'Efectos críticos',
+    critical: 'Efectos críticos de base',
     otherEffects: 'Otros efectos',
     critBase: (pct) => `Probabilidad base de crítico: ${pct} %`,
     rangeDiagram: 'Alcance',
     areaDiagram: 'Zona de efecto',
     noCooldown: 'Sin recarga',
     self: 'Sobre ti',
-    frames: { earth: 'Tierra', fire: 'Fuego', water: 'Agua', air: 'Aire', heal: 'Curación', support: 'Apoyo', summon: 'Invocación' },
+    frames: { damage: 'Daño', mixed: 'Daño mixto', heal: 'Curación', support: 'Apoyo', summon: 'Invocación' },
   },
   community: {
     title: 'Comunidad de Flagrum',
@@ -246,7 +246,7 @@ const es: Dict = {
   },
   footer: { tagline: 'RPG táctico por turnos. Gratis en tu navegador.', explore: 'Explorar', follow: 'Síguenos', legal: 'Flagrum es un proyecto independiente. Todos los derechos reservados.' },
   elements: { earth: 'Tierra', fire: 'Fuego', water: 'Agua', air: 'Aire' },
-  elementsLower: { earth: 'tierra', fire: 'fuego', water: 'agua', air: 'aire' },
+  damageElements: ['del elemento principal', 'del elemento secundario'],
   turns: (n) => plural('es', n, 'turno', 'turnos'),
   cells: (n) => plural('es', n, 'casilla', 'casillas'),
   ap: 'PA',
@@ -308,7 +308,7 @@ const en: Dict = {
     home: 'Flagrum – Turn-based tactical RPG in your browser',
     homeDesc: 'Choose one of six classes and descend from Nilledem into the Colorless Depth. Play this turn-based tactical RPG for free in your browser.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'Meet the six classes of Flagrum and compare their spells, effects and unlock levels.',
+    classesDesc: 'Discover upcoming Flagrum classes and compare spells, effects and unlock levels for the six playable classes.',
     spells: 'Spells – Flagrum',
     spellsDesc: 'Encyclopedia of the 120 spells of Flagrum: costs, range, effects and ranks.',
     gear: 'Sets – Flagrum',
@@ -331,10 +331,11 @@ const en: Dict = {
     communityCta: 'Visit the community',
   },
   classes: {
-    title: 'The six classes',
-    lead: 'Choose your fighting style. Each class has 20 spells of its own, from traps and summons to shields and ranged attacks.',
+    title: 'Flagrum classes',
+    lead: 'Each of the six playable classes has 20 spells of its own, from traps and summons to shields and ranged attacks.',
     players: 'of all characters',
     viewClass: 'View class',
+    comingSoon: 'Coming soon',
     pickNote: 'All characters start with the same stats. Their spells set the classes apart.',
     bookTitle: (name) => `${name} spells`,
     bookText: 'Learned by levelling up: three from level 1 and the last one at level 100. Each level gives 2 spell points to upgrade them.',
@@ -348,7 +349,7 @@ const en: Dict = {
   },
   spells: {
     title: 'Spell encyclopedia',
-    lead: 'The 120 spells of the game. Filter by type or cost and search by name.',
+    lead: 'Explore 120 spells and calculate their damage with your character’s stats.',
     search: 'Search spell…',
     element: 'Type',
     all: 'All',
@@ -383,15 +384,14 @@ const en: Dict = {
     sort: 'Sort',
     sortOptions: [{ value: 'level', label: 'Level' }, { value: 'name', label: 'Name' }, { value: 'ap', label: 'AP cost' }],
     rankLegend: 'Upgrade over the previous rank',
-    damage: 'Damage',
-    critical: 'Critical effects',
+    critical: 'Base critical effects',
     otherEffects: 'Other effects',
     critBase: (pct) => `Base critical chance: ${pct}%`,
     rangeDiagram: 'Range',
     areaDiagram: 'Area of effect',
     noCooldown: 'No cooldown',
     self: 'Self',
-    frames: { earth: 'Earth', fire: 'Fire', water: 'Water', air: 'Air', heal: 'Healing', support: 'Support', summon: 'Summoning' },
+    frames: { damage: 'Damage', mixed: 'Mixed damage', heal: 'Healing', support: 'Support', summon: 'Summoning' },
   },
   community: {
     title: 'The Flagrum community',
@@ -408,7 +408,7 @@ const en: Dict = {
   },
   footer: { tagline: 'Turn-based tactical RPG. Free in your browser.', explore: 'Explore', follow: 'Follow us', legal: 'Flagrum is an independent project. All rights reserved.' },
   elements: { earth: 'Earth', fire: 'Fire', water: 'Water', air: 'Air' },
-  elementsLower: { earth: 'earth', fire: 'fire', water: 'water', air: 'air' },
+  damageElements: ['primary element', 'secondary element'],
   turns: (n) => plural('en', n, 'turn', 'turns'),
   cells: (n) => plural('en', n, 'cell', 'cells'),
   ap: 'AP',
@@ -470,7 +470,7 @@ const pt: Dict = {
     home: 'Flagrum – RPG tático por turnos no seu navegador',
     homeDesc: 'Escolha uma das seis classes e desça de Nilledem à Profundidade Incolor. Jogue este RPG tático por turnos grátis no navegador.',
     classes: 'Classes – Flagrum',
-    classesDesc: 'Conheça as seis classes de Flagrum e compare seus feitiços, efeitos e níveis de aprendizado.',
+    classesDesc: 'Conheça as próximas classes de Flagrum e compare os feitiços, efeitos e níveis de aprendizado das seis disponíveis.',
     spells: 'Feitiços – Flagrum',
     spellsDesc: 'Enciclopédia dos 120 feitiços de Flagrum: custos, alcance, efeitos e ranks.',
     gear: 'Conjuntos – Flagrum',
@@ -493,10 +493,11 @@ const pt: Dict = {
     communityCta: 'Ver a comunidade',
   },
   classes: {
-    title: 'As seis classes',
-    lead: 'Escolha seu estilo de combate. Cada classe tem 20 feitiços próprios, de armadilhas e invocações a escudos e ataques à distância.',
+    title: 'Classes de Flagrum',
+    lead: 'Cada uma das seis classes disponíveis tem 20 feitiços próprios, de armadilhas e invocações a escudos e ataques à distância.',
     players: 'dos personagens',
     viewClass: 'Ver classe',
+    comingSoon: 'Em breve',
     pickNote: 'Todos começam com os mesmos atributos. Os feitiços de cada classe fazem a diferença.',
     bookTitle: (name) => `Os feitiços de ${name}`,
     bookText: 'Ela os aprende ao subir de nível: três desde o nível 1 e o último ao chegar ao 100. Cada nível dá 2 pontos de feitiço para melhorá-los.',
@@ -510,7 +511,7 @@ const pt: Dict = {
   },
   spells: {
     title: 'Enciclopédia de feitiços',
-    lead: 'Os 120 feitiços do jogo. Filtre por tipo ou custo e busque pelo nome.',
+    lead: 'Explore 120 feitiços e calcule o dano com os atributos do seu personagem.',
     search: 'Buscar feitiço…',
     element: 'Tipo',
     all: 'Todos',
@@ -545,15 +546,14 @@ const pt: Dict = {
     sort: 'Ordenar',
     sortOptions: [{ value: 'level', label: 'Nível' }, { value: 'name', label: 'Nome' }, { value: 'ap', label: 'Custo em PA' }],
     rankLegend: 'Melhoria em relação ao rank anterior',
-    damage: 'Danos',
-    critical: 'Efeitos críticos',
+    critical: 'Efeitos críticos de base',
     otherEffects: 'Outros efeitos',
     critBase: (pct) => `Chance base de crítico: ${pct}%`,
     rangeDiagram: 'Alcance',
     areaDiagram: 'Área de efeito',
     noCooldown: 'Sem recarga',
     self: 'Em você',
-    frames: { earth: 'Terra', fire: 'Fogo', water: 'Água', air: 'Ar', heal: 'Cura', support: 'Apoio', summon: 'Invocação' },
+    frames: { damage: 'Dano', mixed: 'Dano misto', heal: 'Cura', support: 'Apoio', summon: 'Invocação' },
   },
   community: {
     title: 'A comunidade de Flagrum',
@@ -570,7 +570,7 @@ const pt: Dict = {
   },
   footer: { tagline: 'RPG tático por turnos. Grátis no navegador.', explore: 'Explorar', follow: 'Siga-nos', legal: 'Flagrum é um projeto independente. Todos os direitos reservados.' },
   elements: { earth: 'Terra', fire: 'Fogo', water: 'Água', air: 'Ar' },
-  elementsLower: { earth: 'terra', fire: 'fogo', water: 'água', air: 'ar' },
+  damageElements: ['elemento principal', 'elemento secundário'],
   turns: (n) => plural('pt', n, 'turno', 'turnos'),
   cells: (n) => plural('pt', n, 'casa', 'casas'),
   ap: 'PA',

@@ -1,11 +1,19 @@
 {
  "combat": {
+  "levelCap": 100,
+  "power": {
+   "from": 20,
+   "to": 100,
+   "big": 6.5,
+   "exponent": 2
+  },
   "critBase": 5,
   "critMultiplierPct": 120
  },
  "classes": [
   {
    "id": "etnarre",
+   "element": "earth",
    "name": {
     "es": "Etnarre",
     "en": "Etnarre",
@@ -101,6 +109,7 @@
   },
   {
    "id": "ikusus",
+   "element": "fire",
    "name": {
     "es": "Ikusus",
     "en": "Ikusus",
@@ -196,6 +205,7 @@
   },
   {
    "id": "nixir",
+   "element": "earth",
    "name": {
     "es": "Nixir",
     "en": "Nixir",
@@ -291,6 +301,7 @@
   },
   {
    "id": "rodarit",
+   "element": "air",
    "name": {
     "es": "Rodarit",
     "en": "Rodarit",
@@ -386,6 +397,7 @@
   },
   {
    "id": "saksiw",
+   "element": "air",
    "name": {
     "es": "Saksiw",
     "en": "Saksiw",
@@ -481,6 +493,7 @@
   },
   {
    "id": "velarios",
+   "element": "water",
    "name": {
     "es": "Velarios",
     "en": "Velarios",
@@ -586,11 +599,11 @@
     "pt": "Arremesso de Adaga"
    },
    "description": {
-    "es": "Lanza una daga al objetivo a distancia. Requiere línea de visión y causa daño de Tierra.",
-    "en": "Throws a dagger at a distant target. Requires line of sight and deals Earth damage.",
-    "pt": "Lança uma adaga no alvo à distância. Exige linha de visão e causa dano de Terra."
+    "es": "Lanza una daga al objetivo a distancia. Requiere línea de visión.",
+    "en": "Throws a dagger at a distant target. Requires line of sight.",
+    "pt": "Lança uma adaga no alvo à distância. Exige linha de visão."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -675,7 +688,7 @@
     "en": "Sets a small trap on a free cell. The first foe to step on it takes damage and is briefly slowed.",
     "pt": "Coloca uma pequena armadilha em uma casa livre. O primeiro rival que pisa nela sofre dano e fica brevemente lento."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 2,
    "range": {
     "min": 1,
@@ -800,7 +813,7 @@
     "en": "Strikes an adjacent enemy and pushes it back. The push distance increases with the spell's rank.",
     "pt": "Golpeia um inimigo adjacente e o empurra. A distância do empurrão aumenta com o grau do feitiço."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -917,7 +930,7 @@
     "en": "Throws a poison-coated dagger in a straight line. It can reach the target even past visual obstacles.",
     "pt": "Lança uma adaga impregnada de veneno em linha reta. Pode atingir o alvo mesmo com obstáculos visuais."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -1160,7 +1173,7 @@
     "en": "Throws two consecutive daggers at an enemy. The second deals more damage if the target already suffers a negative state.",
     "pt": "Lança duas adagas consecutivas contra um inimigo. A segunda causa mais dano se o alvo já sofre um estado negativo."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -1368,7 +1381,7 @@
     "en": "The Etnarre lunges at an enemy and strikes it on arrival.",
     "pt": "O Etnarre se lança contra um inimigo e o golpeia ao chegar."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -1542,7 +1555,7 @@
     "en": "Throws a dagger in a straight line that passes through enemies lined up.",
     "pt": "Lança uma adaga em linha reta que atravessa os inimigos alinhados."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -1716,11 +1729,11 @@
     "pt": "Ninho de Serpentes"
    },
    "description": {
-    "es": "Deja una zona tóxica en el suelo que daña a los enemigos que se quedan en ella.",
-    "en": "Leaves a toxic zone on the ground that damages enemies who stay in it.",
-    "pt": "Deixa uma zona tóxica no chão que causa dano aos inimigos que permanecem nela."
+    "es": "Deja una zona tóxica en el suelo que daña a los enemigos que se quedan en ella. Pega con tus dos mejores elementos.",
+    "en": "Leaves a toxic zone on the ground that damages enemies who stay in it. Strikes with your two best elements.",
+    "pt": "Deixa uma zona tóxica no chão que causa dano aos inimigos que permanecem nela. Bate com seus dois melhores elementos."
    },
-   "frame": "air",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -1749,8 +1762,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 16,
-       "max": 21
+       "min": 10,
+       "max": 13
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 6,
+       "max": 8
       }
      ]
     }
@@ -1770,8 +1789,14 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 17,
-         "max": 22
+         "min": 10,
+         "max": 13
+        },
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 7,
+         "max": 9
         }
        ]
       }
@@ -1790,8 +1815,14 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 17,
-         "max": 22
+         "min": 10,
+         "max": 13
+        },
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 7,
+         "max": 9
         }
        ]
       }
@@ -1810,8 +1841,14 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 19,
-         "max": 24
+         "min": 11,
+         "max": 14
+        },
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 8,
+         "max": 10
         }
        ]
       }
@@ -1836,8 +1873,14 @@
         {
          "type": "damage",
          "element": "air",
-         "min": 21,
-         "max": 26
+         "min": 13,
+         "max": 16
+        },
+        {
+         "type": "damage",
+         "element": "earth",
+         "min": 8,
+         "max": 10
         }
        ]
       }
@@ -1948,11 +1991,11 @@
     "pt": "Leque de Adagas"
    },
    "description": {
-    "es": "Lanza dagas en todas las direcciones alrededor del Etnarre.",
-    "en": "Throws daggers in every direction around the Etnarre.",
-    "pt": "Lança adagas em todas as direções ao redor do Etnarre."
+    "es": "Lanza dagas en todas las direcciones alrededor del Etnarre. Pega con tus dos mejores elementos.",
+    "en": "Throws daggers in every direction around the Etnarre. Strikes with your two best elements.",
+    "pt": "Lança adagas em todas as direções ao redor do Etnarre. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 0,
@@ -1973,8 +2016,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 11,
-     "max": 16
+     "min": 7,
+     "max": 10
+    },
+    {
+     "type": "damage",
+     "element": "air",
+     "min": 4,
+     "max": 6
     },
     {
      "type": "damage",
@@ -1991,8 +2040,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 18
+       "min": 8,
+       "max": 11
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 5,
+       "max": 7
       },
       {
        "type": "damage",
@@ -2012,8 +2067,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 19
+       "min": 8,
+       "max": 11
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
@@ -2029,8 +2090,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 20
+       "min": 9,
+       "max": 12
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
@@ -2046,8 +2113,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 20
+       "min": 9,
+       "max": 12
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
@@ -2063,8 +2136,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 15,
-       "max": 20
+       "min": 9,
+       "max": 12
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
@@ -2184,7 +2263,7 @@
     "en": "Applies a poison that builds up on the target turn after turn.",
     "pt": "Aplica um veneno que se acumula turno a turno no alvo."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -2274,11 +2353,11 @@
     "pt": "Armadilha Explosiva"
    },
    "description": {
-    "es": "Coloca una trampa invisible que detona cuando un enemigo la pisa y daña las casillas cercanas en cruz.",
-    "en": "Sets an invisible trap that detonates when an enemy steps on it and damages the nearby cells in a cross.",
-    "pt": "Coloca uma armadilha invisível que detona quando um inimigo pisa nela e causa dano às casas próximas em cruz."
+    "es": "Coloca una trampa invisible que detona cuando un enemigo la pisa y daña las casillas cercanas en cruz. Pega con tus dos mejores elementos.",
+    "en": "Sets an invisible trap that detonates when an enemy steps on it and damages the nearby cells in a cross. Strikes with your two best elements.",
+    "pt": "Coloca uma armadilha invisível que detona quando um inimigo pisa nela e causa dano às casas próximas em cruz. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -2306,8 +2385,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 17,
-       "max": 22
+       "min": 10,
+       "max": 13
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 7,
+       "max": 9
       }
      ]
     }
@@ -2326,8 +2411,14 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 22,
-         "max": 27
+         "min": 13,
+         "max": 16
+        },
+        {
+         "type": "damage",
+         "element": "air",
+         "min": 9,
+         "max": 11
         }
        ]
       }
@@ -2345,8 +2436,14 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 19,
-         "max": 24
+         "min": 11,
+         "max": 14
+        },
+        {
+         "type": "damage",
+         "element": "air",
+         "min": 8,
+         "max": 10
         }
        ]
       }
@@ -2364,8 +2461,14 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 21,
-         "max": 26
+         "min": 13,
+         "max": 16
+        },
+        {
+         "type": "damage",
+         "element": "air",
+         "min": 8,
+         "max": 10
         }
        ]
       }
@@ -2389,8 +2492,14 @@
         {
          "type": "damage",
          "element": "earth",
-         "min": 24,
-         "max": 29
+         "min": 14,
+         "max": 17
+        },
+        {
+         "type": "damage",
+         "element": "air",
+         "min": 10,
+         "max": 12
         }
        ]
       }
@@ -2541,11 +2650,11 @@
     "pt": "Punhalada Traiçoeira"
    },
    "description": {
-    "es": "Una puñalada brutal a un enemigo adyacente, con daño de Tierra y Aire.",
-    "en": "A brutal stab at an adjacent enemy, dealing Earth and Air damage.",
-    "pt": "Uma punhalada brutal em um inimigo adjacente, com dano de Terra e Ar."
+    "es": "Una puñalada brutal a un enemigo adyacente. Pega con tus dos mejores elementos.",
+    "en": "A brutal stab at an adjacent enemy. Strikes with your two best elements.",
+    "pt": "Uma punhalada brutal em um inimigo adjacente. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -2821,7 +2930,7 @@
     "en": "Strikes with a reinforced tool, effective against protections.",
     "pt": "Golpeia com uma ferramenta reforçada, eficaz contra proteções."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -2950,7 +3059,7 @@
     "en": "Releases a jet of pressurized steam.",
     "pt": "Expele um jato de vapor pressurizado."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -3209,7 +3318,7 @@
     "en": "Fires a bolt that pins the enemy to the ground.",
     "pt": "Dispara um pino que prende o inimigo ao terreno."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -3472,7 +3581,7 @@
     "en": "Fires a harpoon that drags the enemy toward the Ikusus.",
     "pt": "Dispara um arpão que arrasta o inimigo até o Ikusus."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -3581,7 +3690,7 @@
     "en": "Burns the enemies right in front with a short flame.",
     "pt": "Queima os inimigos logo à frente com uma chama curta."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -3799,7 +3908,7 @@
     "en": "Throws a grenade that bursts in a small area.",
     "pt": "Lança uma granada que explode em uma área pequena."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -3962,11 +4071,11 @@
     "pt": "Golpe Hidráulico"
    },
    "description": {
-    "es": "Golpea con un pistón que aprovecha el blindaje activo.",
-    "en": "Strikes with a piston that draws on the active plating.",
-    "pt": "Golpeia com um pistão que aproveita a blindagem ativa."
+    "es": "Golpea con un pistón que aprovecha el blindaje activo. Pega con tus dos mejores elementos.",
+    "en": "Strikes with a piston that draws on the active plating. Strikes with your two best elements.",
+    "pt": "Golpeia com um pistão que aproveita a blindagem ativa. Bate com seus dois melhores elementos."
    },
-   "frame": "water",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -3987,8 +4096,14 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 19,
-     "max": 24
+     "min": 11,
+     "max": 14
+    },
+    {
+     "type": "damage",
+     "element": "fire",
+     "min": 8,
+     "max": 10
     },
     {
      "type": "push",
@@ -4002,8 +4117,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 21,
-       "max": 26
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 8,
+       "max": 10
       },
       {
        "type": "push",
@@ -4016,8 +4137,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 22,
-       "max": 26
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 9,
+       "max": 10
       },
       {
        "type": "push",
@@ -4030,8 +4157,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 23,
-       "max": 28
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 9,
+       "max": 11
       },
       {
        "type": "push",
@@ -4044,8 +4177,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "push",
@@ -4058,8 +4197,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 26,
-       "max": 31
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "push",
@@ -4168,11 +4313,11 @@
     "pt": "Descarga em Cadeia"
    },
    "description": {
-    "es": "Libera una descarga que salta entre enemigos cercanos.",
-    "en": "Releases a discharge that jumps between nearby enemies.",
-    "pt": "Libera uma descarga que salta entre inimigos próximos."
+    "es": "Libera una descarga que salta entre enemigos cercanos. Pega con tus dos mejores elementos.",
+    "en": "Releases a discharge that jumps between nearby enemies. Strikes with your two best elements.",
+    "pt": "Libera uma descarga que salta entre inimigos próximos. Bate com seus dois melhores elementos."
    },
-   "frame": "fire",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 1,
@@ -4193,8 +4338,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 21,
-     "max": 26
+     "min": 13,
+     "max": 16
+    },
+    {
+     "type": "damage",
+     "element": "water",
+     "min": 8,
+     "max": 10
     }
    ],
    "casterEffects": [],
@@ -4204,8 +4355,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -4220,8 +4377,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -4237,8 +4400,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 11,
+       "max": 13
       }
      ]
     }
@@ -4549,11 +4718,11 @@
     "pt": "Punho de Titã"
    },
    "description": {
-    "es": "Golpea con un puño mecánico capaz de lanzar por los aires al enemigo.",
-    "en": "Strikes with a mechanical fist that can send the enemy flying.",
-    "pt": "Golpeia com um punho mecânico capaz de arremessar o inimigo pelos ares."
+    "es": "Golpea con un puño mecánico capaz de lanzar por los aires al enemigo. Pega con tus dos mejores elementos.",
+    "en": "Strikes with a mechanical fist that can send the enemy flying. Strikes with your two best elements.",
+    "pt": "Golpeia com um punho mecânico capaz de arremessar o inimigo pelos ares. Bate com seus dois melhores elementos."
    },
-   "frame": "water",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -4574,8 +4743,14 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 22,
-     "max": 27
+     "min": 13,
+     "max": 16
+    },
+    {
+     "type": "damage",
+     "element": "fire",
+     "min": 9,
+     "max": 11
     },
     {
      "type": "push",
@@ -4589,8 +4764,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "push",
@@ -4603,8 +4784,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "push",
@@ -4617,8 +4804,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 26,
-       "max": 31
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "push",
@@ -4631,8 +4824,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 27,
-       "max": 31
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 11,
+       "max": 12
       },
       {
        "type": "push",
@@ -4645,8 +4844,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 30,
-       "max": 34
+       "min": 18,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 12,
+       "max": 14
       },
       {
        "type": "push",
@@ -4972,7 +5177,7 @@
     "en": "A dark whisper unsettles the target and hampers its movement.",
     "pt": "Um sussurro sombrio inquieta o alvo e atrapalha seu movimento."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -5175,7 +5380,7 @@
     "en": "Makes stone thorns sprout beneath an enemy's feet.",
     "pt": "Faz brotar espinhos de pedra sob os pés de um inimigo."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -5260,7 +5465,7 @@
     "en": "Hurls a cursed ember at an enemy.",
     "pt": "Lança uma brasa maldita contra um inimigo."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -5519,7 +5724,7 @@
     "en": "Fixes its gaze on an enemy and slowly consumes it.",
     "pt": "Fixa o olhar em um inimigo e o consome lentamente."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -5613,7 +5818,7 @@
     "en": "Chains an enemy with shackles that punish it if it moves.",
     "pt": "Acorrenta um inimigo com grilhões que o punem se ele se mover."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -5727,7 +5932,7 @@
     "en": "Any healing the marked target receives comes at a price.",
     "pt": "Toda cura que o alvo marcado receber tem um preço."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -5940,7 +6145,7 @@
     "en": "Makes the target's curses resonate to damage it.",
     "pt": "Faz ressoar as maldições do alvo para causar dano a ele."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -6029,7 +6234,7 @@
     "en": "Opens a fissure that damages enemies.",
     "pt": "Abre uma fissura que causa dano aos inimigos."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -6227,7 +6432,7 @@
     "en": "Punishes the enemy's activity turn after turn.",
     "pt": "Pune a atividade do inimigo turno a turno."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -6390,11 +6595,11 @@
     "pt": "Combustão da Alma"
    },
    "description": {
-    "es": "Prende fuego a las maldiciones que pesan sobre el objetivo.",
-    "en": "Sets fire to the curses weighing on the target.",
-    "pt": "Ateia fogo às maldições que pesam sobre o alvo."
+    "es": "Prende fuego a las maldiciones que pesan sobre el objetivo. Pega con tus dos mejores elementos.",
+    "en": "Sets fire to the curses weighing on the target. Strikes with your two best elements.",
+    "pt": "Ateia fogo às maldições que pesam sobre o alvo. Bate com seus dois melhores elementos."
    },
-   "frame": "fire",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -6415,8 +6620,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 21,
-     "max": 26
+     "min": 13,
+     "max": 16
+    },
+    {
+     "type": "damage",
+     "element": "earth",
+     "min": 8,
+     "max": 10
     }
    ],
    "casterEffects": [],
@@ -6426,8 +6637,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -6436,8 +6653,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -6446,8 +6669,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 26,
-       "max": 31
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -6462,8 +6691,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 29,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 12,
+       "max": 13
       }
      ]
     }
@@ -6571,11 +6806,11 @@
     "pt": "Sepulcro"
    },
    "description": {
-    "es": "Encierra al objetivo en un sepulcro de piedra que lo aplasta y lo retiene.",
-    "en": "Encloses the target in a stone sepulcher that crushes and holds it.",
-    "pt": "Encerra o alvo em um sepulcro de pedra que o esmaga e o retém."
+    "es": "Encierra al objetivo en un sepulcro de piedra que lo aplasta y lo retiene. Pega con tus dos mejores elementos.",
+    "en": "Encloses the target in a stone sepulcher that crushes and holds it. Strikes with your two best elements.",
+    "pt": "Encerra o alvo em um sepulcro de pedra que o esmaga e o retém. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 2,
@@ -6596,8 +6831,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 26,
-     "max": 31
+     "min": 16,
+     "max": 19
+    },
+    {
+     "type": "damage",
+     "element": "fire",
+     "min": 10,
+     "max": 12
     },
     {
      "type": "condition",
@@ -6612,8 +6853,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 11,
+       "max": 13
       },
       {
        "type": "condition",
@@ -6627,8 +6874,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 11,
+       "max": 13
       },
       {
        "type": "condition",
@@ -6647,8 +6900,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 31,
-       "max": 36
+       "min": 19,
+       "max": 22
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 12,
+       "max": 14
       },
       {
        "type": "condition",
@@ -6674,8 +6933,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 34,
-       "max": 39
+       "min": 20,
+       "max": 23
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 14,
+       "max": 16
       },
       {
        "type": "condition",
@@ -6871,11 +7136,11 @@
     "pt": "Destino Partido"
    },
    "description": {
-    "es": "Rompe el destino de un enemigo en un estallido final.",
-    "en": "Shatters an enemy's fate in a final burst.",
-    "pt": "Rompe o destino de um inimigo em uma explosão final."
+    "es": "Rompe el destino de un enemigo en un estallido final. Pega con tus dos mejores elementos.",
+    "en": "Shatters an enemy's fate in a final burst. Strikes with your two best elements.",
+    "pt": "Rompe o destino de um inimigo em uma explosão final. Bate com seus dois melhores elementos."
    },
-   "frame": "fire",
+   "frame": "mixed",
    "apCost": 6,
    "range": {
     "min": 2,
@@ -6901,7 +7166,7 @@
     },
     {
      "type": "damage",
-     "element": "fire",
+     "element": "earth",
      "min": 16,
      "max": 21
     }
@@ -6918,7 +7183,7 @@
       },
       {
        "type": "damage",
-       "element": "fire",
+       "element": "earth",
        "min": 17,
        "max": 22
       }
@@ -6934,7 +7199,7 @@
       },
       {
        "type": "damage",
-       "element": "fire",
+       "element": "earth",
        "min": 20,
        "max": 24
       }
@@ -6950,7 +7215,7 @@
       },
       {
        "type": "damage",
-       "element": "fire",
+       "element": "earth",
        "min": 21,
        "max": 26
       }
@@ -6973,7 +7238,7 @@
       },
       {
        "type": "damage",
-       "element": "fire",
+       "element": "earth",
        "min": 24,
        "max": 29
       }
@@ -6995,7 +7260,7 @@
     "en": "Fires a fast-moving technomagical projectile.",
     "pt": "Dispara um projétil tecnomágico de trajetória rápida."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -7080,7 +7345,7 @@
     "en": "A focused charge pierces part of the target's armor.",
     "pt": "Uma carga concentrada perfura parte da armadura do alvo."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -7165,7 +7430,7 @@
     "en": "Releases a point-blank discharge that drives the enemy away.",
     "pt": "Libera uma descarga à queima-roupa que afasta o inimigo."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -7466,7 +7731,7 @@
     "en": "A slow, precise shot that punishes positioning mistakes.",
     "pt": "Um disparo lento e preciso que pune os erros de posicionamento."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 3,
@@ -7555,7 +7820,7 @@
     "en": "Fires a jet that passes through enemies lined up.",
     "pt": "Dispara um jato que atravessa os inimigos alinhados."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -7748,7 +8013,7 @@
     "en": "Fires three consecutive projectiles at the same target.",
     "pt": "Dispara três projéteis consecutivos contra o mesmo alvo."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -7897,7 +8162,7 @@
     "en": "Installs a mine that releases a discharge when it detects enemy movement.",
     "pt": "Instala uma mina que libera uma descarga ao detectar movimento inimigo."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -8031,7 +8296,7 @@
     "en": "Draws energy from the target.",
     "pt": "Extrai energia do alvo."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -8246,11 +8511,11 @@
     "pt": "Rebote Prismático"
    },
    "description": {
-    "es": "Un proyectil refractado golpea varios objetivos en secuencia.",
-    "en": "A refracted projectile strikes several targets in sequence.",
-    "pt": "Um projétil refratado atinge vários alvos em sequência."
+    "es": "Un proyectil refractado golpea varios objetivos en secuencia. Pega con tus dos mejores elementos.",
+    "en": "A refracted projectile strikes several targets in sequence. Strikes with your two best elements.",
+    "pt": "Um projétil refratado atinge vários alvos em sequência. Bate com seus dois melhores elementos."
    },
-   "frame": "air",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -8271,8 +8536,14 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 15,
-     "max": 20
+     "min": 9,
+     "max": 12
+    },
+    {
+     "type": "damage",
+     "element": "water",
+     "min": 6,
+     "max": 8
     }
    ],
    "casterEffects": [],
@@ -8282,8 +8553,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 17,
-       "max": 22
+       "min": 10,
+       "max": 13
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 7,
+       "max": 9
       }
      ]
     },
@@ -8298,8 +8575,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 19,
-       "max": 24
+       "min": 11,
+       "max": 14
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 8,
+       "max": 10
       }
      ]
     },
@@ -8314,8 +8597,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 21,
-       "max": 26
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 8,
+       "max": 10
       }
      ]
     }
@@ -8416,7 +8705,7 @@
     "en": "Implants a volatile core that detonates after a short delay.",
     "pt": "Implanta um núcleo volátil que detona após uma breve demora."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 2,
@@ -8619,11 +8908,11 @@
     "pt": "Canhão de Trilho"
    },
    "description": {
-    "es": "Un disparo de muy largo alcance.",
-    "en": "A very long-range shot.",
-    "pt": "Um disparo de alcance muito longo."
+    "es": "Un disparo de muy largo alcance. Pega con tus dos mejores elementos.",
+    "en": "A very long-range shot. Strikes with your two best elements.",
+    "pt": "Um disparo de alcance muito longo. Bate com seus dois melhores elementos."
    },
-   "frame": "air",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 4,
@@ -8644,8 +8933,14 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 30,
-     "max": 35
+     "min": 18,
+     "max": 21
+    },
+    {
+     "type": "damage",
+     "element": "water",
+     "min": 12,
+     "max": 14
     }
    ],
    "casterEffects": [],
@@ -8655,8 +8950,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 33,
-       "max": 38
+       "min": 20,
+       "max": 23
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 13,
+       "max": 15
       }
      ]
     },
@@ -8671,8 +8972,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 36,
-       "max": 41
+       "min": 22,
+       "max": 25
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 14,
+       "max": 16
       }
      ]
     },
@@ -8688,8 +8995,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 39,
-       "max": 44
+       "min": 23,
+       "max": 26
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 16,
+       "max": 18
       }
      ]
     }
@@ -8709,7 +9022,7 @@
     "en": "Calculates and fires a lethal shot at a weakened target.",
     "pt": "Calcula e executa um disparo letal contra um alvo enfraquecido."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 5,
    "range": {
     "min": 2,
@@ -8795,11 +9108,11 @@
     "pt": "Colapso Criogênico"
    },
    "description": {
-    "es": "Congela de golpe el éter que rodea al objetivo.",
-    "en": "Instantly freezes the aether surrounding the target.",
-    "pt": "Congela de uma só vez o éter ao redor do alvo."
+    "es": "Congela de golpe el éter que rodea al objetivo. Pega con tus dos mejores elementos.",
+    "en": "Instantly freezes the aether surrounding the target. Strikes with your two best elements.",
+    "pt": "Congela de uma só vez o éter ao redor do alvo. Bate com seus dois melhores elementos."
    },
-   "frame": "water",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 2,
@@ -8820,8 +9133,14 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 26,
-     "max": 31
+     "min": 16,
+     "max": 19
+    },
+    {
+     "type": "damage",
+     "element": "air",
+     "min": 10,
+     "max": 12
     },
     {
      "type": "reduce",
@@ -8836,8 +9155,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 11,
+       "max": 13
       },
       {
        "type": "reduce",
@@ -8851,8 +9176,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 11,
+       "max": 13
       },
       {
        "type": "reduce",
@@ -8871,8 +9202,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 31,
-       "max": 36
+       "min": 19,
+       "max": 22
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 12,
+       "max": 14
       },
       {
        "type": "reduce",
@@ -8898,8 +9235,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 34,
-       "max": 39
+       "min": 20,
+       "max": 23
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 14,
+       "max": 16
       },
       {
        "type": "reduce",
@@ -8925,11 +9268,11 @@
     "pt": "Singularidade de Éter"
    },
    "description": {
-    "es": "Desata un núcleo de energía que estalla sobre los enemigos.",
-    "en": "Unleashes an energy core that bursts over the enemies.",
-    "pt": "Libera um núcleo de energia que explode sobre os inimigos."
+    "es": "Desata un núcleo de energía que estalla sobre los enemigos. Pega con tus dos mejores elementos.",
+    "en": "Unleashes an energy core that bursts over the enemies. Strikes with your two best elements.",
+    "pt": "Libera um núcleo de energia que explode sobre os inimigos. Bate com seus dois melhores elementos."
    },
-   "frame": "water",
+   "frame": "mixed",
    "apCost": 6,
    "range": {
     "min": 2,
@@ -8950,8 +9293,14 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 33,
-     "max": 38
+     "min": 20,
+     "max": 23
+    },
+    {
+     "type": "damage",
+     "element": "air",
+     "min": 13,
+     "max": 15
     }
    ],
    "casterEffects": [],
@@ -8961,8 +9310,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 37,
-       "max": 42
+       "min": 22,
+       "max": 25
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
+       "max": 17
       }
      ]
     },
@@ -8971,8 +9326,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 38,
-       "max": 43
+       "min": 23,
+       "max": 26
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
+       "max": 17
       }
      ]
     },
@@ -8981,8 +9342,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 41,
-       "max": 46
+       "min": 25,
+       "max": 28
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 16,
+       "max": 18
       }
      ]
     },
@@ -8998,8 +9365,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 44,
-       "max": 49
+       "min": 26,
+       "max": 29
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 18,
+       "max": 20
       }
      ]
     }
@@ -9180,18 +9553,18 @@
     "pt": "Chicote Ígneo"
    },
    "description": {
-    "es": "Azota a un enemigo cercano con un látigo de fuego.",
-    "en": "Lashes a nearby enemy with a whip of fire.",
-    "pt": "Açoita um inimigo próximo com um chicote de fogo."
+    "es": "Azota a un enemigo en línea recta con un látigo de fuego y lo atrae una casilla.",
+    "en": "Lashes an enemy in a straight line with a whip of fire and pulls them one cell closer.",
+    "pt": "Açoita um inimigo em linha reta com um chicote de fogo e o puxa uma casa para perto."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
     "max": 3
    },
    "lineOfSight": true,
-   "cast": "any",
+   "cast": "line",
    "perTarget": null,
    "target": "fighter",
    "area": {
@@ -9285,7 +9658,7 @@
     "en": "A whistle marks prey for the Saksiw's creatures.",
     "pt": "Um assobio aponta uma presa para as criaturas do Saksiw."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 2,
    "range": {
     "min": 1,
@@ -9486,7 +9859,7 @@
     "en": "Launches a gust of sharp feathers at a distant enemy.",
     "pt": "Lança uma rajada de penas afiadas contra um inimigo distante."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -9575,7 +9948,7 @@
     "en": "Lets out a burning howl that scorches nearby enemies.",
     "pt": "Solta um uivo ardente que queima os inimigos próximos."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 0,
@@ -9929,7 +10302,7 @@
     "en": "Sends a swarm that poisons the target for several turns.",
     "pt": "Envia um enxame que envenena o alvo por vários turnos."
    },
-   "frame": "air",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -10023,7 +10396,7 @@
     "en": "Attacks an enemy at the same time as the creatures surrounding it.",
     "pt": "Ataca um inimigo ao mesmo tempo que as criaturas ao redor dele."
    },
-   "frame": "fire",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -10216,11 +10589,11 @@
     "pt": "Debandada"
    },
    "description": {
-    "es": "Convoca una estampida que arrolla a los enemigos situados en línea.",
-    "en": "Calls forth a stampede that tramples the enemies in a line.",
-    "pt": "Convoca uma debandada que atropela os inimigos em linha."
+    "es": "Convoca una estampida que arrolla a los enemigos situados en línea. Pega con tus dos mejores elementos.",
+    "en": "Calls forth a stampede that tramples the enemies in a line. Strikes with your two best elements.",
+    "pt": "Convoca uma debandada que atropela os inimigos em linha. Bate com seus dois melhores elementos."
    },
-   "frame": "fire",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 1,
@@ -10241,8 +10614,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 18,
-     "max": 23
+     "min": 11,
+     "max": 14
+    },
+    {
+     "type": "damage",
+     "element": "air",
+     "min": 7,
+     "max": 9
     },
     {
      "type": "reduce",
@@ -10257,8 +10636,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 20,
-       "max": 25
+       "min": 12,
+       "max": 15
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 8,
+       "max": 10
       },
       {
        "type": "reduce",
@@ -10278,8 +10663,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 22,
-       "max": 27
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 9,
+       "max": 11
       },
       {
        "type": "reduce",
@@ -10300,8 +10691,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "reduce",
@@ -10399,11 +10796,11 @@
     "pt": "Garrada Vital"
    },
    "description": {
-    "es": "Arranca energía vital de un enemigo.",
-    "en": "Tears life energy from an enemy.",
-    "pt": "Arranca energia vital de um inimigo."
+    "es": "Arranca energía vital de un enemigo. Pega con tus dos mejores elementos.",
+    "en": "Tears life energy from an enemy. Strikes with your two best elements.",
+    "pt": "Arranca energia vital de um inimigo. Bate com seus dois melhores elementos."
    },
-   "frame": "air",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -10424,8 +10821,14 @@
     {
      "type": "damage",
      "element": "air",
-     "min": 20,
-     "max": 25
+     "min": 12,
+     "max": 15
+    },
+    {
+     "type": "damage",
+     "element": "fire",
+     "min": 8,
+     "max": 10
     }
    ],
    "casterEffects": [],
@@ -10435,8 +10838,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 22,
-       "max": 27
+       "min": 13,
+       "max": 16
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 9,
+       "max": 11
       }
      ]
     },
@@ -10445,8 +10854,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 23,
-       "max": 28
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 9,
+       "max": 11
       }
      ]
     },
@@ -10455,8 +10870,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -10471,8 +10892,14 @@
       {
        "type": "damage",
        "element": "air",
-       "min": 27,
-       "max": 32
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "fire",
+       "min": 11,
+       "max": 13
       }
      ]
     }
@@ -10652,11 +11079,11 @@
     "pt": "Fúria do Alfa"
    },
    "description": {
-    "es": "Ataca como líder de la manada.",
-    "en": "Attacks as the leader of the pack.",
-    "pt": "Ataca como líder da matilha."
+    "es": "Ataca como líder de la manada. Pega con tus dos mejores elementos.",
+    "en": "Attacks as the leader of the pack. Strikes with your two best elements.",
+    "pt": "Ataca como líder da matilha. Bate com seus dois melhores elementos."
    },
-   "frame": "fire",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 1,
@@ -10677,8 +11104,14 @@
     {
      "type": "damage",
      "element": "fire",
-     "min": 31,
-     "max": 36
+     "min": 19,
+     "max": 22
+    },
+    {
+     "type": "damage",
+     "element": "air",
+     "min": 12,
+     "max": 14
     }
    ],
    "casterEffects": [],
@@ -10688,8 +11121,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 34,
-       "max": 39
+       "min": 20,
+       "max": 23
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 14,
+       "max": 16
       }
      ]
     },
@@ -10698,8 +11137,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 36,
-       "max": 41
+       "min": 22,
+       "max": 25
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 14,
+       "max": 16
       }
      ]
     },
@@ -10708,8 +11153,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 38,
-       "max": 43
+       "min": 23,
+       "max": 26
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 15,
+       "max": 17
       }
      ]
     },
@@ -10725,8 +11176,14 @@
       {
        "type": "damage",
        "element": "fire",
-       "min": 41,
-       "max": 46
+       "min": 25,
+       "max": 28
+      },
+      {
+       "type": "damage",
+       "element": "air",
+       "min": 16,
+       "max": 18
       }
      ]
     }
@@ -10828,7 +11285,7 @@
     "en": "Strikes a nearby enemy with the shield, steals its life and drains its movement.",
     "pt": "Golpeia com o escudo um inimigo próximo, rouba sua vida e lhe tira movimento."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -11040,7 +11497,7 @@
     "en": "Delivers a water-charged slash to an adjacent enemy.",
     "pt": "Desfere um talho carregado de água em um inimigo adjacente."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -11231,7 +11688,7 @@
     "en": "Hurls the lance at a distant enemy.",
     "pt": "Arremessa a lança contra um inimigo distante."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 2,
@@ -11405,7 +11862,7 @@
     "en": "Sends out a wave that strikes the enemies in a line in front of the Velario.",
     "pt": "Projeta uma onda que atinge os inimigos em linha à frente do Velario."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -11595,7 +12052,7 @@
     "en": "Rushes an enemy and strikes it with the shield, knocking it back farther the higher the rank.",
     "pt": "Lança-se contra um inimigo e o golpeia com o escudo, empurrando-o cada vez mais longe."
    },
-   "frame": "earth",
+   "frame": "damage",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -11798,7 +12255,7 @@
     "en": "Punishes the enemy that dared to attack an ally.",
     "pt": "Castiga o inimigo que ousou atacar um aliado."
    },
-   "frame": "water",
+   "frame": "damage",
    "apCost": 3,
    "range": {
     "min": 1,
@@ -12070,11 +12527,11 @@
     "pt": "Varredura de Escudo"
    },
    "description": {
-    "es": "Gira sobre sí mismo y golpea a todos los enemigos adyacentes.",
-    "en": "Spins around and strikes all adjacent enemies.",
-    "pt": "Gira sobre si mesmo e golpeia todos os inimigos adjacentes."
+    "es": "Gira sobre sí mismo y golpea a todos los enemigos adyacentes. Pega con tus dos mejores elementos.",
+    "en": "Spins around and strikes all adjacent enemies. Strikes with your two best elements.",
+    "pt": "Gira sobre si mesmo e golpeia todos os inimigos adjacentes. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 0,
@@ -12095,8 +12552,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 11,
-     "max": 14
+     "min": 7,
+     "max": 8
+    },
+    {
+     "type": "damage",
+     "element": "water",
+     "min": 4,
+     "max": 6
     },
     {
      "type": "damage",
@@ -12117,8 +12580,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 16
+       "min": 7,
+       "max": 10
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 4,
+       "max": 6
       },
       {
        "type": "damage",
@@ -12138,35 +12607,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 11,
-       "max": 16
+       "min": 7,
+       "max": 10
       },
       {
        "type": "damage",
-       "element": "earth",
-       "min": 5,
-       "max": 7,
-       "lifeSteal": true
-      },
-      {
-       "type": "push",
-       "cells": 1
-      },
-      {
-       "type": "buff",
-       "stat": "damage",
-       "amount": -10,
-       "turns": 1
-      }
-     ]
-    },
-    {
-     "effects": [
-      {
-       "type": "damage",
-       "element": "earth",
-       "min": 13,
-       "max": 16
+       "element": "water",
+       "min": 4,
+       "max": 6
       },
       {
        "type": "damage",
@@ -12192,8 +12640,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 13,
-       "max": 17
+       "min": 8,
+       "max": 10
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 5,
+       "max": 6
       },
       {
        "type": "damage",
@@ -12219,8 +12673,47 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 14,
-       "max": 19
+       "min": 8,
+       "max": 10
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 5,
+       "max": 7
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 5,
+       "max": 7,
+       "lifeSteal": true
+      },
+      {
+       "type": "push",
+       "cells": 1
+      },
+      {
+       "type": "buff",
+       "stat": "damage",
+       "amount": -10,
+       "turns": 1
+      }
+     ]
+    },
+    {
+     "effects": [
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 8,
+       "max": 11
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 6,
+       "max": 8
       },
       {
        "type": "damage",
@@ -12322,11 +12815,11 @@
     "pt": "Torrente Purificadora"
    },
    "description": {
-    "es": "Lanza un torrente a presión contra un enemigo.",
-    "en": "Launches a high-pressure torrent at an enemy.",
-    "pt": "Lança uma torrente pressurizada contra um inimigo."
+    "es": "Lanza un torrente a presión contra un enemigo. Pega con tus dos mejores elementos.",
+    "en": "Launches a high-pressure torrent at an enemy. Strikes with your two best elements.",
+    "pt": "Lança uma torrente pressurizada contra um inimigo. Bate com seus dois melhores elementos."
    },
-   "frame": "water",
+   "frame": "mixed",
    "apCost": 4,
    "range": {
     "min": 1,
@@ -12347,8 +12840,14 @@
     {
      "type": "damage",
      "element": "water",
-     "min": 21,
-     "max": 26
+     "min": 13,
+     "max": 16
+    },
+    {
+     "type": "damage",
+     "element": "earth",
+     "min": 8,
+     "max": 10
     }
    ],
    "casterEffects": [],
@@ -12358,8 +12857,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 23,
-       "max": 28
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 9,
+       "max": 11
       }
      ]
     },
@@ -12368,8 +12873,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -12378,8 +12889,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 26,
-       "max": 31
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 10,
+       "max": 12
       }
      ]
     },
@@ -12394,8 +12911,14 @@
       {
        "type": "damage",
        "element": "water",
-       "min": 28,
-       "max": 33
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "earth",
+       "min": 11,
+       "max": 13
       }
      ]
     }
@@ -12571,11 +13094,11 @@
     "pt": "Sentença do Baluarte"
    },
    "description": {
-    "es": "Descarga sobre un enemigo adyacente todo el castigo soportado.",
-    "en": "Unleashes all the punishment endured on an adjacent enemy.",
-    "pt": "Descarrega sobre um inimigo adjacente todo o castigo suportado."
+    "es": "Descarga sobre un enemigo adyacente todo el castigo soportado. Pega con tus dos mejores elementos.",
+    "en": "Unleashes all the punishment endured on an adjacent enemy. Strikes with your two best elements.",
+    "pt": "Descarrega sobre um inimigo adjacente todo o castigo suportado. Bate com seus dois melhores elementos."
    },
-   "frame": "earth",
+   "frame": "mixed",
    "apCost": 5,
    "range": {
     "min": 1,
@@ -12596,8 +13119,14 @@
     {
      "type": "damage",
      "element": "earth",
-     "min": 22,
-     "max": 27
+     "min": 13,
+     "max": 16
+    },
+    {
+     "type": "damage",
+     "element": "water",
+     "min": 9,
+     "max": 11
     },
     {
      "type": "damage",
@@ -12614,8 +13143,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 24,
-       "max": 29
+       "min": 14,
+       "max": 17
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "damage",
@@ -12631,8 +13166,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "damage",
@@ -12648,8 +13189,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 25,
-       "max": 30
+       "min": 15,
+       "max": 18
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 10,
+       "max": 12
       },
       {
        "type": "damage",
@@ -12665,8 +13212,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 27,
-       "max": 32
+       "min": 16,
+       "max": 19
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 11,
+       "max": 13
       },
       {
        "type": "damage",
@@ -12683,8 +13236,14 @@
       {
        "type": "damage",
        "element": "earth",
-       "min": 29,
-       "max": 34
+       "min": 17,
+       "max": 20
+      },
+      {
+       "type": "damage",
+       "element": "water",
+       "min": 12,
+       "max": 14
       },
       {
        "type": "damage",

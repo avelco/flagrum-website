@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ClassCard from '../components/ClassCard.astro';
 import { t, type Lang } from '../i18n/ui';
-import { classes } from '../lib/game';
+import { classCards } from '../lib/classCards';
 import { getStats } from '../lib/stats';
 
 interface Props {
@@ -22,7 +22,9 @@ const stats = await getStats();
   </section>
   <section class="section section--tight">
     <div class="wrap class-grid">
-      {classes.map((c) => <ClassCard lang={lang} id={c.id} pct={stats ? (stats.byClass[c.id] ?? 0) : undefined} />)}
+      {classCards(lang).map((item) => (
+        <ClassCard lang={lang} item={item} pct={item.href && stats ? (stats.byClass[item.id] ?? 0) : undefined} />
+      ))}
     </div>
   </section>
 </Base>

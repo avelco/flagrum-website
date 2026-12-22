@@ -1,25 +1,24 @@
 ---
-import { href } from '../i18n/routes';
-import { ACCENT } from '../data/classMeta';
+import ComingSoon from './ComingSoon.svelte';
 import { t, type Lang } from '../i18n/ui';
-import { getClass } from '../lib/game';
+import type { ClassCardItem } from '../lib/classCards';
 
 interface Props {
   lang: Lang;
-  id: string;
+  item: ClassCardItem;
   pct?: number | undefined;
 }
-const { lang, id, pct } = Astro.props;
+const { lang, item, pct } = Astro.props;
 const d = t(lang);
-const cls = getClass(id)!;
-const [c1, c2] = ACCENT[id]!;
+const [c1, c2] = item.colors;
+const Tag = item.href ? 'a' : 'article';
 ---
 
-<a class="class-card panel" href={href(lang, 'class', id)} style={`--c1:${c1};--c2:${c2}`}>
-  <img src={`/game/classes/${id}.webp`} alt="" width="326" height="384" loading="lazy" />
+<Tag class="class-card panel" href={item.href} style={`--c1:${c1};--c2:${c2}`}>
+  <img class:list={{ 'class-preview': !item.href }} src={item.image} alt="" width="326" height="384" loading="lazy" />
   <div>
-    <h3>{cls.name[lang]}</h3>
-    <p>{cls.description[lang]}</p>
+    <h3>{item.name}</h3>
+    {item.href ? <p>{item.description}</p> : <ComingSoon label={d.classes.comingSoon} />}
     {pct !== undefined && <div class="class-card__pct">{pct}% {d.classes.players}</div>}
   </div>
-</a>
+</Tag>

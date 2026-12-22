@@ -547,13 +547,19 @@ main {
   height: 30px;
   filter: drop-shadow(0 2px 2px rgb(0 0 0 / 50%));
 }
+/* Upcoming classes use only the low-resolution previews in public/upcoming. */
+.class-preview {
+  --preview-effect: blur(var(--preview-blur, 6.5px)) saturate(1.25);
+  opacity: 0.9;
+}
 /* Class cards (index + home carousel fallback) */
 .class-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
   gap: 26px;
 }
 .class-card {
+  min-width: 0;
   position: relative;
   display: grid;
   grid-template-columns: 150px 1fr;
@@ -575,13 +581,13 @@ main {
     radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--c2) 50%, transparent), transparent 50%);
   content: '';
 }
-.class-card:hover {
+.class-card[href]:hover {
   transform: translateY(-4px);
   color: var(--ink);
 }
 .class-card img {
   width: 100%;
-  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 55%));
+  filter: var(--preview-effect,) drop-shadow(0 8px 10px rgb(0 0 0 / 55%));
 }
 .class-card h3 {
   margin-bottom: 6px;
@@ -596,11 +602,15 @@ main {
   color: var(--ink-faint);
   font-size: 0.82rem;
 }
+@media (min-width: 1082px) {
+  /* Keep pairs of announcements centered under the three playable classes per row. */
+  .class-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .class-card { grid-column: span 2; }
+  article.class-card:nth-of-type(odd) { grid-column: 2 / span 2; }
+}
 @media (max-width: 420px) {
-  .class-grid {
-    grid-template-columns: 1fr;
-  }
   .class-card {
+    --preview-blur: 4.5px;
     grid-template-columns: min(110px, 30vw) minmax(0, 1fr);
   }
 }
@@ -873,7 +883,7 @@ main {
 }
 .spell-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
   margin-top: 28px;
   align-items: start;

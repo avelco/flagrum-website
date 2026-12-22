@@ -4,9 +4,10 @@ import RankSelector from '../components/RankSelector.svelte';
 import SpellIcon from '../components/SpellIcon.svelte';
 import { href } from '../i18n/routes';
 import { t, type Lang } from '../i18n/ui';
-import { classSpells, getClass, getSpell } from '../lib/game';
+import { simulatorLabels } from '../i18n/simulator';
+import { combat, classSpells, getClass, getSpell } from '../lib/game';
 import { CRIT_BASE_PCT } from '../lib/spellText';
-import { rankViews } from '../lib/spellView';
+import { rankViews, spellCard } from '../lib/spellView';
 
 interface Props {
   lang: Lang;
@@ -27,7 +28,7 @@ const name = spell.name[lang];
   <section class="page-hero" style="--hero-img:url(/depth.webp)">
     <div class="wrap">
       <div class="spell-hero">
-        <SpellIcon id={spell.id} frame={spell.frame} size={150} />
+        <SpellIcon client:load id={spell.id} frame={spell.frame} size={150} detail />
         <div>
           <p class="spell-hero__back"><a href={href(lang, 'spells')}>‹ {d.spells.back}</a></p>
           <h1>{name}</h1>
@@ -49,10 +50,12 @@ const name = spell.name[lang];
         <RankSelector
           client:load
           ranks={ranks}
+          card={spellCard(spell, lang)}
+          rules={combat}
           labels={{
             rank: d.spells.rank,
             legend: d.spells.rankLegend,
-            damage: d.spells.damage,
+            simulator: simulatorLabels(lang),
             critical: d.spells.critical,
             otherEffects: d.spells.otherEffects,
             critBase: d.spells.critBase(CRIT_BASE_PCT),

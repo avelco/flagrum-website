@@ -52,15 +52,14 @@ const classes = [];
 const spells = {};
 const summonIds = new Set();
 
-// Frame colour rules: apps/web/src/features/hud/spellFrame.ts
+// Damage icons take their colour from the player. Only distinct origins count as mixed.
 const frameOf = (spell) => {
   const effects = spell.effects.flatMap((e) => [e, ...(e.effects ?? [])]);
   if (effects.some((e) => e.type === 'summon')) return 'summon';
-  for (const e of effects) {
-    if ((e.type === 'damage' || e.type === 'poison') && ['earth', 'fire', 'water', 'air'].includes(e.element)) {
-      return e.element;
-    }
-  }
+  const origins = new Set(effects
+    .filter((e) => (e.type === 'damage' || e.type === 'poison') && !e.fromSummoner)
+    .map((e) => e.element));
+  if (origins.size) return origins.size > 1 ? 'mixed' : 'damage';
   if (effects.some((e) => e.type === 'heal')) return 'heal';
   return 'support';
 };
@@ -107,6 +106,7 @@ for (const file of classFiles) {
   }
   classes.push({
     id,
+    element: c.element,
     name: tr(c, locales.classes, id, 'name'),
     description: tr(c, locales.classes, id, 'description'),
     kit,
@@ -118,6 +118,36 @@ for (const id of [...summonIds].sort()) {
   const s = await readJson('assets/summons', `${id}.json`);
   summons[id] = { name: tr(s, locales.summons, id, 'name') };
 }
+
+const grab = async (file, re, what) => {
+  const m = re.exec(await readFile(path.join(repo, file), 'utf8'));
+  if (!m) throw new Error(`${what} not found in ${file}: update scripts/sync-game.mjs`);
+  return m;
+};
+const levelCap = +(await grab('packages/game-core/src/entities/Character.ts', /PLAYER_LEVEL_CAP = (\d+)/, 'PLAYER_LEVEL_CAP'))[1];
+const combatFile = 'packages/game-core/src/combat/CombatRules.ts';
+const levelRules = (await grab('packages/game-core/src/entities/levelPower.ts', /const LEVEL_POWER = \{([\s\S]*?)\}/, 'LEVEL_POWER'))[1];
+const power = {};
+for (const key of ['from', 'to', 'big', 'exponent']) {
+  const match = new RegExp(key + ':\\s*([\\d.]+)').exec(levelRules);
+  if (!match) throw new Error('Missing LEVEL_POWER.' + key);
+  power[key] = Number(match[1]);
+}
+const combat = {
+  levelCap,
+  power,
+  critBase: +(await grab(combatFile, /critBase:\s*(\d+)/, 'critBase'))[1],
+  critMultiplierPct: +(await grab(combatFile, /critMultiplierPct:\s*(\d+)/, 'critMultiplierPct'))[1],
+};
+
+await mkdir(path.join(root, 'src/data'), { recursive: true });
+await writeFile(
+  path.join(root, 'src/data/game.json'),
+  `${JSON.stringify({ combat, classes, spells, summons }, null, 1)}\n`,
+);
+console.log(`game.json: ${classes.length} classes, ${Object.keys(spells).length} spells, ${Object.keys(summons).length} summons`);
+
+if (process.argv.includes('--spells-only')) process.exit(0);
 
 // ---- gear: equipment items + sets (panoplias)
 const itemLocales = { en: await readLocale('en', 'items'), pt: await readLocale('pt', 'items') };
@@ -239,17 +269,6 @@ for (const file of await jsonFiles('assets/dialogues')) {
 // Mounts (ADR-088) are equipment in the `mount` slot, but the site gives them their own section.
 // Their rules and what the shop sells are constants in the game code: read them, and fail loudly
 // if the code moved, so the site never shows stale numbers.
-const grab = async (file, re, what) => {
-  const m = re.exec(await readFile(path.join(repo, file), 'utf8'));
-  if (!m) throw new Error(`${what} not found in ${file}: update scripts/sync-game.mjs`);
-  return m;
-};
-const levelCap = +(await grab('packages/game-core/src/entities/Character.ts', /PLAYER_LEVEL_CAP = (\d+)/, 'PLAYER_LEVEL_CAP'))[1];
-const combatFile = 'packages/game-core/src/combat/CombatRules.ts';
-const combat = {
-  critBase: +(await grab(combatFile, /critBase:\s*(\d+)/, 'critBase'))[1],
-  critMultiplierPct: +(await grab(combatFile, /critMultiplierPct:\s*(\d+)/, 'critMultiplierPct'))[1],
-};
 const offers = (await grab('packages/game-core/src/plans/catalog.ts', /MOUNT_OFFERS[^=]*=\s*\[([\s\S]*?)\]\.map/, 'MOUNT_OFFERS'))[1];
 const equipmentFile = 'packages/game-core/src/inventory/Equipment.ts';
 const [, vitality, element, initiative] = await grab(
@@ -312,14 +331,8 @@ for (const [id, st] of setData) {
   });
 }
 
-await mkdir(path.join(root, 'src/data'), { recursive: true });
 await writeFile(path.join(root, 'src/data/gear.json'), `${JSON.stringify({ items, sets, mounts, mountRules, mountShop })}\n`);
 console.log(`gear.json: ${items.length} items, ${sets.length} sets, ${mounts.length} mounts`);
-await writeFile(
-  path.join(root, 'src/data/game.json'),
-  `${JSON.stringify({ combat, classes, spells, summons }, null, 1)}\n`,
-);
-console.log(`game.json: ${classes.length} classes, ${Object.keys(spells).length} spells, ${Object.keys(summons).length} summons`);
 
 // ---------------------------------------------------------------- art
 

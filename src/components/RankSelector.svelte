@@ -1,10 +1,13 @@
 <script lang="ts">
-  import type { RankView } from '../lib/spellView';
+  import SpellSimulator from './SpellSimulator.svelte';
+  import type { SimulatorLabels } from '../i18n/simulator';
+  import type { DamageRules } from '../lib/spellDamage';
+  import type { RankView, SpellCardData } from '../lib/spellView';
 
   interface Labels {
     rank: string;
     legend: string;
-    damage: string;
+    simulator: SimulatorLabels;
     critical: string;
     otherEffects: string;
     critBase: string;
@@ -14,7 +17,9 @@
     locked: string;
     lockedTip: string;
   }
-  let { ranks, labels }: { ranks: RankView[]; labels: Labels } = $props();
+  let { ranks, labels, card, rules }: {
+    ranks: RankView[]; labels: Labels; card: SpellCardData; rules: DamageRules;
+  } = $props();
 
   let current = $state(1);
   const view = $derived(ranks[current - 1] ?? ranks[0]!);
@@ -78,13 +83,16 @@
       <p class="ranks__crit">{labels.critBase}</p>
     {/if}
 
-    {#if view.damage.length}
-      <h3>{labels.damage}</h3>
-      <ul class="effects-list">
-        {#each view.damage as e}
-          <li class:changed={e.changed}>{e.text}</li>
-        {/each}
-      </ul>
+    {#if view.hits.length}
+      <SpellSimulator
+        spells={[{ ...card, hits: view.hits, ap: view.ap }]}
+        selected={card}
+        labels={labels.simulator}
+        {rules}
+        rank={view.rank}
+        changed={view.damageChanged}
+        detail
+      />
     {/if}
     {#if view.others.length}
       <h3>{labels.otherEffects}</h3>

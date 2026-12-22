@@ -68,6 +68,12 @@ Spell text is built by `src/lib/spellText.ts`, a port of the game client's `effe
 (`apps/web/src/features/combat/combatText.ts`); rank upgrades use a port of `spellAtRank()`
 (`packages/game-core/src/combat/Spell.ts`).
 
+The spell simulator uses the level curve and each class's tie-breaking element from
+`game.json`. Run `node scripts/sync-game.mjs --spells-only` to refresh this file without
+regenerating gear or artwork. `src/lib/spellDamage.ts` mirrors the player's element order and
+per-hit damage calculation before critical hits and resistances. Poison is shown per turn.
+Run `node --test scripts/game.test.mjs` to check the catalog and damage calculations.
+
 ## Layout
 
 - `src/pages/{es,en,pt}` — thin route files; the pages live in `src/views`

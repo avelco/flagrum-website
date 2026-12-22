@@ -1,5 +1,6 @@
 import raw from '../data/game.json';
-import type { Frame, Lang } from '../i18n/ui';
+import type { DamageRules } from './spellDamage';
+import type { Element, Frame, Lang } from '../i18n/ui';
 
 export type L10n = Record<Lang, string>;
 
@@ -23,6 +24,7 @@ export interface Effect {
   resource?: 'ap' | 'mp';
   steal?: boolean;
   lifeSteal?: boolean;
+  fromSummoner?: boolean;
   percentOf?: string;
   decay?: number;
   condition?: 'rooted' | 'stabilized' | 'sworn';
@@ -66,6 +68,7 @@ export interface Spell {
 }
 
 export interface GameClass {
+  element: Element;
   id: string;
   name: L10n;
   description: L10n;
@@ -73,7 +76,7 @@ export interface GameClass {
 }
 
 const data = raw as unknown as {
-  combat: { critBase: number; critMultiplierPct: number };
+  combat: DamageRules & { critBase: number; critMultiplierPct: number };
   classes: GameClass[];
   spells: Record<string, Spell>;
   summons: Record<string, { name: L10n }>;

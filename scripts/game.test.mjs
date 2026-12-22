@@ -4,6 +4,7 @@ import test from 'node:test';
 import game from '../src/data/game.json' with { type: 'json' };
 import gear from '../src/data/gear.json' with { type: 'json' };
 import { areaDiagram, rangeDiagram } from '../src/lib/diagram.ts';
+import { damageHits, damagePower, elementRanking, projectHits } from '../src/lib/spellDamage.ts';
 import { RARITY_MULT, setTotals, STAT_ORDER } from '../src/lib/gearFormat.ts';
 
 const items = new Map(gear.items.map((i) => [i.id, i]));
@@ -65,4 +66,52 @@ test('directional reach and sweep diagrams match the combat grid', () => {
   assert.equal(reachable('rail_cannon'), 8);
   const sweep = areaDiagram({ shape: 'sweep', size: 1 });
   assert.deepEqual(sweep.cells.slice(3, 6), ['area', 'center', 'area']);
+});
+
+const example = {
+  level: 80, stats: { earth: 40, fire: 180, water: 80, air: 120 },
+  bonus: 0, bonuses: { earth: 0, fire: 0, water: 0, air: 0 },
+};
+const hitsOf = (id) => damageHits(game.spells[id].effects);
+
+test('damage filters count distinct elements, including nested hits but not repeated hits', () => {
+  for (const spell of Object.values(game.spells)) {
+    const slots = new Set(hitsOf(spell.id).map((h) => h.slot));
+    if (slots.size) assert.equal(spell.frame, slots.size > 1 ? 'mixed' : 'damage', spell.id);
+    else assert.ok(['support', 'heal', 'summon'].includes(spell.frame), spell.id);
+  }
+  assert.deepEqual(hitsOf('serpent_nest').map((h) => h.slot), [0, 1]);
+  assert.deepEqual(hitsOf('explosive_trap').map((h) => h.slot), [0, 1]);
+  assert.deepEqual(hitsOf('triple_burst').map((h) => h.slot), [0, 0, 0]);
+  assert.deepEqual(hitsOf('dagger_fan').map((h) => h.slot), [0, 1, 0]);
+  assert.deepEqual(hitsOf('backstab').map((h) => h.slot), [0, 0, 1]);
+});
+
+test('ties prefer the class element, then earth, fire, water and air', () => {
+  const equal = { earth: 10, fire: 10, water: 10, air: 10 };
+  for (const c of game.classes) {
+    assert.equal(elementRanking(equal, c.element)[0], c.element);
+  }
+  assert.deepEqual(elementRanking(equal, 'water'), ['water', 'earth', 'fire', 'air']);
+  assert.deepEqual(elementRanking({ ...equal, water: 0 }, 'water'), ['earth', 'fire', 'air', 'water']);
+});
+
+test('projected damage scales by level and rounds down each hit before summing', () => {
+  assert.equal(damagePower(20, game.combat), 1);
+  assert.equal(damagePower(100, game.combat), 6.5);
+  const result = projectHits(hitsOf('titan_fist'), 'fire', example, game.combat);
+  assert.deepEqual(result.rows.map((r) => [r.element, r.low, r.high]), [['fire', 149, 183], ['air', 81, 99]]);
+  assert.deepEqual(result.total, { min: 22, max: 27, low: 230, high: 282 });
+  const [first] = projectHits(hitsOf('steam_jet'), 'fire', example, game.combat).rows;
+  assert.deepEqual([first.min, first.max, first.low, first.high], [15, 20, 171, 229]);
+});
+
+test('bonuses change damage but not priority, and poison ticks stay separate', () => {
+  const caster = { ...example, level: 1, bonus: 5, bonuses: { ...example.bonuses, air: 200, fire: 15 } };
+  const { rows, total } = projectHits(hitsOf('blowtorch'), 'fire', caster, game.combat);
+  assert.deepEqual(rows.map((r) => [r.kind, r.element, r.low, r.high]), [
+    ['damage', 'fire', 15, 30], ['poison', 'fire', 9, 12],
+  ]);
+  assert.equal(rows[1].turns, 2);
+  assert.equal(total, null);
 });
